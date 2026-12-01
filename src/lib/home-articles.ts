@@ -60,9 +60,12 @@ const rawBlogs = blogsJson as Array<{
   publishedAt: string;
   dateModified?: string;
   image: string;
+  noindex?: boolean;
 }>;
+// Noindexed posts stay reachable but are never promoted from the homepage.
+const listedBlogs = rawBlogs.filter((b) => !b.noindex);
 
-export const articles: Article[] = rawBlogs
+export const articles: Article[] = listedBlogs
   .slice()
   .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
   .map((b) => ({
@@ -87,7 +90,7 @@ export const guideCount = getBlogSummaries().filter((p) => !p.noindex).length;
 
 // Newest guides by publish date, for the homepage changelog.
 export function newestGuides(limit: number) {
-  return rawBlogs
+  return listedBlogs
     .slice()
     .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
     .slice(0, limit)

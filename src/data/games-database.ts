@@ -69,6 +69,9 @@ export interface Game {
   // sentence template (vague or tiered publisher wording).
   quickAnswer?: string;
   platformNote?: string;
+  // Sourced, game specific facts for the "on PC" section of the game page.
+  // Every point needs its own source; leave the field out rather than guess.
+  pcNotes?: { text: string; source: { label: string; url: string; date: string } }[];
 }
 
 const CHECKED = 'September 30, 2026';
@@ -251,7 +254,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['RPG', 'Turn Based', 'Fantasy', 'Story Rich'],
     trending: true,
-    popularity: 78
+    popularity: 78,
+    pcNotes: [
+      { text: 'Clair Obscur has been Steam Deck Verified since December 2025, when Valve retested it after the Thank You update.', source: { label: 'GamingOnLinux', url: 'https://www.gamingonlinux.com/2025/12/clair-obscur-expedition-33-is-now-steam-deck-verified-with-a-big-update', date: 'December 12, 2025' } },
+      { text: 'That update added AMD FSR 4 support, a HUD scale setting and controller remapping, and fixed a 30 fps cap on Steam Deck.', source: { label: 'GamingOnLinux', url: 'https://www.gamingonlinux.com/2025/12/clair-obscur-expedition-33-is-now-steam-deck-verified-with-a-big-update', date: 'December 12, 2025' } },
+    ],
   },
   {
     id: 'path-of-exile-2',
@@ -461,7 +468,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['RPG', 'Sci Fi', 'Open World', 'FPS', 'Story Rich'],
     trending: false,
-    popularity: 82
+    popularity: 82,
+    pcNotes: [
+      { text: 'In June 2023 CD Projekt RED announced it would stop supporting hard drives from its next major update. The minimum now asks for 70 GB on an SSD and targets 1080p at 30 fps on low settings.', source: { label: 'CD Projekt RED', url: 'https://www.cyberpunk.net/en/news/48271/update-to-pc-system-requirements', date: 'June 11, 2023' } },
+      { text: 'Cyberpunk 2077 has been Steam Deck Verified since February 2023.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/you-can-now-explore-cyberpunk-2077s-night-city-on-steam-deck', date: 'February 28, 2023' } },
+    ],
   },
   {
     id: 'elden-ring',
@@ -751,7 +762,12 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Open World', 'Action', 'Crime', 'Multiplayer'],
     trending: true,
-    popularity: 97
+    popularity: 97,
+    pcNotes: [
+      { text: 'The Enhanced edition is a free upgrade for anyone who already owns GTA V on PC. The older version stays in the Rockstar launcher as GTA V Legacy, and it has lower requirements, so it is the fallback if your PC is below the Enhanced minimum.', source: { label: 'TechPowerUp', url: 'https://www.techpowerup.com/333659/rockstar-games-launches-free-upgrade-for-grand-theft-auto-v-on-pc', date: 'March 5, 2025' } },
+      { text: 'Enhanced adds ray traced shadows, reflections, ambient occlusion and global illumination, plus NVIDIA DLSS and AMD FSR upscaling.', source: { label: 'TechPowerUp', url: 'https://www.techpowerup.com/333659/rockstar-games-launches-free-upgrade-for-grand-theft-auto-v-on-pc', date: 'March 5, 2025' } },
+      { text: 'You can move your Story Mode and GTA Online progress across from the Legacy version.', source: { label: 'TechPowerUp', url: 'https://www.techpowerup.com/333659/rockstar-games-launches-free-upgrade-for-grand-theft-auto-v-on-pc', date: 'March 5, 2025' } },
+    ],
   },
   {
     id: 'red-dead-redemption-2',
@@ -876,7 +892,12 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Battle Royale', 'Shooter', 'Free to Play', 'Multiplayer'],
     trending: true,
-    popularity: 96
+    popularity: 96,
+    pcNotes: [
+      { text: 'Fortnite has an opt in Performance Mode for PCs that meet the minimum specs. It lowers visual quality to cut memory use and lighten the load on the processor and graphics card.', source: { label: 'Fortnite news', url: 'https://www.fortnite.com/news/fortnite-performance-mode-boosts-pc-fps', date: 'April 30, 2021' } },
+      { text: 'Switch it on in the game\'s settings menu, then restart Fortnite for it to take effect.', source: { label: 'Fortnite news', url: 'https://www.fortnite.com/news/fortnite-performance-mode-boosts-pc-fps', date: 'April 30, 2021' } },
+      { text: 'In Epic\'s own examples, two laptops went from 24 to 61 fps and from 18 to 45 fps. Treat those as examples, not a promise for your PC.', source: { label: 'Fortnite news', url: 'https://www.fortnite.com/news/fortnite-performance-mode-boosts-pc-fps', date: 'April 30, 2021' } },
+    ],
   },
   {
     id: 'marvel-rivals',
@@ -1080,7 +1101,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Metroidvania', 'Indie', 'Platformer', 'Difficult'],
     trending: true,
-    popularity: 83
+    popularity: 83,
+    pcNotes: [
+      { text: 'Silksong is Steam Deck Verified, and Valve tested the native Linux version rather than running it through Proton.', source: { label: 'GamingOnLinux', url: 'https://www.gamingonlinux.com/2025/08/hollow-knight-silksong-is-now-steam-deck-verified', date: 'August 22, 2025' } },
+    ],
   },
   {
     id: 'borderlands-4',
@@ -1380,7 +1404,7 @@ export const gamesDatabase: Game[] = [
     seoTitle: 'Phantom Blade Zero System Requirements: Can You Run It?',
     developer: 'S-GAME',
     publisher: 'S-GAME',
-    releaseDate: 'October 28, 2026',
+    releaseDate: 'October 29, 2026',
     genre: ['Action RPG', 'Action', 'Martial Arts'],
     rating: 0,
     price: '$59.99',
@@ -1414,7 +1438,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Action RPG', 'Martial Arts', 'Soulslike', 'Single Player'],
     trending: true,
-    popularity: 89
+    popularity: 89,
+    pcNotes: [
+      { text: 'Phantom Blade Zero came out on October 29, 2026 on PS5 and on PC through Steam and the Epic Games Store.', source: { label: 'Wikipedia: Phantom Blade Zero', url: 'https://en.wikipedia.org/wiki/Phantom_Blade_Zero', date: 'checked December 1, 2026' } },
+      { text: 'It supports NVIDIA DLSS 4.5. S-GAME\'s top tier, full path tracing at 4K and 60 fps, calls for an RTX 5080.', source: { label: 'KeenGamer', url: 'https://www.keengamer.com/articles/news/phantom-blade-zero-release-confirmed-for-october-29/', date: 'October 10, 2026' } },
+    ],
   },
   {
     id: 'football-manager-27',
@@ -1457,7 +1485,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Football', 'Management', 'Simulation', 'Strategy'],
     trending: true,
-    popularity: 88
+    popularity: 88,
+    pcNotes: [
+      { text: 'Football Manager 27 came out on November 10, 2026 on Steam, the Epic Games Store and the Xbox PC app, and the PC and Mac version is built in Unity.', source: { label: 'Football Manager 27 official site', url: 'https://www.footballmanager.com/fm27', date: 'checked December 1, 2026' } },
+    ],
   },
   {
     id: 'enshrouded',
@@ -1499,7 +1530,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Survival', 'Building', 'Cooperative', 'Action RPG'],
     trending: true,
-    popularity: 86
+    popularity: 86,
+    pcNotes: [
+      { text: 'Enshrouded left early access on October 15, 2026, after launching in early access on January 24, 2024.', source: { label: 'Host Havoc', url: 'https://hosthavoc.com/blog/enshrouded-1-0-release-date', date: 'October 19, 2026' } },
+      { text: 'Up to 16 players can share one world in multiplayer on PC.', source: { label: 'Wikipedia: Enshrouded', url: 'https://en.wikipedia.org/wiki/Enshrouded', date: 'checked December 1, 2026' } },
+    ],
   },
   {
     id: 'call-of-duty-modern-warfare-4',
