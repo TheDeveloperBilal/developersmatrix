@@ -871,18 +871,13 @@ export default async function GamePage({ params }: GamePageProps) {
             </h2>
             <div className="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
               <p>
-                Minimum requirements are the floor, not a target. Meeting them means {game.name} will
-                start and remain playable, typically at low settings and often around 30 frames per second.
-                If your hardware only just clears the minimum, expect to lower the resolution before you
-                lower anything else, since resolution costs more performance than almost any other setting.
-              </p>
-              <p>
-                The graphics card matters more than any other component here. In our scoring the GPU
-                carries 40 percent of the compatibility result, the processor 30 percent, and memory and
-                storage speed 15 percent each. A strong processor cannot rescue a card that falls below the
-                minimum, though a weak processor can hold back a strong card at lower resolutions. Our{' '}
-                <Link href="/tools/bottleneck-calculator" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">bottleneck calculator</Link>{' '}
-                shows whether that happens with your own processor and graphics card.
+                Minimum specs get {game.name} running, usually at low settings.
+                {hasRecommended ? ' Recommended specs are for higher settings.' : ''} Your graphics card counts most
+                in the score, and the{' '}
+                <Link href="/tools/can-you-run-it#how-the-score-works" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">Can You Run It page</Link>{' '}
+                explains how it is worked out. If you are not sure whether your processor will hold back your
+                card, check the pair in the{' '}
+                <Link href="/tools/bottleneck-calculator" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">bottleneck calculator</Link>.
               </p>
               {!fpsData && (
                 <p>
@@ -892,14 +887,6 @@ export default async function GamePage({ params }: GamePageProps) {
                   cannot give a figure for this game itself. It does show your average across 11 demanding
                   games on Ultra settings at 1080p, 1440p and 4K, so you can see where your graphics card
                   stands. Lighter games run faster than that average, and the heaviest new releases run slower.
-                </p>
-              )}
-              {storageSize && /GB/.test(storageSize) && (
-                <p>
-                  Storage speed is the most commonly overlooked requirement. {game.name} lists{' '}
-                  {storageSize} of space, and modern titles stream assets from disk while you play. On a
-                  mechanical drive you get texture pop in and longer loading even when every other part of
-                  your system is comfortably above spec.
                 </p>
               )}
             </div>

@@ -358,7 +358,7 @@ export default function CanYouRunItPage() {
 
               {/* Score: merged from the old features list and the compatibility score section */}
               <section>
-                <h2 className="text-2xl font-bold mb-4">How the Can You Run It Score Works</h2>
+                <h2 id="how-the-score-works" className="text-2xl font-bold mb-4 scroll-mt-24">How the Can You Run It Score Works</h2>
                 <p className="text-muted-foreground leading-relaxed mb-6">
                   Most requirement checkers stop at a yes or no. Ours scores each part of your PC against the specs the publisher released, weights each part by how much it affects frame rate and playability, and turns that into one number with the reasoning behind it. Nothing is more frustrating than downloading 80GB and finding out your PC cannot run the game, so the score is built to tell you before you buy.
                 </p>

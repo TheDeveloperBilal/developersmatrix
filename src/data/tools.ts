@@ -271,7 +271,7 @@ export const tools: Tool[] = [
     id: 'ai-interview-simulator',
     slug: 'ai-interview-simulator',
     name: 'AI Interview Simulator',
-    description: 'Practice interviews with our AI-powered simulator. Get realistic questions, practice your responses, and receive instant feedback to improve your interview performance and confidence.',
+    description: 'Practice interviews with our simulator. Get realistic questions written by hand, practice your responses, and receive instant feedback to improve your interview performance and confidence.',
     shortDescription: 'Practice interview answers with instant feedback',
     icon: 'Mic',
     category: 'career',

@@ -510,6 +510,8 @@ export const allTrends: TrendItem[] = [
   {
     id: '9',
     slug: 'quantum-computing-practical-guide-2026',
+    // Round 52 (1 Dec 2026): thin or duplicate topic, kept live but out of the index.
+    noindex: true,
     quickAnswer: 'Quantum computing crossed a real threshold in 2026. On 6 May 2026, researchers at Q-CTRL reported a practical quantum advantage result running on IBM hardware. A simulation of up to 60 interacting electrons finished in about 2.5 minutes, against roughly 160 hours for the leading classical method on a high performance cluster, and the results agreed with the classical answer to within about 1 percent. IBM shipped its 120 qubit Nighthawk processor in November 2025 and expects to confirm verified quantum advantage by the end of 2026. The honest caveat, which most coverage leaves out: that result has not been independently verified, and the authors themselves note a better classical algorithm could close the gap.',
     title: 'Quantum Computing: A Practical Guide for 2026',
     subtitle: 'What changed in 2026, what these machines can actually do, and what is still unproven',
@@ -1191,6 +1193,8 @@ export const allTrends: TrendItem[] = [
   {
     id: '16',
     slug: 'no-code-tools-2026-guide',
+    // Round 52 (1 Dec 2026): thin or duplicate topic, kept live but out of the index.
+    noindex: true,
     title: 'No Code Tools 2026: Build Anything Without Coding',
     subtitle: 'Complete guide to the no code revolution',
     description: 'Discover the best no code tools for building websites, apps, automations, and more. No coding required, just your ideas.',
