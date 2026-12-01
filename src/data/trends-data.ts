@@ -686,7 +686,7 @@ export const allTrends: TrendItem[] = [
       resources: [
         { title: 'Cybersecurity Best Practices 2026', url: 'https://owasp.org/', type: 'article' },
         { title: 'NIST Cybersecurity Framework', url: 'https://www.nist.gov/cyberframework', type: 'article' },
-        { title: 'Cybersecurity AI Automation in 2026', url: '/blog/cybersecurity-ai-automation-2026', type: 'article' }
+        { title: 'Free website audit: HTTPS and security header checks', url: '/tools/website-audit', type: 'tool' }
       ],
       faqs: [
         { question: 'How are AI tools making cyber attacks more dangerous in 2026?', answer: 'AI enables attackers to generate personalized phishing emails that reference real events, create deepfake audio for CEO fraud, and automate vulnerability scanning at speeds impossible for human attackers. CrowdStrike\'s 2026 Global Threat Report found that activity by AI-enabled adversaries rose 89%.' },

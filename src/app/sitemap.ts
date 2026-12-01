@@ -52,19 +52,19 @@ const PAGE_DATES: Record<string, string> = {
 const GAME_PAGES_DATE = '2026-12-01';
 // Game pages changed after that date.
 const GAME_DATES: Record<string, string> = {
-  'football-manager-27': '2026-11-11',
+  'football-manager-27': '2026-12-01',
   // Round 43: FPS results section on the 10 games with measured data.
-  'fortnite': '2026-11-12',
-  'gta-5': '2026-11-19',
+  'fortnite': '2026-12-01',
+  'gta-5': '2026-12-01',
   'gta-6': '2026-11-19',
   'counter-strike-2': '2026-11-12',
   'apex-legends': '2026-11-12',
-  'cyberpunk-2077': '2026-11-12',
+  'cyberpunk-2077': '2026-12-01',
   'arc-raiders': '2026-11-12',
   'black-myth-wukong': '2026-11-12',
   'assassins-creed-shadows': '2026-11-12',
   'alan-wake-2': '2026-11-12',
-  'clair-obscur-expedition-33': '2026-11-12',
+  'clair-obscur-expedition-33': '2026-12-01',
 };
 
 // Used only if a page is added without a date above, so it never gets a fake "today".

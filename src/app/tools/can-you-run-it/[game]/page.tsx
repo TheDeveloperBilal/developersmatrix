@@ -817,6 +817,28 @@ export default async function GamePage({ params }: GamePageProps) {
             )}
           </section>
 
+          {game.pcNotes && game.pcNotes.length > 0 && (
+            <section className="mb-12" aria-labelledby="pc-notes-heading">
+              <h2 id="pc-notes-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                {game.searchName ?? game.name} on PC: what to know
+              </h2>
+              <ul className="space-y-4">
+                {game.pcNotes.map((n) => (
+                  <li key={n.text} className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 px-5 py-4">
+                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{n.text}</p>
+                    <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      Source:{' '}
+                      <a href={n.source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                        {n.source.label}
+                      </a>
+                      , {n.source.date}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {fpsData && (
             <section className="mb-12" aria-labelledby="fps-heading">
               <h2 id="fps-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
