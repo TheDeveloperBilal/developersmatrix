@@ -233,7 +233,7 @@ export const toolMetadata: Record<string, PageMetadataOptions> = {
   },
   'ai-interview-simulator': {
     title: 'Free AI Interview Simulator for Tech Jobs',
-    description: 'Free AI-powered interview simulator for developers and tech professionals. Practice behavioral, technical, and system design interviews with instant feedback. Role-specific questions for frontend, backend, DevOps, and data roles. No signup needed.',
+    description: 'Free interview simulator for developers and tech professionals. Practice behavioral, technical, and system design interviews with instant feedback. Role-specific questions for frontend, backend, DevOps, and data roles. No signup needed.',
     keywords: [
       'free interview simulator',
       'mock interview online free',

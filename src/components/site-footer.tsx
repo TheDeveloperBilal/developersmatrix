@@ -41,6 +41,8 @@ const columns = [
     title: "Company",
     links: [
       { name: "About", href: "/about" },
+      { name: "Editorial Policy", href: "/editorial-policy" },
+      { name: "How We Test Tools", href: "/how-we-test-tools" },
       { name: "Connect", href: "/connect" },
       { name: "Contact", href: "/contact" },
       { name: "Privacy Policy", href: "/privacy" },

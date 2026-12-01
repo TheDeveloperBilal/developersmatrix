@@ -26,27 +26,30 @@ const PAGE_DATES: Record<string, string> = {
   '/trends': '2026-10-15',
   '/tools': '2026-11-09',
   '/services/website-audit': '2026-10-15',
+  '/editorial-policy': '2026-12-01',
+  '/how-we-test-tools': '2026-12-01',
 
-  '/tools/website-audit': '2026-11-16',
-  '/tools/ai-content-detector': '2026-09-29',
-  '/tools/ai-resume-builder': '2026-10-05',
-  '/tools/ai-cover-letter-generator': '2026-10-02',
-  '/tools/ai-interview-simulator': '2026-10-09',
-  '/tools/budget-planner': '2026-10-07',
-  '/tools/habit-tracker': '2026-10-07',
-  '/tools/productivity-planner': '2026-10-07',
-  '/tools/salary-estimator': '2026-10-06',
-  '/tools/startup-idea-generator': '2026-10-07',
-  '/tools/ai-email-assistant': '2026-10-07',
-  '/tools/ai-prompt-library': '2026-10-06',
-  '/tools/can-you-run-it': '2026-11-19',
-  '/tools/bottleneck-calculator': '2026-11-11',
-  '/tools/fps-calculator': '2026-11-12',
-  '/tools/ai-crawler-checker': '2026-11-06',
+  '/tools/website-audit': '2026-12-01',
+  '/tools/ai-content-detector': '2026-12-01',
+  '/tools/ai-resume-builder': '2026-12-01',
+  '/tools/ai-cover-letter-generator': '2026-12-01',
+  '/tools/ai-interview-simulator': '2026-12-01',
+  '/tools/budget-planner': '2026-12-01',
+  '/tools/habit-tracker': '2026-12-01',
+  '/tools/productivity-planner': '2026-12-01',
+  '/tools/salary-estimator': '2026-12-01',
+  '/tools/startup-idea-generator': '2026-12-01',
+  '/tools/ai-email-assistant': '2026-12-01',
+  '/tools/ai-prompt-library': '2026-12-01',
+  '/tools/can-you-run-it': '2026-12-01',
+  '/tools/bottleneck-calculator': '2026-12-01',
+  '/tools/fps-calculator': '2026-12-01',
+  '/tools/ai-crawler-checker': '2026-12-01',
 };
 
 // Every /tools/can-you-run-it/[game] page shares one template and one data file.
-const GAME_PAGES_DATE = '2026-10-28';
+// Round 52 (1 Dec 2026): shorter shared explanation on every game page.
+const GAME_PAGES_DATE = '2026-12-01';
 // Game pages changed after that date.
 const GAME_DATES: Record<string, string> = {
   'football-manager-27': '2026-11-11',
@@ -99,6 +102,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: dateFor('/'), changeFrequency: 'daily', priority: 1 },
     { url: `${baseUrl}/about`, lastModified: dateFor('/about'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/editorial-policy`, lastModified: dateFor('/editorial-policy'), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/how-we-test-tools`, lastModified: dateFor('/how-we-test-tools'), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/blog`, lastModified: blogIndexDate, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/connect`, lastModified: dateFor('/connect'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/contact`, lastModified: dateFor('/contact'), changeFrequency: 'monthly', priority: 0.7 },
@@ -143,7 +148,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Game requirement pages under the Can You Run It tool
   const gamePages: MetadataRoute.Sitemap = gamesDatabase.map((game) => ({
     url: `${baseUrl}/tools/can-you-run-it/${game.id}`,
-    lastModified: new Date(GAME_DATES[game.id] ?? GAME_PAGES_DATE),
+    lastModified: new Date([GAME_DATES[game.id], GAME_PAGES_DATE].filter(Boolean).sort().pop() as string),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));

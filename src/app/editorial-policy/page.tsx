@@ -1,0 +1,119 @@
+import { Metadata } from "next";
+import Link from "next/link";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BreadcrumbSchema } from "@/components/seo/SchemaMarkup";
+import { generatePageMetadata } from "@/lib/seo/metadata";
+import { siteConfig } from "@/data/config";
+
+export const metadata: Metadata = generatePageMetadata({
+  title: "Editorial Policy: How We Source and Check Content",
+  description: "Who writes Developers Matrix, how AI assistants are used, where our facts come from, what we never publish, and how to report a mistake.",
+  path: "/editorial-policy",
+});
+
+// Real corrections only, newest first. Add one whenever a published fact is fixed.
+const corrections = [
+  ["November 2026", "AI cybersecurity trend report: replaced misquoted figures with the numbers published by Verizon, CrowdStrike and IBM, and removed timeline entries and a cost calculator we could not source."],
+  ["November 2026", "Free resume builder comparison: corrected what it said about our own Resume Builder (it uses no AI model, has three templates and downloads as PDF or plain text) and added a note that the tool is ours."],
+  ["November 2026", "Homepage and tool pages: replaced the claim of “20+” tools with the real count, which is now worked out from the tool list itself."],
+  ["November 2026", "Privacy Policy, Terms and Cookie Policy: corrected to say the site is operated from Pakistan and removed text about accounts, which the site does not have."],
+  ["September 2026", "AI Content Detector: replaced the original method after our own test showed it scored almost every text around 30 percent, whoever wrote it."],
+];
+
+const sections: { title: string; body: React.ReactNode }[] = [
+  {
+    title: "Who is behind the content",
+    body: (
+      <>
+        Developers Matrix is run by Syed Bilal Shah, a full stack developer who has worked in web development, SEO and
+        digital marketing since 2018 and cofounded OviTech Global. He decides what is published and reviews it before it
+        goes live. You can read more about him on the <Link href="/about" className="text-purple-700 underline underline-offset-2 dark:text-purple-300">About page</Link>.
+      </>
+    ),
+  },
+  {
+    title: "How we use AI",
+    body: "We use AI assistants to help draft text and write code, as many small teams do. They do not decide what is true. Before a page is published, every figure, date and claim on it is checked against a named source, and anything we cannot verify is cut.",
+  },
+  {
+    title: "Where our facts come from",
+    body: "We go to the original source first: a publisher’s own spec page for a game, the report itself for a statistic, and the official documentation or standard for anything technical. Figures that change over time carry the date we checked them. When the original is not public and we rely on a news summary, the page says so and links it.",
+  },
+  {
+    title: "What we will not publish",
+    body: "Invented statistics, made up quotes, fake reviews or testimonials, and rankings paid for by a company. We do not use affiliate links.",
+  },
+  {
+    title: "When our own tools appear in our content",
+    body: "Some guides compare tools, and sometimes one of them is ours. When that happens, the page says so where the comparison starts, so you can weigh it.",
+  },
+  {
+    title: "Advertising",
+    body: "The site is free because it shows ads served by Google AdSense. Advertisers do not see our content before it is published and have no say in what we write.",
+  },
+  {
+    title: "Updates and dates",
+    body: "An “Updated” date changes only when the words, data or features on a page change, not for design tweaks. Pages built on data that is republished, such as game requirements, wage data and security reports, are checked again when the source releases new figures.",
+  },
+];
+
+export default function EditorialPolicyPage() {
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: siteConfig.url },
+          { name: "Editorial Policy", url: `${siteConfig.url}/editorial-policy` },
+        ]}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h1 className="text-4xl font-bold mb-4">Editorial Policy</h1>
+        <p className="text-muted-foreground mb-2">Last updated: December 2026</p>
+        <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+          Developers Matrix publishes free tools, guides and trend reports. This page explains who writes them, where the
+          facts come from, and what happens when we get something wrong.
+        </p>
+
+        <div className="space-y-6">
+          {sections.map((s) => (
+            <Card key={s.title}>
+              <CardHeader>
+                <CardTitle>{s.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground leading-relaxed">{s.body}</p>
+              </CardContent>
+            </Card>
+          ))}
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Corrections</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                If you spot a mistake, email{" "}
+                <a href="mailto:info@developersmatrix.com" className="text-purple-700 underline underline-offset-2 dark:text-purple-300">info@developersmatrix.com</a>{" "}
+                with the page and what is wrong. We check it against the source and fix it. Corrections that change a
+                fact are listed here.
+              </p>
+              <ul className="space-y-3">
+                {corrections.map(([when, what]) => (
+                  <li key={what} className="text-sm leading-relaxed text-muted-foreground">
+                    <span className="font-semibold text-foreground">{when}:</span> {what}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
+          <p className="text-sm text-muted-foreground">
+            See also{" "}
+            <Link href="/how-we-test-tools" className="text-purple-700 underline underline-offset-2 dark:text-purple-300">how we test our tools</Link>.
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}

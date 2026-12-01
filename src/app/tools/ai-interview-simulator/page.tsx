@@ -87,7 +87,7 @@ export default function InterviewSimulatorPage() {
             text: "Treat each question as a real interview scenario. For behavioral questions, answer out loud to practice vocal delivery and timing. For technical questions, write out your solution with code if applicable, then explain your reasoning. For system design questions, sketch a diagram and walk through your architecture decisions. You can type your answer, or dictate it in browsers that support speech input. Aim for 2-3 minutes per behavioral answer and 10-15 minutes per technical or system design question."
           },
           {
-            name: "Review the AI feedback and scoring",
+            name: "Review the feedback and scoring",
             text: "After submitting your answer, the simulator checks three things: the key points the question is looking for, the structure of your answer, and its level of detail. You receive a score out of 10, the points you covered and missed, and specific steps to improve. Pay special attention to the structure feedback for behavioral answers. Interviewers consistently rate STAR method compliance as the top differentiator between good and great candidates."
           },
           {
@@ -109,7 +109,7 @@ export default function InterviewSimulatorPage() {
         name="Developers Matrix AI Interview Simulator"
         applicationCategory="BusinessApplication"
         operatingSystem="Web"
-        description="Free AI-powered interview simulator for developers and tech professionals. Practice behavioral, technical, and system design interviews with instant feedback, three experience levels, and role-specific questions."
+        description="Free interview simulator for developers and tech professionals. Practice behavioral, technical, and system design interviews with instant feedback, three experience levels, and role-specific questions."
         url={`${siteConfig.url}/tools/ai-interview-simulator`}
         offers={{
           price: "0",
@@ -140,7 +140,7 @@ export default function InterviewSimulatorPage() {
               Free AI Interview Simulator for FAANG Prep and Tech Jobs
             </h1>
             <p className="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
-              An AI interview simulator is a practice tool that conducts realistic mock interviews using artificial intelligence, providing instant feedback on what your answers cover, how they are structured, and common technical mistakes. It picks questions for your target role and experience level, giving you unlimited practice without scheduling a human interviewer.
+              This interview simulator is a free practice tool that runs realistic mock interviews and gives instant feedback on what your answers cover, how they are structured, and common technical mistakes. Every question is written by hand with a rubric, and answers are scored with fixed rules rather than an AI model. It picks questions for your target role and experience level, giving you unlimited practice without scheduling a human interviewer.
             </p>
             <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
               {[
