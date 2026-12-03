@@ -52,6 +52,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: "The site is free because it shows ads served by Google AdSense. Advertisers do not see our content before it is published and have no say in what we write.",
   },
   {
+    title: "Sponsored mentions",
+    body: "Some articles include a sponsored mention, where a company is featured in return for payment or a similar arrangement. We label it on the page right next to the mention, mark its links as sponsored for search engines, and still check every claim in it against the company’s own published source.",
+  },
+  {
     title: "Updates and dates",
     body: "An “Updated” date changes only when the words, data or features on a page change, not for design tweaks. Pages built on data that is republished, such as game requirements, wage data and security reports, are checked again when the source releases new figures.",
   },
