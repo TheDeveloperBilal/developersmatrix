@@ -273,11 +273,12 @@ export function BlogContent({ content }: { content: string }) {
       // Images ![alt](src). This has to run before the link rule, which would
       // otherwise turn the [alt](src) part into a link and leave a stray "!".
       .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="blog-img" loading="lazy" />')
-      // Links [text](url)
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m: string, text: string, href: string) =>
+      // Links [text](url). Add a "sponsored" title, [text](url "sponsored"), for a paid
+      // or exchanged link: it gets rel="sponsored" as Google requires.
+      .replace(/\[([^\]]+)\]\(([^)\s]+)(\s+&quot;sponsored&quot;|\s+"sponsored")?\)/g, (_m: string, text: string, href: string, sponsored?: string) =>
         href.startsWith('/') || href.startsWith('#')
           ? `<a href="${href}" class="blog-link">${text}</a>`
-          : `<a href="${href}" class="blog-link" target="_blank" rel="noopener noreferrer">${text}</a>`)
+          : `<a href="${href}" class="blog-link" target="_blank" rel="${sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}">${text}</a>`)
       // Auto-link bare URLs (not already in <a> tags)
       .replace(/(?<!["\'>]|href=\")(https?:\/\/[^\s<>"{}|\^`\[\]]+)/g, '<a href="$1" class="blog-link" target="_blank" rel="noopener noreferrer">$1</a>')
       // Horizontal rule
