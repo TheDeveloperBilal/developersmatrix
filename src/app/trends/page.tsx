@@ -5,7 +5,12 @@ import { BreadcrumbSchema, ItemListSchema } from "@/components/seo/SchemaMarkup"
 import TrendNewsroom, { type NewsroomTrend } from "@/components/trends/TrendNewsroom";
 import { getTrendSummaries } from "@/data/trends-data";
 
-export const metadata: Metadata = generatePageMetadata(pageMetadata.trends);
+// Round 54 (Dec 2026): only one trend report is still indexable, so the radar
+// itself is kept out of Google's index. Visitors still use it from the menu.
+export const metadata: Metadata = {
+  ...generatePageMetadata(pageMetadata.trends),
+  robots: { index: false, follow: true },
+};
 
 export default function TrendsPage() {
   // Only the fields the page shows, so the browser gets a small payload.

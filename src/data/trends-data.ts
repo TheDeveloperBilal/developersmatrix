@@ -50,6 +50,9 @@ export interface TrendItem {
   
   // Optional: for bridge/alias pages that should not be indexed
   noindex?: boolean;
+  // Noindexed only to keep the site focused (Round 54), not because the page is
+  // folded into another one. These still show on the Trend Radar for visitors.
+  onRadar?: boolean;
   canonicalUrl?: string;
 }
 
@@ -67,6 +70,9 @@ export const allTrends: TrendItem[] = [
   {
     id: '1',
     slug: 'chatgpt-advanced-prompts-2026',
+    // Round 54 (Dec 2026): outside the site's two main topics (PC gaming, websites and SEO).
+    noindex: true,
+    onRadar: true,
     title: 'ChatGPT Advanced Prompts: Master AI Conversations in 2026',
     subtitle: 'Unlock the full potential of ChatGPT with expert prompt engineering techniques',
     description: 'Learn advanced prompt engineering strategies that professionals use to get exceptional results from ChatGPT. From chain of thought prompting to role playing techniques.',
@@ -151,6 +157,9 @@ export const allTrends: TrendItem[] = [
   {
     id: '2',
     slug: 'ai-coding-assistants-comparison-2026',
+    // Round 54 (Dec 2026): outside the site's two main topics (PC gaming, websites and SEO).
+    noindex: true,
+    onRadar: true,
     title: 'AI Coding Assistants: Complete Comparison Guide 2026',
     subtitle: 'GitHub Copilot vs Cursor vs Claude vs ChatGPT for developers',
     description: 'Compare the top AI coding assistants in 2026. Features, pricing, performance benchmarks, and which tool is best for your workflow.',
@@ -237,6 +246,9 @@ export const allTrends: TrendItem[] = [
   {
     id: '5',
     slug: 'ai-side-hustles-make-money-2026',
+    // Round 54 (Dec 2026): outside the site's two main topics (PC gaming, websites and SEO).
+    noindex: true,
+    onRadar: true,
     title: 'AI Side Hustles 2026: Market Overview, Income Trends & Top Opportunities',
     subtitle: 'What AI side hustles really pay in 2026, with honest income estimates and beginner friendly guides.',
     description: 'Discover 15 AI side hustles that pay in 2026, with honest income estimates, real survey data, beginner friendly options and step by step guides to start earning with AI tools.',
@@ -859,6 +871,9 @@ export const allTrends: TrendItem[] = [
   {
     id: '13',
     slug: 'tiktok-algorithm-2026-complete-guide',
+    // Round 54 (Dec 2026): outside the site's two main topics (PC gaming, websites and SEO).
+    noindex: true,
+    onRadar: true,
     title: 'TikTok Algorithm 2026: How It Works and Its Ranking Factors',
     subtitle: 'How the TikTok algorithm decides who sees your videos, and how to work with it in 2026',
     description: 'Master the TikTok algorithm in 2026. Learn what it prioritizes, the content strategies that work with it, and practical tactics to grow your audience, including TikTok Search.',
@@ -1549,6 +1564,16 @@ function shuffleArray<T>(array: T[]): T[] {
 // version is somewhere else".
 const listedTrends: TrendItem[] = allTrends.filter((t) => !t.noindex);
 
+// The Trend Radar page also shows reports that are noindexed only to keep the
+// site focused (onRadar). They stay useful to visitors; Google just does not
+// list them. Related links and cross links still use listedTrends.
+const radarTrends: TrendItem[] = allTrends.filter((t) => !t.noindex || t.onRadar);
+
+// How many reports the Trend Radar shows, for honest counts elsewhere.
+export function getRadarTrendCount(): number {
+  return radarTrends.length;
+}
+
 // Get all listed trends (for cross-linking and external modules)
 export function getAllTrends(): TrendItem[] {
   return [...listedTrends];
@@ -1570,9 +1595,9 @@ export function toTrendSummary(trend: TrendItem): TrendSummary {
 // different orders and React threw a hydration mismatch on every visit.
 export function getTrendSummaries(): TrendSummary[] {
   const byPopularity = (a: TrendItem, b: TrendItem) => b.popularityScore - a.popularityScore;
-  const featured = listedTrends.filter((t) => t.featured).sort(byPopularity);
-  const trending = listedTrends.filter((t) => t.trending && !t.featured).sort(byPopularity);
-  const rest = listedTrends.filter((t) => !t.trending && !t.featured).sort(byPopularity);
+  const featured = radarTrends.filter((t) => t.featured).sort(byPopularity);
+  const trending = radarTrends.filter((t) => t.trending && !t.featured).sort(byPopularity);
+  const rest = radarTrends.filter((t) => !t.trending && !t.featured).sort(byPopularity);
   return [...featured, ...trending, ...rest].map(toTrendSummary);
 }
 

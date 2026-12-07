@@ -13,7 +13,7 @@ import {
   CalendarDays,
   Building2,
 } from 'lucide-react';
-import { gamesDatabase, type Game, type GameRequirement } from '@/data/games-database';
+import { gamesDatabase, isGameIndexable, type Game, type GameRequirement } from '@/data/games-database';
 import { relatedGames } from '@/data/related-games';
 import { siteConfig } from '@/data/config';
 import { FAQSchema, BreadcrumbSchema } from '@/components/seo/SchemaMarkup';
@@ -45,6 +45,14 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
 
   const url = `${siteConfig.url}/tools/can-you-run-it/${game.id}`;
   const short = game.searchName || game.name;
+  // Spelled out because a page level robots value replaces the root layout's.
+  const robots = isGameIndexable(game)
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large' as const, 'max-snippet': -1 },
+      }
+    : { index: false, follow: true };
 
   if (game.requirementsStatus === 'unannounced') {
     return {
@@ -59,6 +67,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
         `${short.toLowerCase()} pc release date`,
       ],
       alternates: { canonical: url },
+      robots,
       openGraph: {
         title: `${short} PC System Requirements: What Is Actually Confirmed`,
         description: `No PC specs have been published for ${short}. Here is the confirmed information and how to judge your own PC.`,
@@ -80,6 +89,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
       `${game.name.toLowerCase()} recommended specs`,
     ],
     alternates: { canonical: url },
+    robots,
     openGraph: {
       title: `Can You Run ${game.name}? System Requirements`,
       description: `Minimum and recommended PC specs for ${game.name}, with a free compatibility check.`,

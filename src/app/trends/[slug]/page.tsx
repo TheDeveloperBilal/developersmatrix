@@ -104,7 +104,9 @@ export default async function TrendPage({ params }: TrendPageProps) {
   const relatedBlogPosts = getRelatedBlogPostsForTrend(resolvedParams.slug);
   const categories = getAllCategories();
   const categoryInfo = categories.find(c => c.id === trend.category);
-  const hotTrends = getHotTrends(3);
+  // Since Round 54 only one trend is indexable, so these lists can be empty.
+  // Each block below is hidden when it has nothing to show.
+  const hotTrends = getHotTrends(3).filter((t) => t.slug !== resolvedParams.slug);
 
   const colorMap: Record<string, string> = {
     violet: 'text-violet-600 dark:text-violet-400',
@@ -762,6 +764,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
           <aside className="lg:col-span-1 space-y-8">
             {/* Related Trends */}
             <div className="sticky top-24 space-y-6">
+              {relatedTrends.length > 0 && (
               <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                 <h3 className="font-bold text-slate-900 dark:text-white mb-4">Related Trends</h3>
                 <div className="space-y-4">
@@ -786,6 +789,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   })}
                 </div>
               </div>
+              )}
 
               {/* Recommended Tools */}
               {relatedTools.length > 0 && (
@@ -834,6 +838,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
               )}
 
               {/* Hot Trends */}
+              {hotTrends.length > 0 && (
               <div className="p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-500/5 dark:to-red-500/5 border border-orange-100 dark:border-orange-500/20">
                 <h3 className="font-bold text-slate-900 dark:text-white mb-4">Hot Right Now</h3>
                 <div className="space-y-3">
@@ -848,6 +853,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   ))}
                 </div>
               </div>
+              )}
 
               {/* Follow. The old "Subscribe Free" button here was not connected to anything. */}
               <div className="p-6 rounded-2xl bg-slate-900 text-white dark:bg-slate-800">
@@ -874,6 +880,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
       </div>
 
       {/* Related Trends Full Section */}
+      {relatedTrends.length > 0 && (
       <section className="py-12 bg-slate-50 dark:bg-slate-900/50">
         <div className="shell">
           <div className="flex items-center justify-between mb-8">
@@ -913,6 +920,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
           </div>
         </div>
       </section>
+      )}
     </article>
   );
 }

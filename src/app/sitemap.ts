@@ -3,7 +3,7 @@ import { blogPosts } from '@/data/blog';
 import { tools } from '@/data/tools';
 import { getIndexableTrends } from '@/data/trends-data';
 import { siteConfig } from '@/data/config';
-import { gamesDatabase } from '@/data/games-database';
+import { gamesDatabase, isGameIndexable } from '@/data/games-database';
 
 // ---------------------------------------------------------------------------
 // Last meaningful content update for every page that has no date of its own.
@@ -96,8 +96,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // The blog index changes whenever a post does
   const blogIndexDate = newest(blogPages.map((p) => p.lastModified as Date));
-  // The trends index changes with its own layout or with any trend page
-  const trendsIndexDate = newest([dateFor('/trends'), ...trendPages.map((p) => p.lastModified as Date)]);
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: dateFor('/'), changeFrequency: 'daily', priority: 1 },
@@ -109,7 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/contact`, lastModified: dateFor('/contact'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/cookies`, lastModified: dateFor('/cookies'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/gta-6`, lastModified: dateFor('/gta-6'), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/trends`, lastModified: trendsIndexDate, changeFrequency: 'daily', priority: 0.9 },
+    // /trends is noindexed since Round 54, so it is left out here.
     { url: `${baseUrl}/tools`, lastModified: dateFor('/tools'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/privacy`, lastModified: dateFor('/privacy'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: dateFor('/terms'), changeFrequency: 'yearly', priority: 0.3 },
@@ -145,8 +143,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Game requirement pages under the Can You Run It tool
-  const gamePages: MetadataRoute.Sitemap = gamesDatabase.map((game) => ({
+  // Game requirement pages under the Can You Run It tool. Only pages with
+  // content of their own are indexable (see isGameIndexable, Round 54).
+  const gamePages: MetadataRoute.Sitemap = gamesDatabase.filter(isGameIndexable).map((game) => ({
     url: `${baseUrl}/tools/can-you-run-it/${game.id}`,
     lastModified: new Date([GAME_DATES[game.id], GAME_PAGES_DATE].filter(Boolean).sort().pop() as string),
     changeFrequency: 'weekly' as const,

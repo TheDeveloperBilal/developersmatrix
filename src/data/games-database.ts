@@ -1672,6 +1672,15 @@ export const gamesDatabase: Game[] = [
   }
 ];
 
+// Round 54 (Dec 2026): only game pages with something of their own stay in
+// Google's index. A page with sourced PC notes (pcNotes) qualifies, plus GTA 6,
+// which has its own sourced section on console performance and PC status. The
+// rest still work for visitors but carry noindex and stay out of the sitemap.
+// Add pcNotes to a game and its page is indexable again.
+const INDEXABLE_WITHOUT_NOTES = new Set(['gta-6']);
+export const isGameIndexable = (game: Game) =>
+  (game.pcNotes?.length ?? 0) > 0 || INDEXABLE_WITHOUT_NOTES.has(game.id);
+
 // Helper functions
 export const getTrendingGames = () => gamesDatabase.filter(game => game.trending);
 export const getGameById = (id: string) => gamesDatabase.find(game => game.id === id);
