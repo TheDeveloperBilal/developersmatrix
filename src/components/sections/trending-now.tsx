@@ -35,7 +35,8 @@ export default function TrendingNow({
   topics: Topic[];
   trendCount: number;
 }) {
-  if (cards.length === 0) return null;
+  // One card on its own does not make a section, so hide it below two.
+  if (cards.length < 2) return null;
   const [featured, ...rest] = cards;
   const maxRead = Math.max(...cards.map((c) => c.readTime));
 

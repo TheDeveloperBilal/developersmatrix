@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/config";
 import { TOOLS_LABEL } from "@/lib/home-data";
 import { CONTACT_EMAIL } from "@/lib/contact-form";
 import { getBlogSummaries } from "@/data/blog";
-import { getIndexableTrends } from "@/data/trends-data";
+import { getRadarTrendCount } from "@/data/trends-data";
 import ConnectWithUsClient from "./ConnectWithUsClient";
 
 export const metadata: Metadata = {
@@ -87,7 +87,7 @@ const faqs = [
 
 export default function ConnectPage() {
   const guideCount = getBlogSummaries().filter((p) => !p.noindex).length;
-  const trendCount = getIndexableTrends().length;
+  const trendCount = getRadarTrendCount();
   const library = [
     { value: TOOLS_LABEL, label: "Free tools to use any time" },
     { value: String(guideCount), label: "Practical guides on the blog" },

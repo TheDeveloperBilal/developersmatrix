@@ -99,8 +99,10 @@ export function getBlogPostsByCategory(category: string): BlogPost[] {
   return blogPosts.filter(post => post.category.toLowerCase() === category.toLowerCase());
 }
 
+// Noindexed posts stay reachable by URL but are never promoted in sidebars or
+// related lists, so indexable posts only point readers at indexable posts.
 export function getRecentBlogPosts(count: number = 3): BlogPost[] {
-  return [...blogPosts]
+  return blogPosts.filter((post) => !post.noindex)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .slice(0, count);
 }

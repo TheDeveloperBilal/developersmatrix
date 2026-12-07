@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { siteConfig } from "@/data/config";
 import { ARTICLE_GROUPS, articles, guideCount, newestGuides } from "@/lib/home-articles";
-import { getIndexableTrends, getTrendBySlug, trendCategories } from "@/data/trends-data";
+import { getIndexableTrends, getRadarTrendCount, getTrendBySlug, trendCategories } from "@/data/trends-data";
 import {
   TICKER_UPDATES,
   TOOLS_LABEL,
@@ -105,7 +105,9 @@ const shortCategory = (id: string) => SHORT_CATEGORY[id] ?? categoryName(id);
 export default function HomePage() {
   // Every number and date on the homepage comes from the real data below.
   const trends = getIndexableTrends();
-  const trendCount = trends.length;
+  // Counts what the Trend Radar shows, which includes reports kept out of
+  // Google's index only to keep the site focused.
+  const trendCount = getRadarTrendCount();
 
   const trendCards: TrendCard[] = featuredTrendPicks.flatMap((pick) => {
     const t = getTrendBySlug(pick.slug);
