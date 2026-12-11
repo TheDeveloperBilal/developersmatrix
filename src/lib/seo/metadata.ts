@@ -99,9 +99,9 @@ export const pageMetadata = {
     path: '/blog'
   },
   trends: {
-    title: 'Trend Radar - Emerging Tech & Career Trends',
-    description: 'Explore emerging trends in technology, career development, and business opportunities. Deep dives into AI, edge computing, cybersecurity, and more.',
-    keywords: ['tech trends', 'AI trends', 'career trends', 'emerging technology', 'industry trends'],
+    title: 'Trend Radar: AI, Security and Social Media Reports 2026',
+    description: 'Sourced trend reports on AI cybersecurity threats, AI side hustles, the TikTok algorithm and AI tools, each checked against primary sources and dated.',
+    keywords: ['tech trends 2026', 'AI trends', 'TikTok algorithm', 'AI side hustles', 'AI cybersecurity trends'],
     path: '/trends'
   },
   community: {

@@ -5,12 +5,9 @@ import { BreadcrumbSchema, ItemListSchema } from "@/components/seo/SchemaMarkup"
 import TrendNewsroom, { type NewsroomTrend } from "@/components/trends/TrendNewsroom";
 import { getTrendSummaries } from "@/data/trends-data";
 
-// Round 54 (Dec 2026): only one trend report is still indexable, so the radar
-// itself is kept out of Google's index. Visitors still use it from the menu.
-export const metadata: Metadata = {
-  ...generatePageMetadata(pageMetadata.trends),
-  robots: { index: false, follow: true },
-};
+// Round 56 (Dec 2026): indexable again now that three reports are back in the
+// index. The ItemList schema lists only indexable reports.
+export const metadata: Metadata = generatePageMetadata(pageMetadata.trends);
 
 export default function TrendsPage() {
   // Only the fields the page shows, so the browser gets a small payload.
@@ -24,6 +21,7 @@ export default function TrendsPage() {
     popularityScore: t.popularityScore,
     featured: t.featured,
   }));
+  const indexable = getTrendSummaries().filter((t) => !t.noindex);
 
   return (
     <>
@@ -36,7 +34,7 @@ export default function TrendsPage() {
       <ItemListSchema
         name="Developers Matrix Trend Reports"
         description="Detailed reports on AI tools, coding, security, social media and making money online"
-        itemListElement={trends.map((t) => ({ name: t.title, description: t.subtitle, url: `${siteConfig.url}/trends/${t.slug}` }))}
+        itemListElement={indexable.map((t) => ({ name: t.title, description: t.subtitle, url: `${siteConfig.url}/trends/${t.slug}` }))}
       />
 
       <TrendNewsroom trends={trends} />
