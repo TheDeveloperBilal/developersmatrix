@@ -52,12 +52,12 @@ const trendToToolsMap: Record<string, string[]> = {
 };
 
 const trendToBlogsMap: Record<string, string[]> = {
-  'ai-coding-assistants-comparison-2026': ['ai-tools-developers-2026', 'faang-interview-playbook-2026'],
-  'learn-programming-2026-complete-guide': ['faang-interview-playbook-2026', 'ats-resume-guide-2026'],
-  'tech-skills-demand-2026': ['faang-interview-playbook-2026', 'ats-resume-guide-2026', '5-job-offers-30-days-ai'],
-  'ai-side-hustles-make-money-2026': ['best-ai-tools-make-money-2026', 'ai-automation-business-ideas-2026'],
-  'tiktok-algorithm-2026-complete-guide': ['ai-content-creation-business-2026'],
-  'creator-economy-trends-2026': ['ai-content-creation-business-2026'],
+  'ai-coding-assistants-comparison-2026': ['ai-tools-developers-2026', 'technical-interview-prep-2026'],
+  'learn-programming-2026-complete-guide': ['technical-interview-prep-2026', 'ats-resume-guide-2026'],
+  'tech-skills-demand-2026': ['technical-interview-prep-2026', 'ats-resume-guide-2026', '5-job-offers-30-days-ai'],
+  'ai-side-hustles-make-money-2026': ['ai-automation-business-ideas-2026', 'how-to-start-an-ai-automation-agency-2026'],
+  'tiktok-algorithm-2026-complete-guide': [],
+  'creator-economy-trends-2026': [],
 
   // NEW: Additional trend → blog mappings for internal linking blitz
   'cybersecurity-skills-gap-2026': ['ai-cybersecurity-guide-2026'],
@@ -116,29 +116,29 @@ const tagToBlogMap: Record<string, string[]> = {
   'artificial intelligence': ['autonomous-ai-agents-examples-2026', 'ai-tools-developers-2026'],
   'agent': ['autonomous-ai-agents-examples-2026'],
   'automation': ['autonomous-ai-agents-examples-2026', 'ai-automation-business-ideas-2026'],
-  'programming': ['faang-interview-playbook-2026', 'ats-resume-guide-2026', 'technical-interview-prep-2026'],
-  'coding': ['faang-interview-playbook-2026', 'ats-resume-guide-2026', 'technical-interview-prep-2026'],
-  'career': ['faang-interview-playbook-2026', 'ats-resume-guide-2026', 'technical-interview-prep-2026', '5-job-offers-30-days-ai'],
-  'interview': ['faang-interview-playbook-2026', 'technical-interview-prep-2026'],
+  'programming': ['technical-interview-prep-2026', 'ats-resume-guide-2026'],
+  'coding': ['technical-interview-prep-2026', 'ats-resume-guide-2026'],
+  'career': ['ats-resume-guide-2026', 'technical-interview-prep-2026', '5-job-offers-30-days-ai'],
+  'interview': ['technical-interview-prep-2026'],
   'resume': ['ats-resume-guide-2026', 'best-free-resume-builders-2026', 'built-resume-builder-48-hours'],
   'startup': ['ai-automation-business-ideas-2026', 'how-to-start-an-ai-automation-agency-2026'],
   'seo': ['website-audit-checklist-2026', 'on-site-seo-guide-2026'],
   'website': ['website-audit-checklist-2026', 'website-code-audit-guide'],
   'audit': ['website-audit-checklist-2026', 'website-code-audit-guide'],
-  'side hustle': ['best-ai-tools-make-money-2026', 'ai-automation-business-ideas-2026'],
-  'freelance': ['best-ai-tools-make-money-2026', 'ai-automation-agency-pricing-2026'],
-  'tiktok': ['ai-content-creation-business-2026'],
-  'content creation': ['ai-content-creation-business-2026'],
+  'side hustle': ['ai-automation-business-ideas-2026', 'how-to-start-an-ai-automation-agency-2026'],
+  'freelance': ['ai-automation-agency-pricing-2026', 'how-to-start-an-ai-automation-agency-2026'],
+  'tiktok': [],
+  'content creation': [],
 
   // NEW: Additional tag → blog mappings for internal linking blitz
   'cybersecurity': ['ai-cybersecurity-guide-2026'],
   'cloud': ['ai-automation-business-ideas-2026'],
   'devops': ['website-code-audit-guide'],
   'quantum': ['ai-tools-developers-2026'],
-  'creator': ['ai-content-creation-business-2026'],
+  'creator': [],
   'green tech': ['ai-automation-business-ideas-2026'],
   'sustainability': ['ai-automation-business-ideas-2026'],
-  'social media': ['ai-content-creation-business-2026'],
+  'social media': [],
   'mobile': ['website-code-audit-guide'],
   'security': ['ai-cybersecurity-guide-2026'],
 };
@@ -228,7 +228,7 @@ export function getRelatedBlogPostsForTrend(slug: string): RelatedBlogPost[] {
 
   // Category-based fallback
   const categoryBlogMap: Record<string, string[]> = {
-    'career': ['faang-interview-playbook-2026', 'ats-resume-guide-2026'],
+    'career': ['ats-resume-guide-2026', 'technical-interview-prep-2026'],
     'technology': ['website-audit-checklist-2026'],
     'gaming': [],
   };
