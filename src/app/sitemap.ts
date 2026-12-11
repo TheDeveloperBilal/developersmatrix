@@ -82,6 +82,15 @@ const GAME_DATES: Record<string, string> = {
   'borderlands-4': '2026-12-11',
   'elden-ring-nightreign': '2026-12-11',
   'battlefield-6': '2026-12-11',
+  // Round 59: Tier 2 batch 3, sourced PC notes.
+  'split-fiction': '2026-12-11',
+  'path-of-exile-2': '2026-12-11',
+  'resident-evil-requiem': '2026-12-11',
+  'crimson-desert': '2026-12-11',
+  'call-of-duty-black-ops-7': '2026-12-11',
+  'call-of-duty-modern-warfare-4': '2026-12-11',
+  'forza-horizon-6': '2026-12-11',
+  'the-sims-4': '2026-12-11',
 };
 
 // Used only if a page is added without a date above, so it never gets a fake "today".
