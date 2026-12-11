@@ -177,7 +177,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['FPS', 'Multiplayer', 'Military', 'Action', 'Competitive'],
     trending: true,
-    popularity: 95
+    popularity: 95,
+    pcNotes: [
+      { text: 'Battlefield 6 does not run on Steam Deck or Linux. Its kernel level Javelin anti cheat does not work there, and EA executive Vince Zampella confirmed the game does not work on the Deck.', source: { label: 'Tom\'s Hardware', url: 'https://www.tomshardware.com/video-games/battlefield-6s-javelin-anti-cheat-secure-boot-requirement-could-kill-its-steam-deck-support', date: 'August 2, 2025' } },
+    ],
   },
   {
     id: 'split-fiction',
@@ -615,7 +618,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Magic', 'Open World', 'RPG', 'Adventure', 'Fantasy'],
     trending: false,
-    popularity: 85
+    popularity: 85,
+    pcNotes: [
+      { text: 'A free PC update in January 2025 added official mod support, with a Creator Kit and an in game mod browser, along with NVIDIA DLSS 4 and new ray tracing features. Avalanche warned that some older visual mods may break after it.', source: { label: 'WB Games: Hogwarts Legacy patch notes', url: 'https://portkeygamessupport.wbgames.com/hc/en-us/articles/38047186194579', date: 'January 30, 2025' } },
+      { text: 'A November 2026 update added optimized settings and a virtual keyboard for Steam Deck OLED and Steam Machine, plus DLSS 5 for GeForce RTX 50 series cards (off by default) and XeSS Multi Frame Generation.', source: { label: 'MIXED', url: 'https://mixed-news.com/en/hogwarts-legacy-pc-update-steam-deck-oled-machine-xess/', date: 'November 6, 2026' } },
+    ],
   },
   {
     id: 'starfield',
@@ -657,7 +664,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Space', 'RPG', 'Open World', 'Sci Fi', 'Exploration'],
     trending: false,
-    popularity: 75
+    popularity: 75,
+    pcNotes: [
+      { text: 'Starfield launched with AMD FSR 2 as its only upscaler. Update 1.8.86 added NVIDIA DLSS with frame generation, DLAA and Reflex in November 2023, about ten weeks after release.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/xbox/starfield-dlss-update-now-available-in-steam-beta-coming-later-this-month-for-all-xbox-and-pc-players', date: 'November 20, 2023' } },
+      { text: 'A February 2024 patch added AMD FSR 3 and Intel XeSS, so all three major upscalers are now in the game.', source: { label: 'TechRadar', url: 'https://www.techradar.com/gaming/consoles-pc/starfields-latest-patch-adds-options-for-fsr-3-and-xess-support', date: 'February 2024' } },
+    ],
   },
   {
     id: 'alan-wake-2',
@@ -973,7 +984,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Hero Shooter', 'Free to Play', 'Multiplayer', 'Competitive'],
     trending: true,
-    popularity: 90
+    popularity: 90,
+    pcNotes: [
+      { text: 'Marvel Rivals is officially Windows only on PC. Around New Year 2025 its anti cheat wrongly banned players running it through compatibility layers on Steam Deck, Linux and Mac, some until the year 2124. NetEase reversed the bans and apologised.', source: { label: 'AppleInsider', url: 'https://appleinsider.com/articles/25/01/04/netease-reverses-bans-on-macos-linux-players-of-marvel-rivals', date: 'January 4, 2025' } },
+    ],
   },
   {
     id: 'apex-legends',
@@ -1059,7 +1073,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Action RPG', 'Cooperative', 'Hunting', 'Multiplayer'],
     trending: true,
-    popularity: 86
+    popularity: 86,
+    pcNotes: [
+      { text: 'Capcom released a free Monster Hunter Wilds Benchmark on Steam before launch. It is a 29 GB download, runs for about six minutes and lets you check your PC before buying.', source: { label: 'TechPowerUp', url: 'https://techpowerup.com/332188/capcom-releases-monster-hunter-wilds-pc-performance-benchmark-tool', date: 'February 6, 2025' } },
+      { text: 'After a PC performance patch on January 27, 2026, players reported smoother frame rates and better stability. The game is still not rated for Steam Deck, but after the patch it became playable there at reduced settings.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/pc-gaming/monster-hunter-wilds-pc-performance-patch-is-a-resounding-success', date: 'January 29, 2026' } },
+    ],
   },
   {
     id: 'black-myth-wukong',
@@ -1188,7 +1206,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Looter Shooter', 'Cooperative', 'FPS', 'RPG'],
     trending: true,
-    popularity: 84
+    popularity: 84,
+    pcNotes: [
+      { text: 'Borderlands 4 launched in September 2025 with widespread PC performance complaints and a Mixed Steam rating. Six months later Gearbox said it had made major improvements but still had more to do, so check recent patch notes before judging it on old reviews.', source: { label: 'GamesRadar+', url: 'https://www.gamesradar.com/games/borderlands/6-months-after-borderlands-4-launch-gearbox-admits-we-have-more-to-do-to-fix-ongoing-pc-performance-issues-but-promises-were-in-it-for-the-long-haul/', date: 'March 25, 2026' } },
+    ],
   },
   {
     id: 'elden-ring-nightreign',
@@ -1228,7 +1249,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Soulslike', 'Cooperative', 'Roguelike', 'Action RPG'],
     trending: false,
-    popularity: 82
+    popularity: 82,
+    pcNotes: [
+      { text: 'Like Elden Ring, Nightreign is capped at 60 fps on PC, and its pre rendered cutscenes play at 30 fps. There is no option to swap the default anti aliasing for an upscaler such as FSR or DLAA.', source: { label: 'PC Gamer', url: 'https://www.pcgamer.com/hardware/elden-ring-nightreign-pc-performance-analysis-a-bare-bones-console-port-with-glitches-a-plenty', date: 'May 28, 2025' } },
+      { text: 'In PC Gamer\'s testing, some Radeon cards (RX 6750 XT and RX 7900 XT) were stuck at 30 fps. Forcing vsync off in AMD\'s Adrenalin software removed that cap but caused heavy screen tearing.', source: { label: 'PC Gamer', url: 'https://www.pcgamer.com/hardware/elden-ring-nightreign-pc-performance-analysis-a-bare-bones-console-port-with-glitches-a-plenty', date: 'May 28, 2025' } },
+    ],
   },
   // ==================== ADDED 23 OCTOBER 2026 ====================
   // Each entry below was copied from its source on 23 October 2026.
@@ -1354,7 +1379,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['RPG', 'Open World', 'Medieval', 'Story Rich'],
     trending: false,
-    popularity: 87
+    popularity: 87,
+    pcNotes: [
+      { text: 'Warhorse built the game on a heavily modified version of CryEngine, and it is a big step up in optimization and performance over the first game.', source: { label: 'GamingBolt', url: 'https://gamingbolt.com/kingdom-come-deliverance-2-tech-analysis-ps5-vs-pc-comparison-graphics-overview-and-more', date: 'February 5, 2025' } },
+      { text: 'On Steam Deck the game defaults to the Low preset at 800p with no upscaling.', source: { label: 'overkill.wtf', url: 'https://overkill.wtf/kingdom-come-deliverance-2-best-settings-steam-deck', date: 'February 3, 2025' } },
+    ],
   },
   {
     id: 'assassins-creed-shadows',
