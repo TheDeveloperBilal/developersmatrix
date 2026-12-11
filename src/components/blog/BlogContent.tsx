@@ -296,7 +296,10 @@ export function BlogContent({ content }: { content: string }) {
       // Line breaks
       .replace(/\n\n/g, '\n')
       // Paragraphs - but not lines that already start with HTML tags
-      .replace(/^(?!<[hbltcsrpid a]|$)(.+)$/gm, '<p class="blog-p">$1</p>');
+      // Wrap every line that is not already a block element. Lines that start with
+      // inline markup (bold, a link, inline code) still need their own paragraph,
+      // otherwise two of them in a row run together on one line.
+      .replace(/^(?!<(?:h[1-6]|ul|ol|li|div|table|blockquote|pre|img|hr|p)[\s>]|$)(.+)$/gm, '<p class="blog-p">$1</p>');
 
     // Wrap adjacent li elements in ul/ol
     html = html.replace(/(<li class="blog-li">.*?<\/li>\n?)+/g, (match) => {
