@@ -73,6 +73,38 @@ const nextConfig: NextConfig = {
   },
   redirects: async () => {
     return [
+      // Round 62 (11 Dec 2026): hidden pages that overlapped a stronger live page
+      // on the same topic are merged into it, so ranking signals go to one page.
+      {
+        source: "/trends/quantum-computing-practical-guide-2026",
+        destination: "/blog/quantum-computing-advancements-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/cybersecurity-ai-automation-2026",
+        destination: "/trends/ai-cybersecurity-threats-protection-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/best-ai-tools-make-money-2026",
+        destination: "/trends/ai-side-hustles-make-money-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/faang-interview-playbook-2026",
+        destination: "/blog/technical-interview-prep-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/ai-content-creation-business-2026",
+        destination: "/blog/ai-automation-business-ideas-2026",
+        permanent: true,
+      },
+      {
+        source: "/trends/ai-automation-agency-guide",
+        destination: "/blog/how-to-start-an-ai-automation-agency-2026",
+        permanent: true,
+      },
       // Round 30 (30 Oct 2026): thin or duplicate pages merged into the strongest
       // page on the same topic. Each is a single hop to a live 200 page.
       {
