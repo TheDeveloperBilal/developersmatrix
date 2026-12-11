@@ -221,7 +221,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Cooperative', 'Adventure', 'Action', 'Multiplayer', 'Story Rich'],
     trending: true,
-    popularity: 88
+    popularity: 88,
+    pcNotes: [
+      { text: 'Split Fiction is Steam Deck Verified and runs natively through Steam, so the Steam version does not need the EA app. You only need a free EA account to play with a friend on another platform.', source: { label: 'EA: Split Fiction PC specs and Steam Deck', url: 'https://www.ea.com/games/split-fiction/split-fiction/news/steam-deck-verified-pc-specs', date: 'February 27, 2025' } },
+      { text: 'Only one player needs to own the game. The free Friend\'s Pass lets a second player join for the whole game online, across PC, PS5 and Xbox.', source: { label: 'EA: Split Fiction Friend\'s Pass', url: 'https://www.ea.com/games/split-fiction/split-fiction/features/friends-pass-pc', date: 'checked December 11, 2026' } },
+    ],
   },
   {
     id: 'clair-obscur-expedition-33',
@@ -273,13 +277,13 @@ export const gamesDatabase: Game[] = [
     name: 'Path of Exile 2',
     developer: 'Grinding Gear Games',
     publisher: 'Grinding Gear Games',
-    releaseDate: 'December 6, 2024 (early access)',
+    releaseDate: 'December 11, 2026 (early access from December 6, 2024)',
     genre: ['Action RPG', 'Dark Fantasy', 'Online'],
     rating: 0,
-    price: '$29.99 (early access)',
+    price: 'Free to Play (from December 11, 2026)',
     platforms: ['PC', 'PS5', 'Xbox Series X|S'],
     imageUrl: '/images/games/generic-game.png',
-    description: 'Path of Exile 2 is the sequel to Grinding Gear Games’ online action RPG, currently in early access, with a new campaign, new classes and a reworked combat system.',
+    description: 'Path of Exile 2 is the sequel to Grinding Gear Games’ online action RPG. It leaves early access and becomes free to play on December 11, 2026, with a new campaign, new classes and a reworked combat system.',
     minimumRequirements: {
       os: 'Windows 10',
       processor: 'Intel Core i7-7700 / AMD Ryzen 5 2500X',
@@ -307,7 +311,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Action RPG', 'Loot', 'Dark Fantasy', 'Multiplayer'],
     trending: true,
-    popularity: 92
+    popularity: 92,
+    pcNotes: [
+      { text: 'Path of Exile 2 leaves early access on December 11, 2026 and becomes free to play, with optional purchases for cosmetics and extra stash tabs.', source: { label: 'RPG Site', url: 'https://www.rpgsite.net/news/21468-path-of-exile-2-steam-deck-verified-valve-rating', date: 'September 24, 2026' } },
+      { text: 'Valve rated it Steam Deck Verified in September 2026. It had been rated Playable before that, mainly because of small text.', source: { label: 'RPG Site', url: 'https://www.rpgsite.net/news/21468-path-of-exile-2-steam-deck-verified-valve-rating', date: 'September 24, 2026' } },
+    ],
   },
   {
     id: 'gta-6',
@@ -1296,7 +1304,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Horror', 'Survival', 'Story Rich', 'Capcom'],
     trending: true,
-    popularity: 90
+    popularity: 90,
+    pcNotes: [
+      { text: 'Path tracing works only on NVIDIA RTX cards and has to be used with DLSS or DLAA. The game supports both DLSS and AMD FSR 4 with frame generation, but not Intel XeSS.', source: { label: 'Overclock3D', url: 'https://overclock3d.net/reviews/software/resident-evil-requiem-pc-tech-review/1', date: 'February 28, 2026' } },
+      { text: 'It supports native ultrawide aspect ratios and HDR on PC.', source: { label: 'PCGamesN', url: 'https://www.pcgamesn.com/resident-evil-requiem/best-settings', date: 'checked December 11, 2026' } },
+    ],
   },
   {
     id: 'crimson-desert',
@@ -1337,7 +1349,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Open World', 'Action', 'Adventure', 'Fantasy'],
     trending: true,
-    popularity: 88
+    popularity: 88,
+    pcNotes: [
+      { text: 'Crimson Desert runs on Pearl Abyss\'s own BlackSpace Engine and launched on Mac alongside PC and consoles. On Mac a "For this Mac" preset picks the settings and resolution for your hardware.', source: { label: 'Worthplaying', url: 'https://worthplaying.com/article/2026/3/10/news/149265-crimson-desert-reveals-pc-system-requirements-and-console-performance-specifications', date: 'March 10, 2026' } },
+      { text: 'In DSOGaming\'s review testing it ran smoothly on PC with no major stuttering, and turning on ray tracing cost only 3 to 4 fps.', source: { label: 'DSOGaming PC performance analysis', url: 'https://www.dsogaming.com/?p=193525', date: 'March 2026' } },
+    ],
   },
   {
     id: 'kingdom-come-deliverance-2',
@@ -1470,7 +1486,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['FPS', 'Multiplayer', 'Zombies', 'Military'],
     trending: true,
-    popularity: 91
+    popularity: 91,
+    pcNotes: [
+      { text: 'Black Ops 7 does not run on Steam Deck or Linux. Its Ricochet anti cheat is listed as broken under Proton, like the other recent Call of Duty games.', source: { label: 'GamingOnLinux anti cheat list', url: 'https://www.gamingonlinux.com/anticheat/vendor/ricochet-anti-cheat/', date: 'August 7, 2025' } },
+    ],
   },
   // ==================== ADDED 28 OCTOBER 2026 ====================
   // Each entry below was copied from its source on 28 October 2026.
@@ -1653,7 +1672,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['FPS', 'Multiplayer', 'Military', 'Call of Duty'],
     trending: true,
-    popularity: 92
+    popularity: 92,
+    pcNotes: [
+      { text: 'Beenox built the PC version with Infinity Ward. It has more than 800 settings and a PC only Enhanced FOV option, which widens the view at the edges of the screen without changing the centre.', source: { label: 'Call of Duty blog', url: 'https://www.callofduty.com/blog/2026/09/call-of-duty-modern-warfare-4-pc-trailer-tech-specs-features', date: 'September 29, 2026' } },
+      { text: 'It supports NVIDIA DLSS 4.5, with real time ray tracing across the campaign, multiplayer and DMZ.', source: { label: 'Call of Duty: Modern Warfare 4 PC page', url: 'https://www.callofduty.com/modernwarfare4/pc', date: 'checked December 11, 2026' } },
+    ],
   },
   {
     id: 'forza-horizon-6',
@@ -1695,7 +1718,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Racing', 'Open World', 'Cars', 'Multiplayer'],
     trending: true,
-    popularity: 88
+    popularity: 88,
+    pcNotes: [
+      { text: 'Forza Horizon 6 was Steam Deck Verified at launch and is optimized for other PC handhelds, including the Xbox ROG Ally and Ally X.', source: { label: 'Forza.net', url: 'https://forza.net/news/forza-horizon-6-steam-deck', date: 'May 12, 2026' } },
+      { text: 'Progress carries over between platforms with cross save, including the PS5 version when it arrives.', source: { label: 'Gameranx', url: 'https://gameranx.com/updates/id/562664/article/forza-horizon-6-will-be-steam-deck-verified-at-launch/', date: 'May 13, 2026' } },
+    ],
   },
   {
     id: 'the-sims-4',
@@ -1744,7 +1771,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Life Sim', 'Simulation', 'Building', 'Casual'],
     trending: true,
-    popularity: 92
+    popularity: 92,
+    pcNotes: [
+      { text: 'The Sims 4 runs through the EA app, even when you start it from Steam. When EA replaced Origin with the EA app, the game stopped working on Steam Deck until Valve reviewed it again and marked it Playable in January 2023.', source: { label: 'GamingOnLinux', url: 'https://gamingonlinux.com/2023/01/valve-marks-some-ea-games-playable-on-steam-deck-again-like-sims-4-jedi-fallen-order', date: 'January 24, 2023' } },
+      { text: 'On Mac the game also needs the EA app, which requires macOS Catalina or later.', source: { label: 'EA Help', url: 'https://help.ea.com/sv/articles/the-sims/the-sims-4/base-game-install/', date: 'checked December 11, 2026' } },
+    ],
   }
 ];
 
