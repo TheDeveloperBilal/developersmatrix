@@ -130,7 +130,12 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Extraction', 'Shooter', 'Action', 'Multiplayer', 'Cooperative'],
     trending: true,
-    popularity: 85
+    popularity: 85,
+    pcNotes: [
+      { text: 'ARC Raiders became Steam Deck Verified in November 2025, about a month after launch. The change came from Valve\'s Proton 10 update rather than a patch from Embark; before that, Deck owners needed the community Proton GE build.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/good-news-arc-raiders-is-now-steam-deck-verified-after-the-proton-10-release', date: 'November 21, 2025' } },
+      { text: 'In May 2026 Embark said it was testing a new kernel level anti cheat for ARC Raiders. Until then it was one of only a handful of big shooters rated Platinum on ProtonDB, because its Easy Anti-Cheat setup worked on Linux.', source: { label: 'TechPowerUp', url: 'https://www.techpowerup.com/348897/arc-raiders-dev-tests-new-kernel-level-anti-cheat-solution-raising-questions-about-linux-support', date: 'May 8, 2026' } },
+      { text: 'The staged switch to Denuvo Anti-Cheat stopped the game working on Linux and Steam Deck for many players until Valve updated Proton Hotfix in June 2026. If it fails to launch on SteamOS, make sure Proton Hotfix is up to date.', source: { label: 'GamingOnLinux', url: 'https://www.gamingonlinux.com/2026/06/valve-update-proton-hotfix-for-arc-raiders-compatibility-on-linux-steamos/', date: 'June 18, 2026' } },
+    ],
   },
   {
     id: 'battlefield-6',
@@ -429,7 +434,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Sandbox', 'Social', 'Platform', 'Free to Play', 'Family Friendly'],
     trending: false,
-    popularity: 94
+    popularity: 94,
+    pcNotes: [
+      { text: 'Roblox does not run on Linux or Steam Deck. Since an update in early 2024 the Windows client shows a "Wine is not supported" message, an intentional block that followed the rollout of its Hyperion anti cheat.', source: { label: 'GamingOnLinux', url: 'https://gamingonlinux.com/2024/03/game-over-for-roblox-on-linux-steam-deck-as-its-now-blocked/', date: 'March 1, 2024' } },
+    ],
   },
   // ==================== ESTABLISHED TITLES ====================
   {
@@ -517,7 +525,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Soulslike', 'Open World', 'Difficult', 'RPG', 'Fantasy'],
     trending: false,
-    popularity: 91
+    popularity: 91,
+    pcNotes: [
+      { text: 'Elden Ring on PC is capped at 60 fps and has no native ultrawide support, so a faster GPU or a 144Hz monitor will not raise the frame rate above 60.', source: { label: 'PC Gamer', url: 'https://pcgamer.com/elden-ring-is-a-reminder-that-frame-rate-isnt-everything', date: 'March 16, 2022' } },
+      { text: 'It has been Steam Deck Verified since launch day.', source: { label: 'Notebookcheck', url: 'https://www.notebookcheck.net/Steam-Deck-handles-Elden-Ring-with-aplomb-as-Bandai-Namco-promises-performance-improvements.604559.0.html', date: 'February 25, 2022' } },
+    ],
   },
   {
     id: 'baldurs-gate-3',
@@ -558,7 +570,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Turn Based', 'RPG', 'Fantasy', 'Cooperative', 'Story Rich'],
     trending: false,
-    popularity: 93
+    popularity: 93,
+    pcNotes: [
+      { text: 'Patch 8, the final major patch, arrived in April 2025 and added cross play between PC and consoles, a photo mode and 12 new subclasses.', source: { label: 'Larian Studios', url: 'https://baldursgate3.game/news/the-final-patch-new-subclasses-photo-mode-and-cross-play_138', date: 'April 15, 2025' } },
+      { text: 'Baldur\'s Gate 3 is Steam Deck Verified, and Patch 8 set AMD FSR 2.2 to Quality by default on the Deck.', source: { label: 'GamingOnLinux', url: 'https://www.gamingonlinux.com/2025/04/the-final-baldurs-gate-3-patch-is-out-now-with-cross-play-photo-mode-new-subclasses/', date: 'April 2025' } },
+    ],
   },
   {
     id: 'hogwarts-legacy',
@@ -682,7 +698,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Horror', 'Thriller', 'Mystery', 'Third Person', 'Psychological'],
     trending: false,
-    popularity: 86
+    popularity: 86,
+    pcNotes: [
+      { text: 'At launch Alan Wake 2 relied on mesh shaders, which only GeForce RTX 20 and Radeon RX 6000 series cards and newer support. Patch 1.0.16.1 in March 2024 added a faster path for older cards and lowered the minimum GPU to the GTX 1070 and RX 5600 XT shown on this page.', source: { label: 'Wccftech', url: 'https://wccftech.com/alan-wake-2-revised-pc-requirements-patch-performance/', date: 'March 6, 2024' } },
+      { text: 'Even after that patch, a GTX 10 series card will struggle to reach 60 fps, so treat the minimum spec as a 30 fps target.', source: { label: 'KitGuru', url: 'https://www.kitguru.net/gaming/matthew-wilson/remedy-ships-update-for-alan-wake-2-with-new-optimisations-to-support-older-gpus/', date: 'March 6, 2024' } },
+    ],
   },
   {
     id: 'counter-strike-2',
@@ -994,7 +1014,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Battle Royale', 'FPS', 'Free to Play', 'Multiplayer'],
     trending: false,
-    popularity: 87
+    popularity: 87,
+    pcNotes: [
+      { text: 'Apex Legends does not run on Steam Deck or Linux. EA blocked Linux in October 2024, saying it could not tell a real Steam Deck from cheat software pretending to be one, and the game is now rated Unsupported on Deck.', source: { label: 'PC Gamer', url: 'https://pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats', date: 'October 31, 2024' } },
+      { text: 'The only way to play it on a Steam Deck now is to install Windows on the device.', source: { label: 'Engadget', url: 'https://www.engadget.com/gaming/pc/apex-legends-is-no-longer-available-for-the-steam-deck-184431149.html', date: 'October 31, 2024' } },
+    ],
   },
   {
     id: 'monster-hunter-wilds',
@@ -1076,7 +1100,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Action RPG', 'Soulslike', 'Mythology', 'Story Rich'],
     trending: false,
-    popularity: 84
+    popularity: 84,
+    pcNotes: [
+      { text: 'Game Science released a free Black Myth: Wukong Benchmark Tool on Steam eight days before launch. It is separate from the game and not playable, but it renders a real in game scene, so you can test your PC before buying.', source: { label: 'Steam: Black Myth: Wukong Benchmark Tool', url: 'https://store.steampowered.com/app/3132990/Black_Myth_Wukong_Benchmark_Tool/', date: 'August 12, 2024' } },
+      { text: 'The PC version has full ray tracing (path tracing) and supports NVIDIA DLSS 3 with frame generation, as well as AMD FSR, Intel XeSS and Unreal Engine TSR for upscaling.', source: { label: 'NVIDIA', url: 'https://www.nvidia.com/en-us/geforce/news/black-myth-wukong-full-ray-tracing-dlss-3/', date: 'August 20, 2024' } },
+    ],
   },
   {
     id: 'hollow-knight-silksong',
@@ -1367,7 +1395,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Open World', 'Stealth', 'Action RPG', 'Historical'],
     trending: false,
-    popularity: 86
+    popularity: 86,
+    pcNotes: [
+      { text: 'Assassin\'s Creed Shadows was Steam Deck Verified at launch, although Ubisoft had said a month earlier that the Deck did not meet its minimum hardware requirements.', source: { label: 'TechPowerUp', url: 'https://www.techpowerup.com/334131/assassins-creed-shadows-gets-steam-deck-verified-rating-ahead-of-launch-graphics-settings-locked-until-later-update', date: 'March 14, 2025' } },
+      { text: 'It supports DLSS 3.7, FSR 3.1 and XeSS 2 for both upscaling and frame generation, and you can mix them, for example upscaling with one and generating frames with another.', source: { label: 'Ubisoft: Assassin\'s Creed Shadows tech Q&A', url: 'https://www.ubisoft.com/en-gb/game/assassins-creed/news/4XbPPtFyQEtIMWrA9xVDmZ/assassins-creed-shadows-tech-qa', date: 'March 12, 2025' } },
+    ],
   },
   {
     id: 'call-of-duty-black-ops-7',

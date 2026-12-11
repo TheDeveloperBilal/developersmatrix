@@ -58,17 +58,21 @@ const GAME_DATES: Record<string, string> = {
   'gta-5': '2026-12-01',
   'gta-6': '2026-11-19',
   'counter-strike-2': '2026-12-11',
-  'apex-legends': '2026-11-12',
+  'apex-legends': '2026-12-11',
   'cyberpunk-2077': '2026-12-01',
-  'arc-raiders': '2026-11-12',
-  'black-myth-wukong': '2026-11-12',
-  'assassins-creed-shadows': '2026-11-12',
-  'alan-wake-2': '2026-11-12',
+  'arc-raiders': '2026-12-11',
+  'black-myth-wukong': '2026-12-11',
+  'assassins-creed-shadows': '2026-12-11',
+  'alan-wake-2': '2026-12-11',
   'clair-obscur-expedition-33': '2026-12-01',
   // Round 55: sourced PC notes, so these pages are indexable again.
   'minecraft': '2026-12-11',
   'red-dead-redemption-2': '2026-12-11',
   'valorant': '2026-12-11',
+  // Round 57: Tier 2 batch 1, sourced PC notes.
+  'elden-ring': '2026-12-11',
+  'baldurs-gate-3': '2026-12-11',
+  'roblox': '2026-12-11',
 };
 
 // Used only if a page is added without a date above, so it never gets a fake "today".
