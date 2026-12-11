@@ -92,8 +92,8 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
             <span className="gradient-text">Blog</span> & Insights
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
-            Practical guides on website audits, SEO and the tools developers use,
-            with original data where we have it.
+            Practical guides on website audits, SEO, AI tools and automation,
+            with sources for every claim and original data where we have it.
           </p>
 
           {/* Search */}

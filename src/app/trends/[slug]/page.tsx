@@ -331,7 +331,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   15 AI Side Hustles at a Glance
                 </h2>
                 <p className="text-slate-600 dark:text-slate-400 mb-4">
-                  Compare all 15 hustles by tools needed, estimated earning ceiling, barrier to entry, and who each is best for.
+                  Compare all 15 hustles by the tools people use, how the work gets paid, how hard it is to start, and who each one suits.
                 </p>
                 <div className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                   <Table>
@@ -339,7 +339,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       <TableRow className="bg-slate-50 dark:bg-slate-800/50">
                         <TableHead className="font-bold">Hustle</TableHead>
                         <TableHead className="font-bold">Top Tools</TableHead>
-                        <TableHead className="font-bold">Earning Ceiling</TableHead>
+                        <TableHead className="font-bold">How You Get Paid</TableHead>
                         <TableHead className="font-bold">Barrier</TableHead>
                         <TableHead className="font-bold">Best For</TableHead>
                       </TableRow>
@@ -349,7 +349,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                         <TableRow key={i} className="hover:bg-purple-50/50 dark:hover:bg-purple-500/5">
                           <TableCell className="font-medium text-slate-900 dark:text-white">{row.name}</TableCell>
                           <TableCell className="text-slate-600 dark:text-slate-400">{row.tools}</TableCell>
-                          <TableCell className="text-green-600 dark:text-green-400 font-semibold">{row.earningCeiling}</TableCell>
+                          <TableCell className="text-slate-700 dark:text-slate-300">{row.earningCeiling}</TableCell>
                           <TableCell>
                             <Badge className={
                               row.barrier === 'Low'

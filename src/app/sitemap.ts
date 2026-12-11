@@ -23,7 +23,7 @@ const PAGE_DATES: Record<string, string> = {
   '/privacy': '2026-10-08',
   '/terms': '2026-10-08',
   '/gta-6': '2026-11-19',
-  '/trends': '2026-10-15',
+  '/trends': '2026-12-11',
   '/tools': '2026-11-09',
   '/services/website-audit': '2026-10-15',
   '/editorial-policy': '2026-12-01',
@@ -111,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/contact`, lastModified: dateFor('/contact'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/cookies`, lastModified: dateFor('/cookies'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/gta-6`, lastModified: dateFor('/gta-6'), changeFrequency: 'daily', priority: 0.9 },
-    // /trends is noindexed since Round 54, so it is left out here.
+    { url: `${baseUrl}/trends`, lastModified: dateFor('/trends'), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/tools`, lastModified: dateFor('/tools'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/privacy`, lastModified: dateFor('/privacy'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: dateFor('/terms'), changeFrequency: 'yearly', priority: 0.3 },
