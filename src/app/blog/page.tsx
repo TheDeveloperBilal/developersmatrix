@@ -48,7 +48,7 @@ export default function BlogPage() {
             All articles
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-            {posts.length} guides on AI tools, SEO, automation and developer careers.
+            {posts.length} guides on website audits, SEO and developer tools.
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2">
             {posts.map((post) => (
