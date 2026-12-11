@@ -387,7 +387,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Sandbox', 'Survival', 'Creative', 'Multiplayer', 'Family Friendly'],
     trending: false,
-    popularity: 96
+    popularity: 96,
+    pcNotes: [
+      { text: 'In July 2026 Mojang raised the Java Edition requirements for the first time in more than 17 years. The new baseline asks for Vulkan 1.3 support, more memory and a stronger processor.', source: { label: 'Notebookcheck', url: 'https://www.notebookcheck.net/Mojang-raises-Minecraft-Java-Edition-s-system-requirements-for-the-first-time.1352555.0.html', date: 'July 27, 2026' } },
+      { text: 'Java Edition 26.4, the Deep Freeze update, made Vulkan the default graphics backend. OpenGL is still used as a fallback on graphics cards without Vulkan 1.2 support.', source: { label: 'Minecraft.net: Java Edition 26.4', url: 'https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4', date: 'December 8, 2026' } },
+    ],
   },
   {
     id: 'roblox',
@@ -715,7 +719,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['FPS', 'Competitive', 'Esports', 'Free to Play', 'Tactical'],
     trending: false,
-    popularity: 90
+    popularity: 90,
+    pcNotes: [
+      { text: 'In October 2023 Valve warned that AMD\'s driver level Anti-Lag+ feature changed the game\'s code, and that turning it on in Counter-Strike 2 would lead to a VAC ban.', source: { label: 'PC Gamer', url: 'https://www.pcgamer.com/valve-warns-counter-strike-2-players-use-amds-anti-lag-feature-get-banned/', date: 'October 13, 2023' } },
+      { text: 'AMD Anti-Lag 2 is built into the game instead and turns on by default on supported Radeon cards. Counter-Strike 2 was the first game to support both NVIDIA Reflex and Anti-Lag 2.', source: { label: 'Tom\'s Hardware', url: 'https://www.tomshardware.com/pc-components/gpu-drivers/amd-introduces-radeon-anti-lag-2-with-full-integration-for-counter-strike-2-the-nvidia-reflex-alternative-shouldnt-trigger-cheating-bans-this-time', date: 'May 23, 2024' } },
+    ],
   },
   // ==================== ADDED 30 SEPTEMBER 2026 ====================
   {
@@ -808,7 +816,11 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['Open World', 'Western', 'Action', 'Story Rich'],
     trending: false,
-    popularity: 89
+    popularity: 89,
+    pcNotes: [
+      { text: 'Rockstar added NVIDIA DLSS in July 2021. NVIDIA says it raises frame rates by up to 45% at 4K.', source: { label: 'NVIDIA', url: 'https://www.nvidia.com/en-us/geforce/news/red-dead-redemption-2-nvidia-dlss-upgrade-out-now/', date: 'July 13, 2021' } },
+      { text: 'Title Update 1.31 added AMD FSR 2.0 and NVIDIA Reflex. Reflex only cuts lag when you play with a controller, not with mouse and keyboard.', source: { label: 'Rockstar Support: Title Update 1.31 notes', url: 'https://support.rockstargames.com/articles/rUl4IN127UGX3yFC9UGLy/red-dead-redemption-2-title-update-1-31-notes-ps4-xbox-one-pc', date: 'September 6, 2022' } },
+    ],
   },
   {
     id: 'valorant',
@@ -850,7 +862,10 @@ export const gamesDatabase: Game[] = [
     ],
     tags: ['FPS', 'Competitive', 'Esports', 'Free to Play', 'Tactical'],
     trending: true,
-    popularity: 94
+    popularity: 94,
+    pcNotes: [
+      { text: 'Patch 11.02 moved Valorant from Unreal Engine 4.27 to Unreal Engine 5.3. Riot said the change brings small performance gains and cuts the install to about half its old size on disk.', source: { label: 'Riot Games: Patch Notes 11.02', url: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-11-02/', date: 'July 29, 2025' } },
+    ],
   },
   {
     id: 'fortnite',
