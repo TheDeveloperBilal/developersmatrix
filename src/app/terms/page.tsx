@@ -4,8 +4,8 @@ import { BreadcrumbSchema } from "@/components/seo/SchemaMarkup";
 import { siteConfig } from "@/data/config";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - Usage Agreement",
-  description: "Read the terms and conditions for using Developers Matrix services and tools.",
+  title: "Terms of Service: Rules for Using Our Tools",
+  description: "The rules for using Developers Matrix tools and content, what we are and are not responsible for, and the law that governs these terms.",
   alternates: {
     canonical: `${siteConfig.url}/terms`,
   },
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: "Terms of Service | Developers Matrix",
     description: "Terms and conditions for using our services.",
     url: `${siteConfig.url}/terms`,
+    type: "website",
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, width: 1344, height: 768, alt: siteConfig.name }],
   },
 };
 

@@ -205,7 +205,7 @@ export default function BottleneckCalculatorPage() {
                       {pairs.map(({ cpu, gpu, all }) => (
                         <tr key={cpu.name + gpu.name} className="hover:bg-ink-50/70">
                           <th scope="row" className="px-4 py-2.5 font-medium text-ink-900">
-                            <a href={`?cpu=${slugify(cpu.name)}&gpu=${slugify(gpu.name)}#calculator`} className="hover:text-brand-700 hover:underline">
+                            <a href={`#cpu=${slugify(cpu.name)}&gpu=${slugify(gpu.name)}`} className="hover:text-brand-700 hover:underline">
                               {shortName(cpu.name)} with {shortName(gpu.name)}
                             </a>
                           </th>

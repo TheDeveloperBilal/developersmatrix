@@ -653,7 +653,7 @@ export default function WebsiteAuditPage() {
               </h2>
               <div className="space-y-4 text-gray-700 dark:text-gray-300">
                 <p className="leading-relaxed">
-                  Not everyone wants to download software, learn a command line tool, or pay for a subscription just to <strong>analyze a site online</strong>. That is why we built this <strong>online website auditor</strong>. It runs in your browser, needs no installation or account, and works on a phone as well as a desktop.
+                  Not everyone wants to download software, learn a command line tool, or pay for a subscription just to <strong>analyze a site online</strong>. That is why we built this <strong>online website auditor</strong>. You use it from any browser, with no installation or account, and it works on a phone as well as a desktop. The scan itself runs on our server, because it has to fetch your site.
                 </p>
                 <p className="leading-relaxed">
                   Desktop <strong>website auditor tools</strong> like Screaming Frog or Sitebulb need installing, configuring and often a licence for larger sites. They are powerful, but more than you need for a quick picture of what is broken. Whether you are a freelancer checking a client site, a developer checking a deployment, or a marketer checking a landing page before a campaign, an online audit gets you the answer in seconds.

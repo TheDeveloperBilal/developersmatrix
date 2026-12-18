@@ -30,10 +30,14 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
   const categories = useMemo(() => categoriesFrom(initialPosts), [initialPosts]);
   const topics = useMemo(() => topTagsFrom(initialPosts, 11), [initialPosts]);
 
-  // Sidebar links on article pages point here as /blog?category=... or /blog?q=...
+  // Sidebar links on article pages point here as /blog#category=... or /blog#q=...
+  // A fragment keeps the link pointing at the indexable /blog URL, because
+  // search engines ignore everything after #. Old ?category= and ?q= links
+  // still work.
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
+      new URLSearchParams(window.location.hash.slice(1)).forEach((value, key) => params.set(key, value));
       const cat = params.get('category');
       const q = params.get('q');
       if (cat && categories.some((c) => c.name === cat)) setSelectedCategory(cat);

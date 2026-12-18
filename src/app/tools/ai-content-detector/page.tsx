@@ -337,8 +337,8 @@ export default function AIContentDetectorPage() {
                   <h3 className="mb-4 font-semibold text-gray-900 dark:text-white">Related reading</h3>
                   <ul className="space-y-3 text-sm">
                     <li>
-                      <a href="/blog/ai-content-creation-business-2026" className="text-blue-600 hover:underline dark:text-blue-400">
-                        AI content creation business
+                      <a href="/blog/ai-automation-business-ideas-2026" className="text-blue-600 hover:underline dark:text-blue-400">
+                        AI content and automation business ideas
                       </a>
                     </li>
                     <li>

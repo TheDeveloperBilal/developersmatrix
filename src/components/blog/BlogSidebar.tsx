@@ -79,7 +79,7 @@ export function BlogSidebar({ currentSlug, className, recentPosts: recentPostsPr
               return (
                 <Link
                   key={category}
-                  href={`/blog?category=${encodeURIComponent(category)}`}
+                  href={`/blog#category=${encodeURIComponent(category)}`}
                   className="flex items-center justify-between p-2.5 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-950/30 transition-colors group text-sm"
                 >
                   <span className="text-foreground group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
@@ -106,7 +106,7 @@ export function BlogSidebar({ currentSlug, className, recentPosts: recentPostsPr
         <CardContent>
           <div className="flex flex-wrap gap-2">
             {popularTags.map((tag) => (
-              <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`}>
+              <Link key={tag} href={`/blog#q=${encodeURIComponent(tag)}`}>
                 <Badge
                   variant="outline"
                   className="cursor-pointer hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 dark:hover:bg-violet-950/30 dark:hover:text-violet-300 dark:hover:border-violet-800 transition-all text-xs font-normal"

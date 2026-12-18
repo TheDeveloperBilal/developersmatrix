@@ -5,9 +5,15 @@ import { InContentAd } from "@/components/ads/AdBanner";
 import { BreadcrumbSchema, FAQSchema, ItemListSchema } from "@/components/seo/SchemaMarkup";
 import { tools } from "@/data/tools";
 import { siteConfig } from "@/data/config";
+import { TOOLS_LABEL } from "@/lib/home-data";
 import ToolsDirectoryClient, { type DirectoryTool, type DirectoryCategory } from "./ToolsDirectoryClient";
 
-export const metadata: Metadata = generatePageMetadata(pageMetadata.tools);
+// The tool count in the description comes from the explorer list, so it can
+// never claim more tools than the site has.
+export const metadata: Metadata = generatePageMetadata({
+  ...pageMetadata.tools,
+  description: pageMetadata.tools.description.replace('16', TOOLS_LABEL),
+});
 
 const categories: DirectoryCategory[] = [
   { id: 'career', name: 'Career', description: 'Resumes, cover letters, interview practice and pay data' },

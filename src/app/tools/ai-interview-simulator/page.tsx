@@ -664,11 +664,6 @@ export default function InterviewSimulatorPage() {
                       </a>
                     </li>
                     <li>
-                      <a href="/blog/faang-interview-playbook-2026" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-                        FAANG Interview Playbook 2026
-                      </a>
-                    </li>
-                    <li>
                       <a href="/blog/technical-interview-prep-2026" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
                         Technical Interview Prep Guide
                       </a>

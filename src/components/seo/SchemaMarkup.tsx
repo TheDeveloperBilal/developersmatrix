@@ -243,6 +243,9 @@ export function ArticleSchema({
     description,
     author: {
       '@type': 'Person',
+      // The founder writes every indexed article. Pointing at the same @id as
+      // the site wide Person schema tells search engines it is one author.
+      ...(author === 'Syed Bilal Shah' && { '@id': PERSON_ID, url: `${SITE_URL}/about` }),
       name: author,
       ...(authorUrl && { url: authorUrl }),
       ...(authorImage && { image: authorImage }),

@@ -360,7 +360,7 @@ export default function QuickPcCheck({ games }: { games: GameOption[] }) {
                       Check storage too
                     </Link>
                     <Link
-                      href={`/tools/bottleneck-calculator?cpu=${partSlug(ok.matched.cpu)}&gpu=${partSlug(ok.matched.gpu)}&res=1080p`}
+                      href={`/tools/bottleneck-calculator#cpu=${partSlug(ok.matched.cpu)}&gpu=${partSlug(ok.matched.gpu)}&res=1080p`}
                       className="text-white/55 hover:text-white"
                     >
                       Check for a bottleneck

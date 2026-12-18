@@ -4,7 +4,7 @@ import { BreadcrumbSchema } from "@/components/seo/SchemaMarkup";
 import { siteConfig } from "@/data/config";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy - How We Use Cookies",
+  title: "Cookie Policy: How We Use Cookies",
   description: "Understand how Developers Matrix uses cookies and similar technologies to improve your experience, provide relevant advertising, and analyze site traffic.",
   alternates: {
     canonical: `${siteConfig.url}/cookies`,
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: "Cookie Policy | Developers Matrix",
     description: "Learn about our cookie usage and privacy practices.",
     url: `${siteConfig.url}/cookies`,
+    type: "website",
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, width: 1344, height: 768, alt: siteConfig.name }],
   },
 };
 

@@ -72,6 +72,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
         title: `${short} PC System Requirements: What Is Actually Confirmed`,
         description: `No PC specs have been published for ${short}. Here is the confirmed information and how to judge your own PC.`,
         url,
+        siteName: siteConfig.name,
         type: 'article',
       },
     };
@@ -94,6 +95,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
       title: `Can You Run ${game.name}? System Requirements`,
       description: `Minimum and recommended PC specs for ${game.name}, with a free compatibility check.`,
       url,
+      siteName: siteConfig.name,
       type: 'article',
     },
   };
@@ -199,7 +201,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
   const quickAnswer =
     `${maker} has not published PC system requirements for ${short}. There is no announced PC version at all. ` +
     (isGta6
-      ? `${game.name} came out on ${game.platforms.join(' and ')} on ${game.releaseDate}, and there was still no PC news at launch. `
+      ? `${game.name} came out on ${game.platforms.join(' and ')} on ${game.releaseDate}, and there was still no PC news at launch. In December 2026 Take-Two's copyright takedown notices against fan made PC ports mentioned a build made "prior to Take-Two's commercial release", which hints at a PC version but is not an announcement. `
       : `${game.name} is listed for ${game.platforms.join(' and ')} on ${game.releaseDate}. `) +
     `Every minimum and recommended spec chart you have seen for ${short} on PC is somebody's estimate, including the ones formatted to look official.`;
 
@@ -218,7 +220,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
     },
     {
       question: `Is ${short} coming to PC?`,
-      answer: `${maker} has not said so. The announced platform list is ${game.platforms.join(' and ')}, with no PC entry. Previous Rockstar titles did reach PC eventually: Grand Theft Auto V arrived on consoles in September 2013 and on PC in April 2015, and Red Dead Redemption 2 arrived on consoles in October 2018 and on PC in November 2019. The gaps were nineteen and thirteen months. That pattern is a reasonable expectation, not an announcement.`,
+      answer: `${maker} has not said so. The announced platform list is ${game.platforms.join(' and ')}, with no PC entry. Previous Rockstar titles did reach PC eventually: Grand Theft Auto V arrived on consoles in September 2013 and on PC in April 2015, and Red Dead Redemption 2 arrived on consoles in October 2018 and on PC in November 2019. The gaps were nineteen and thirteen months. That pattern is a reasonable expectation, not an announcement.${isGta6 ? ` The only newer hint is legal wording: Take-Two's December 1, 2026 takedown notice on GitHub describes a fan made PC build made "prior to Take-Two's commercial release". It gives no date.` : ''}`,
     },
     {
       question: `When is the ${short} PC release date?`,
@@ -494,7 +496,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
             </p>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-5">
               For a frame rate, the{' '}
-              <Link href="/tools/fps-calculator?game=gta-5" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">FPS Calculator</Link>{' '}
+              <Link href="/tools/fps-calculator#game=gta-5" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">FPS Calculator</Link>{' '}
               shows what your graphics card gets in GTA 5 Enhanced at maximum settings with ray tracing, based on
               published benchmark results. {short} is a newer and much bigger game, so expect it to ask more of your card than that.
             </p>
@@ -597,7 +599,7 @@ export default async function GamePage({ params }: GamePageProps) {
   const recGpu = hasRecommended ? matchHardware(rec.graphics, 'gpu') : null;
   const fpsData = gameById(game.id);
   const recPairHref =
-    recCpu && recGpu ? `/tools/bottleneck-calculator?cpu=${slugify(recCpu.name)}&gpu=${slugify(recGpu.name)}&res=1080p` : null;
+    recCpu && recGpu ? `/tools/bottleneck-calculator#cpu=${slugify(recCpu.name)}&gpu=${slugify(recGpu.name)}&res=1080p` : null;
 
   const quickAnswer = (
     game.quickAnswer ||
@@ -889,7 +891,7 @@ export default async function GamePage({ params }: GamePageProps) {
                 {fpsData.fpsCap ? ` The game stops at ${fpsData.fpsCap} fps.` : ''}
               </p>
               <Link
-                href={`/tools/fps-calculator?game=${game.id}`}
+                href={`/tools/fps-calculator#game=${game.id}`}
                 className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
               >
                 Estimate {game.searchName ?? game.name} FPS for your PC <ArrowRight className="h-4 w-4" aria-hidden="true" />

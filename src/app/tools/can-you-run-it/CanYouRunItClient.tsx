@@ -784,7 +784,7 @@ export default function CanYouRunItClient() {
 
                   {result.matched?.cpu && result.matched?.gpu && selected && FPS_GAME_IDS.includes(selected.id) && (
                     <a
-                      href={`/tools/fps-calculator?cpu=${partSlug(result.matched.cpu)}&gpu=${partSlug(result.matched.gpu)}&game=${selected.id}`}
+                      href={`/tools/fps-calculator#cpu=${partSlug(result.matched.cpu)}&gpu=${partSlug(result.matched.gpu)}&game=${selected.id}`}
                       className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-slate-900/[0.08] bg-white/70 px-4 py-3 text-sm transition-colors hover:border-slate-900/20 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25"
                     >
                       <span className="min-w-0">
@@ -797,7 +797,7 @@ export default function CanYouRunItClient() {
 
                   {result.matched?.cpu && result.matched?.gpu && (
                     <a
-                      href={`/tools/bottleneck-calculator?cpu=${partSlug(result.matched.cpu)}&gpu=${partSlug(result.matched.gpu)}&res=1080p`}
+                      href={`/tools/bottleneck-calculator#cpu=${partSlug(result.matched.cpu)}&gpu=${partSlug(result.matched.gpu)}&res=1080p`}
                       className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-slate-900/[0.08] bg-white/70 px-4 py-3 text-sm transition-colors hover:border-slate-900/20 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25"
                     >
                       <span className="min-w-0">

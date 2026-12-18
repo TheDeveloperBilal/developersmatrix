@@ -7,6 +7,27 @@ import { NextResponse } from 'next/server';
 // Take-Two announce something.
 const NEWS = [
   {
+    title: 'Take-Two takedown notices mention a PC build "prior to" its commercial release',
+    snippet: 'In early December Take-Two sent GitHub copyright notices against fan made PC ports built from leaked console code. The December 1 notice describes a PC build made "prior to Take-Two\'s commercial release". It hints at a PC version but is not an announcement, and gives no date.',
+    url: 'https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md',
+    source: 'GitHub DMCA repository',
+    date: 'December 2026',
+  },
+  {
+    title: 'Title update 930.087.001 fixes stuck missions',
+    snippet: 'Rockstar\'s December 8 update for PS5 and Xbox Series X|S fixes missions that would not progress, including Fully Catered, Power Play and The Cartel Heist, plus crashes, NPC, wanted level and graphics issues. It follows a November 30 update.',
+    url: 'https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s',
+    source: 'Rockstar Support',
+    date: 'December 2026',
+  },
+  {
+    title: 'Take-Two: $3.79 billion in day one retail sales',
+    snippet: 'On November 20 Take-Two said GTA 6 sold 32.5 million units before release and took an estimated $3.79 billion in day one retail sales worldwide through the end of November 19, a record for any entertainment launch. Both figures are company estimates.',
+    url: 'https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records',
+    source: 'Take-Two Interactive',
+    date: 'November 2026',
+  },
+  {
     title: 'GTA 6 is out on PS5 and Xbox Series X|S',
     snippet: 'GTA 6 unlocked at midnight local time on November 19, 2026, starting in New Zealand at 11:00 UTC on November 18. US stores unlocked at one moment nationwide, midnight Eastern, which was 9:00 p.m. Pacific. It launched as a single player game, with no PC version.',
     url: 'https://www.vice.com/en/article/gta-6-us-canada-launch-ps5-download-size-game-sharing/',

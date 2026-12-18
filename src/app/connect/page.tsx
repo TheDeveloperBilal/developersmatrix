@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     title: "Connect With Us | Developers Matrix",
     description: "Sponsored posts, tool features, ad placements, website audits and web development. Tell us what you have in mind and get a quote.",
     url: `${siteConfig.url}/connect`,
+    type: "website",
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, width: 1344, height: 768, alt: siteConfig.name }],
   },
 };
 

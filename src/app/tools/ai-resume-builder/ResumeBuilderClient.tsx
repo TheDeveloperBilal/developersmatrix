@@ -438,7 +438,7 @@ export default function ResumeBuilderClient() {
                 aria-checked={resume.accent === a}
                 aria-label={`Accent ${a}`}
                 onClick={() => update('accent', a)}
-                className={`h-5 w-5 rounded-full ring-offset-2 ring-offset-stone-950 transition ${resume.accent === a ? 'ring-2 ring-white' : 'ring-1 ring-white/25 hover:ring-white/60'}`}
+                className={`h-6 w-6 rounded-full ring-offset-2 ring-offset-stone-950 transition ${resume.accent === a ? 'ring-2 ring-white' : 'ring-1 ring-white/25 hover:ring-white/60'}`}
                 style={{ backgroundColor: a === '#0f172a' ? '#475569' : a }}
               />
             ))}

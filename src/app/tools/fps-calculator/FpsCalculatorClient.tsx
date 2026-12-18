@@ -22,6 +22,7 @@ import {
 } from "@/lib/hardware/fps";
 import type { GameRate } from "@/lib/hardware/game-rates";
 import HardwareCombobox, { type PickerItem } from "../bottleneck-calculator/HardwareCombobox";
+import { onStateHashChange, readUrlParams, stateUrl } from "@/lib/url-state";
 
 const DEFAULT_CPU = "AMD Ryzen 5 5600";
 const DEFAULT_GPU = "NVIDIA GeForce RTX 3060";
@@ -166,22 +167,26 @@ export default function FpsCalculatorClient() {
   const ready = useRef(false);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    const c = cpuBySlug(p.get("cpu"));
-    const g = gpuBySlug(p.get("gpu"));
-    const h = MONITOR_RATES.find((x) => String(x) === p.get("hz"));
-    const k = p.get("up") === "cpu" ? "cpu" : p.get("up") === "gpu" ? "gpu" : null;
-    if (c) setCpuName(c.name);
-    if (g) setGpuName(g.name);
-    if (h) setHz(h);
-    const gm = gameById(p.get("game"));
-    if (gm) setGameId(gm.id);
-    if (k) {
-      setKind(k);
-      const to = k === "cpu" ? cpuBySlug(p.get("to")) : gpuBySlug(p.get("to"));
-      if (to) setToName(to.name);
-    }
+    const apply = () => {
+      const p = readUrlParams();
+      const c = cpuBySlug(p.get("cpu"));
+      const g = gpuBySlug(p.get("gpu"));
+      const h = MONITOR_RATES.find((x) => String(x) === p.get("hz"));
+      const k = p.get("up") === "cpu" ? "cpu" : p.get("up") === "gpu" ? "gpu" : null;
+      if (c) setCpuName(c.name);
+      if (g) setGpuName(g.name);
+      if (h) setHz(h);
+      const gm = gameById(p.get("game"));
+      if (gm) setGameId(gm.id);
+      if (k) {
+        setKind(k);
+        const to = k === "cpu" ? cpuBySlug(p.get("to")) : gpuBySlug(p.get("to"));
+        if (to) setToName(to.name);
+      }
+    };
+    apply();
     ready.current = true;
+    return onStateHashChange(apply, "calculator");
   }, []);
 
   const cpu = useMemo(() => cpuByName(cpuName), [cpuName]);
@@ -198,7 +203,7 @@ export default function FpsCalculatorClient() {
     const p = new URLSearchParams({ cpu: slugify(cpuName), gpu: slugify(gpuName), hz: String(hz), up: kind });
     if (target) p.set("to", slugify(target));
     if (gameId) p.set("game", gameId);
-    window.history.replaceState(null, "", `${window.location.pathname}?${p}${window.location.hash}`);
+    window.history.replaceState(null, "", stateUrl(p.toString()));
     setCopied(false);
   }, [cpuName, gpuName, hz, kind, target, gameId]);
 
@@ -395,7 +400,7 @@ export default function FpsCalculatorClient() {
                   ? `A faster processor barely changes anything here, because your ${shortName(gpu.name)} is already the limit. A new graphics card is the better spend.`
                   : `The ${shortName(target)} helps most at ${resolutionLabel(upgrade.reduce((a, b) => (b.gainPct > a.gainPct ? b : a)).res)}, where your current processor was holding the card back.`}{" "}
               <Link
-                href={`/tools/bottleneck-calculator?cpu=${slugify(nextCpu.name)}&gpu=${slugify(nextGpu.name)}&res=1440p`}
+                href={`/tools/bottleneck-calculator#cpu=${slugify(nextCpu.name)}&gpu=${slugify(nextGpu.name)}&res=1440p`}
                 className="font-medium text-brand-700 hover:underline"
               >
                 Check the new pair for a bottleneck

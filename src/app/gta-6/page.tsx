@@ -4,23 +4,28 @@ import { FAQSchema, BreadcrumbSchema, ArticleSchema } from '@/components/seo/Sch
 import { siteConfig } from '@/data/config';
 import Link from 'next/link';
 
-const LAUNCH_DESCRIPTION = "GTA 6 is out now on PS5 and Xbox Series X|S. When it unlocked, the 212 GB download, its 99 Metacritic score, 30 fps performance and PC status.";
+const LAUNCH_DESCRIPTION = "GTA 6 is out on PS5 and Xbox. Take-Two's $3.79 billion day one sales, the December 8 patch, 30 fps performance, the 99 Metacritic score and PC status.";
 
 export const metadata: Metadata = {
-  title: "GTA 6 Out Now: Release Times, Reviews, Performance and PC Status",
+  title: "GTA 6: Sales, Patches, Performance and PC Status",
   description: LAUNCH_DESCRIPTION,
   keywords: ['GTA 6 out now', 'GTA 6 release time', 'GTA 6 unlock time', 'GTA 6 metacritic', 'GTA 6 60 fps', 'GTA 6 online', 'GTA 6 how long to beat', 'GTA 6 file size', 'GTA 6 download size', 'GTA 6 collectors edition', 'GTA 6 release date november 19 2026', 'GTA 6 release date confirmed', 'GTA 6 PC requirements', 'GTA 6 gameplay', 'Grand Theft Auto 6', 'GTA 6 news 2026', 'GTA 6 system requirements', 'when is GTA 6 coming out', 'GTA 6 release date november 2026', 'GTA VI confirmed', 'GTA 6 price', 'GTA 6 editions'],
   alternates: {
     canonical: 'https://developersmatrix.com/gta-6'
   },
   openGraph: {
-    title: "GTA 6 Out Now: Release Times, Reviews, Performance and PC Status",
+    title: "GTA 6: Sales, Patches, Performance and PC Status",
     description: LAUNCH_DESCRIPTION,
+    url: 'https://developersmatrix.com/gta-6',
+    type: 'article',
+    siteName: 'Developers Matrix',
+    publishedTime: '2026-05-08T00:00:00+00:00',
+    modifiedTime: '2026-12-18T00:00:00+00:00',
     images: ['/images/blog/gta6-news.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "GTA 6 Out Now: Release Times, Reviews, Performance and PC Status",
+    title: "GTA 6: Sales, Patches, Performance and PC Status",
     description: LAUNCH_DESCRIPTION,
     images: ['/images/blog/gta6-news.jpg'],
   },
@@ -41,10 +46,13 @@ const US_UNLOCK_TIMES = [
 // Launch facts. Sources are listed in the Sources section of the page.
 const KEY_DATES = [
   ['Out now', 'PS5 and Xbox Series X|S, since November 19'],
+  ['Day one sales', '$3.79 billion, a Take-Two estimate'],
+  ['Preorders', '32.5 million units (Take-Two)'],
+  ['Latest patch', 'Title update 930.087.001, December 8'],
   ['Download', 'Up to 212 GB (Rockstar)'],
   ['Metacritic', '99, tied for the highest ever'],
   ['Frame rate', '30 fps on every console, no 60 fps mode'],
-  ['Online mode', 'Not at launch, none announced'],
+  ['Online mode', 'None announced'],
   ['PC version', 'Not announced'],
 ];
 
@@ -54,12 +62,12 @@ function LaunchWeek() {
     <section aria-labelledby="launch-week" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10">
       <div className="rounded-2xl border border-purple-200 dark:border-purple-500/30 bg-white dark:bg-gray-900 shadow-sm overflow-hidden">
         <div className="p-6 sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-700 dark:text-purple-300">Updated November 19, 2026</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-700 dark:text-purple-300">Updated December 18, 2026</p>
           <h2 id="launch-week" className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-            GTA 6 Is Out: Release Times, Reviews and Performance
+            GTA 6 Is Out: Sales, Patches, Reviews and Performance
           </h2>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            GTA 6 is out on PS5 and Xbox Series X|S. It unlocked at midnight local time on November 19, 2026, starting in New Zealand at 11:00 UTC on November 18. In the US the stores used one time for the whole country, midnight Eastern, so the West Coast began at 9:00 p.m. Pacific on November 18. The download is up to 212 GB. Reviews went live on November 18 and put the game at 99 on Metacritic, tied with The Legend of Zelda: Ocarina of Time for the highest score the site has ever recorded. It launched as a single player game, and there is still no PC version.
+            GTA 6 is out on PS5 and Xbox Series X|S. It unlocked at midnight local time on November 19, 2026, starting in New Zealand at 11:00 UTC on November 18. In the US the stores used one time for the whole country, midnight Eastern, so the West Coast began at 9:00 p.m. Pacific on November 18. The download is up to 212 GB. Reviews went live on November 18 and put the game at 99 on Metacritic, tied with The Legend of Zelda: Ocarina of Time for the highest score the site has ever recorded. It launched as a single player game, and there is still no PC version. On November 20 Take-Two said the game took an estimated $3.79 billion in day one retail sales, after 32.5 million units were sold before release.
           </p>
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -102,14 +110,14 @@ function LaunchWeek() {
 
           <h3 className="mt-8 text-sm font-semibold text-gray-900 dark:text-white">Cannot start the game? Check these four things</h3>
           <ol className="mt-3 space-y-2 text-gray-700 dark:text-gray-300 list-decimal pl-5">
-            <li>Install every update. The latest reported version is 1.002.001, and the PS5 also needs system software 14.23.00 or later.</li>
+            <li>Install every update. Rockstar has put out title updates since launch; the latest, 930.087.001 on December 8, 2026, fixed missions that would not progress, including Fully Catered, Power Play and The Cartel Heist. The PS5 also needs system software 14.23.00 or later.</li>
             <li>Make room. The game needs up to 212 GB on your console&rsquo;s internal drive or a supported external drive.</li>
             <li>Sign in trouble on PS5? PlayStation Network had problems on November 18 as the launch rolled out. Check the PlayStation service status page before reinstalling anything.</li>
             <li>Boxed copy code will not redeem? Some buyers reported faulty codes, though Rockstar has not confirmed a wider problem. Contact the store you bought it from, or Rockstar Support.</li>
           </ol>
 
           <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
-            Waiting for PC? There is still no PC version or date.{' '}
+            Waiting for PC? There is still no PC version or date. Take-Two&rsquo;s December takedown notices against fan made PC ports speak of a build made &ldquo;prior to Take-Two&rsquo;s commercial release&rdquo;, which hints at a PC version but is not an announcement.{' '}
             <Link href="/tools/can-you-run-it/gta-6" className="font-medium text-purple-700 dark:text-purple-300 hover:underline">
               See what PC you will likely need
             </Link>{' '}
@@ -147,8 +155,8 @@ const gta6Faqs = [
     answer: "PlayStation Network had sign in problems on November 18 as the launch rolled out across time zones, with thousands of reports on Downdetector. Sony did not give a cause. If you cannot sign in or start the game, check the PlayStation service status page before you reinstall anything."
   },
   {
-    question: "Is there a GTA 6 day one patch?",
-    answer: "Yes. Updates arrived before launch: version 1.002.000, about 1 GB, on November 13, and version 1.002.001 from November 16, about 600 MB on PS5 and about 1.6 GB on Xbox, as reported by Vice from console data. Rockstar has not posted patch notes. PS5 also needs system software 14.23.00 or later to play."
+    question: "What is the latest GTA 6 update?",
+    answer: "Title update 930.087.001, released on December 8, 2026 for PS5 and Xbox Series X|S. Rockstar's patch notes list fixes for missions that would not progress, including Fully Catered, Power Play and The Cartel Heist, plus fixes for crashes, NPC behaviour, the wanted system, stores and graphics. An earlier title update came on November 30. Before launch, versions 1.002.000 and 1.002.001 arrived on November 13 and 16, as Vice reported from console data. PS5 also needs system software 14.23.00 or later to play."
   },
   {
     question: "What time does GTA 6 unlock?",
@@ -175,8 +183,8 @@ const gta6Faqs = [
     answer: "GTA 6 preorders opened on June 25, 2026 on PlayStation 5 and Xbox Series X|S. The Standard Edition costs $79.99 and the Ultimate Edition $99.99 in the US. Purchases made before November 20, 2026 include the Vintage Vice City Pack, and digital preorders add one month of GTA+."
   },
   {
-    question: "How much money did GTA 6 make from preorders?",
-    answer: "Take-Two has not said. It has published no preorder or launch sales figure. On its November 9, 2026 earnings call, CEO Strauss Zelnick said preorders were tracking far above the company's own expectations and that results would come after launch. Headlines claiming $1 billion in the first hour, or about 17 million copies sold at launch, are outside estimates, not company numbers."
+    question: "How many copies has GTA 6 sold?",
+    answer: "Take-Two's only official figures so far came on November 20, 2026: 32.5 million units sold before release, and an estimated $3.79 billion in day one retail sales worldwide through the end of November 19, which it called a record for any entertainment launch. It has not published a total since launch. Larger numbers you see online, such as 60 million copies in three weeks, are outside estimates, not company figures."
   },
   {
     question: "Is the GTA 6 release date November 19, 2026 confirmed?",
@@ -184,7 +192,7 @@ const gta6Faqs = [
   },
   {
     question: "When is the GTA 6 PC release date?",
-    answer: "Rockstar has not announced a PC version, so there is no date, and there was still no PC news when the game came out on consoles on November 19, 2026. What exists is a pattern. Grand Theft Auto V reached consoles in September 2013 and PC in April 2015, a gap of nineteen months. Red Dead Redemption 2 reached consoles in October 2018 and PC in November 2019, a gap of thirteen months. Applying the same range to a 19 November 2026 console launch points somewhere between late 2027 and mid 2028. That is arithmetic on past releases, not information from Rockstar."
+    answer: "Rockstar has not announced a PC version, so there is no date, and there was still no PC news when the game came out on consoles on November 19, 2026. The nearest thing to a signal came in December, when Take-Two's copyright takedown notices against fan made PC ports on GitHub described a build made “prior to Take-Two's commercial release”. That hints at a PC version but does not confirm one or give a date. Beyond that there is only a pattern. Grand Theft Auto V reached consoles in September 2013 and PC in April 2015, a gap of nineteen months. Red Dead Redemption 2 reached consoles in October 2018 and PC in November 2019, a gap of thirteen months. Applying the same range to a 19 November 2026 console launch points somewhere between late 2027 and mid 2028. That is arithmetic on past releases, not information from Rockstar."
   },
   {
     question: "What are the GTA 6 system requirements for PC?",
@@ -226,12 +234,12 @@ export default function GTA6Page() {
         ]}
       />
       <ArticleSchema
-        headline="GTA 6 Is Out: Release Times, Reviews, Performance and PC Status"
-        description="GTA 6 launched on November 19, 2026 on PS5 and Xbox Series X|S: when it unlocked, its 99 Metacritic score, console performance, online and PC status."
+        headline="GTA 6: Sales, Patches, Performance and PC Status"
+        description="GTA 6 launched on November 19, 2026 on PS5 and Xbox Series X|S: Take-Two's launch sales, Rockstar's title updates, console performance, online and PC status."
         image={`${siteConfig.url}/images/blog/gta6-news.jpg`}
         url={`${siteConfig.url}/gta-6`}
         datePublished="2026-05-08T00:00:00+00:00"
-        dateModified="2026-11-19T00:00:00+00:00"
+        dateModified="2026-12-18T00:00:00+00:00"
         author="Syed Bilal Shah"
         authorUrl={`${siteConfig.url}/about`}
         authorJobTitle="Founder & Lead Editor"
@@ -254,7 +262,7 @@ export default function GTA6Page() {
               Anything bought before November 20, 2026 includes the Vintage Vice City Pack, and digital preorders come with a free month of GTA+. Digital preloading started on November 10, 2026, two days earlier than Rockstar first said, and boxed copies reached shops on November 12. The box holds a download code rather than a disc, so you will still need to download the game, which takes up to 212 GB.
             </p>
             <p className="leading-relaxed">
-              You may have seen headlines about $1 billion in the first hour or about 17 million copies sold at launch. Those are outside estimates. Take-Two has not published a preorder or launch sales figure. On its November 9, 2026 earnings call it said preorders were running far above its own expectations and that it would report results after launch.
+              Take-Two published its first sales figures on November 20, 2026, the day after launch: 32.5 million units sold before release, and an estimated $3.79 billion in day one retail sales worldwide through the end of November 19. Both are the company&rsquo;s own estimates, and it has not split them by console. Bigger totals you may see, such as 60 million copies in three weeks, come from outside trackers, not from Take-Two.
             </p>
           </div>
         </section>
@@ -319,6 +327,8 @@ export default function GTA6Page() {
               <li>A download of up to 212 GB, depending on the console</li>
               <li>The launch trailer, released October 15, 2026</li>
               <li>Development finished, as Take-Two said on November 9, 2026</li>
+              <li>32.5 million units sold before release and an estimated $3.79 billion in day one retail sales, from Take-Two on November 20, 2026</li>
+              <li>Title updates with published patch notes since launch, most recently 930.087.001 on December 8, 2026</li>
               <li>Boxed copies that hold a download code rather than a disc</li>
               <li>The Vintage Vice City Pack for purchases before November 20, and a free month of GTA+ with digital preorders</li>
               <li>The main characters and the Leonida setting</li>
@@ -330,10 +340,9 @@ export default function GTA6Page() {
               <li>A PC version or PC system requirements</li>
               <li>The size of the map</li>
               <li>An online mode, or a date for one</li>
-              <li>Launch sales figures</li>
             </ul>
             <p className="leading-relaxed">
-              If a claim does not trace back to Rockstar Newswire, Rockstar&rsquo;s official site or Take-Two&rsquo;s investor releases, treat it as a rumor. That includes every PC date you will see this week.
+              If a claim does not trace back to Rockstar Newswire, Rockstar&rsquo;s official site or Take-Two&rsquo;s investor releases, treat it as a rumor. That includes every PC date you will see online.
             </p>
           </div>
         </section>
@@ -347,7 +356,9 @@ export default function GTA6Page() {
               <li><strong>November 18, 2026:</strong> reviews went live, and the game unlocked in New Zealand at 11:00 UTC, then country by country</li>
               <li><strong>November 19, 2026:</strong> launch day in most of the world, including the US at midnight Eastern</li>
               <li><strong>Before November 20, 2026:</strong> buy by then to get the Vintage Vice City Pack</li>
-              <li><strong>Not dated yet:</strong> an online mode, a PC version and Take-Two&rsquo;s first launch sales figures, which it said it would report after launch</li>
+              <li><strong>November 20, 2026:</strong> Take-Two published its first sales figures</li>
+              <li><strong>November 30 and December 8, 2026:</strong> title updates with Rockstar patch notes</li>
+              <li><strong>Not dated yet:</strong> an online mode, a PC version and an updated sales total</li>
             </ul>
           </div>
         </section>
@@ -364,7 +375,7 @@ export default function GTA6Page() {
               Going further back, Grand Theft Auto IV reached PC about seven months after consoles. Three games, three different gaps, which is why nobody can give you a real PC date yet.
             </p>
             <p className="leading-relaxed">
-              Rockstar has not explained its PC plans for GTA 6. Until it does, ignore anyone selling PC keys, beta access or early downloads. None of those exist, and offers like that are scams.
+              In December, Take-Two sent GitHub a series of copyright takedown notices against fan made PC ports built from leaked console code. One of them, dated December 1, describes a PC build made &ldquo;prior to Take-Two&rsquo;s commercial release&rdquo;. Many readers took that as a hint that an official PC version is planned. It is a legal filing, not an announcement, and it gives no date. Rockstar has not explained its PC plans for GTA 6. Until it does, ignore anyone selling PC keys, beta access or early downloads. None of those exist, and offers like that are scams.
             </p>
           </div>
         </section>
@@ -381,7 +392,7 @@ export default function GTA6Page() {
               Grand Theft Auto V Enhanced, released in 2025, asks for a Core i7-4770 or FX-9590 with 8GB of memory and a GTX 1630 at minimum, and recommends a Core i5-9600K or Ryzen 5 3600 with 16GB and an RTX 3060 or RX 6600 XT. It needs 105GB and will not install on a mechanical drive. Red Dead Redemption 2, from 2019, asks for 150GB of space and recommends a GTX 1060 with 12GB of memory. Six years moved Rockstar&rsquo;s floor up roughly two graphics card generations and made solid state storage compulsory.
             </p>
             <p className="leading-relaxed">
-              If you want to prepare, that direction of travel is the only honest guide: 16GB of memory, an SSD with well over 200GB free (the console version needs up to 212GB, and Rockstar&rsquo;s PC versions are usually larger), and a graphics card at or above the RTX 3060 class. Read the full breakdown on our <Link href="/tools/can-you-run-it/gta-6" className="text-blue-600 dark:text-blue-400 hover:underline">GTA 6 PC requirements page</Link>, or test your machine against the Rockstar games that do have published specs in the <Link href="/tools/can-you-run-it" className="text-blue-600 dark:text-blue-400 hover:underline">Can You Run It tool</Link>. Nobody can measure GTA 6 frame rates on PC yet, but the <Link href="/tools/fps-calculator?game=gta-5" className="text-blue-600 dark:text-blue-400 hover:underline">FPS Calculator</Link> shows what your card gets today in GTA 5 Enhanced at maximum settings with ray tracing, Rockstar&rsquo;s newest PC release.
+              If you want to prepare, that direction of travel is the only honest guide: 16GB of memory, an SSD with well over 200GB free (the console version needs up to 212GB, and Rockstar&rsquo;s PC versions are usually larger), and a graphics card at or above the RTX 3060 class. Read the full breakdown on our <Link href="/tools/can-you-run-it/gta-6" className="text-blue-600 dark:text-blue-400 hover:underline">GTA 6 PC requirements page</Link>, or test your machine against the Rockstar games that do have published specs in the <Link href="/tools/can-you-run-it" className="text-blue-600 dark:text-blue-400 hover:underline">Can You Run It tool</Link>. Nobody can measure GTA 6 frame rates on PC yet, but the <Link href="/tools/fps-calculator#game=gta-5" className="text-blue-600 dark:text-blue-400 hover:underline">FPS Calculator</Link> shows what your card gets today in GTA 5 Enhanced at maximum settings with ray tracing, Rockstar&rsquo;s newest PC release.
             </p>
           </div>
         </section>
@@ -452,6 +463,9 @@ export default function GTA6Page() {
               <li><a href="https://www.vice.com/en/article/gta-6-second-day-one-patch-ps5-xbox/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Vice: pre-launch updates on PS5 and Xbox, November 16, 2026</a></li>
               <li><a href="https://www.rockstargames.com/VI/launch-trailer" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Rockstar: Grand Theft Auto VI launch trailer</a></li>
               <li><a href="https://www.fool.com/earnings/call-transcripts/2026/11/10/take-two-ttwo-q2-2027-earnings-call-transcript/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Take-Two second quarter earnings call, November 9, 2026 (transcript)</a></li>
+              <li><a href="https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Take-Two: Grand Theft Auto VI day one retail sales, November 20, 2026</a></li>
+              <li><a href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Rockstar Support: GTAVI Title Update 930.087.001 notes, December 8, 2026</a></li>
+              <li><a href="https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">GitHub DMCA repository: Take-Two notice of December 1, 2026</a></li>
             </ul>
           </div>
         </section>
@@ -469,7 +483,7 @@ export default function GTA6Page() {
               <h3 className="font-semibold text-gray-900 dark:text-white mb-2">GTA 6 PC Requirements</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400">What Rockstar has and has not said about a PC version, and the specs its current PC games ask for.</p>
             </Link>
-            <Link href="/tools/fps-calculator?game=gta-5" className="block bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700 transition-all hover:shadow-md">
+            <Link href="/tools/fps-calculator#game=gta-5" className="block bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700 transition-all hover:shadow-md">
               <h3 className="font-semibold text-gray-900 dark:text-white mb-2">FPS Calculator</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400">See the frame rate your PC gets in GTA 5 Enhanced at 1080p, 1440p and 4K, from published benchmark results.</p>
             </Link>

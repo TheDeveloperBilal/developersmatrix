@@ -42,13 +42,12 @@ export function generatePageMetadata({
       url,
       type: type === 'article' ? 'article' : 'website',
       siteName: siteConfig.name,
+      // The default site image is 1344 x 768. A custom image's size is not
+      // known here, so none is declared rather than a wrong one.
       images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: title
-        }
+        image
+          ? { url: ogImage, alt: title }
+          : { url: ogImage, width: 1344, height: 768, alt: title }
       ],
       ...(publishedTime && { publishedTime }),
       ...(modifiedTime && { modifiedTime }),
@@ -87,14 +86,14 @@ export const pageMetadata = {
     path: '/'
   },
   tools: {
-    title: 'Free AI-Powered Tools & Resources',
-    description: 'Browse 20+ free tools for your career, website and money: resume builder, cover letter generator, website audit, interview practice, budget planner and more.',
+    title: 'Free Online Tools for Careers, Websites and PC Gaming',
+    description: 'Browse 16 free tools for your career, website, money and gaming PC: resume builder, website audit, salary estimator, FPS calculator and more. No signup.',
     keywords: ['AI tools', 'free tools', 'productivity tools', 'career tools', 'resume builder', 'budget planner'],
     path: '/tools'
   },
   blog: {
-    title: 'Blog: Tech News and Career Insights',
-    description: 'Stay updated with the latest tech news, career advice, productivity tips, and industry insights. Expert articles on AI, development, and professional growth.',
+    title: 'Blog: SEO, AI Automation and Career Guides',
+    description: 'Practical guides on website audits and SEO, AI automation businesses, resumes, cover letters and interviews, each dated and checked against its sources.',
     keywords: ['tech blog', 'career tips', 'tech news', 'productivity tips', 'AI news', 'developer blog'],
     path: '/blog'
   },
@@ -398,7 +397,7 @@ export const toolMetadata: Record<string, PageMetadataOptions> = {
     // Checker") lost both position and clicks, so the title is back to the
     // original, as the Round 28 rule says. The GTA 5 page kept its new title.
     title: 'Can You Run It? Free PC Requirements Checker',
-    description: 'Can my PC run it? Enter your CPU, GPU and RAM and compare them with the specs publishers released for Cyberpunk 2077, Elden Ring, Battlefield 6 and more. Free, no signup.',
+    description: 'Can my PC run it? Enter your CPU, GPU and RAM and compare them with the specs publishers released for Cyberpunk 2077, Elden Ring, Battlefield 6 and more.',
     keywords: [
       'can you run it',
       'can you run it free',
@@ -439,7 +438,7 @@ export const toolMetadata: Record<string, PageMetadataOptions> = {
   },
   'fps-calculator': {
     title: 'FPS Calculator: How Many FPS Will Your PC Get?',
-    description: 'Free game FPS calculator built on review benchmarks. Pick your CPU and GPU to see your frame rate at 1080p, 1440p and 4K, whether it keeps up with your monitor, and what an upgrade adds.',
+    description: 'Free FPS calculator built on review benchmarks. Pick your CPU and GPU to see your frame rate at 1080p, 1440p and 4K and how much an upgrade would add.',
     keywords: [
       'fps calculator',
       'fps calculator pc',
@@ -454,7 +453,7 @@ export const toolMetadata: Record<string, PageMetadataOptions> = {
   },
   'ai-crawler-checker': {
     title: 'AI Crawler Checker: Is Your Site Blocking GPTBot?',
-    description: 'Free AI crawler checker. See if your robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in, with the exact rule that decides each one.',
+    description: 'Free AI crawler checker. See if your robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in, and the rule that decides it.',
     keywords: [
       'ai crawler checker',
       'check if site blocks gptbot',

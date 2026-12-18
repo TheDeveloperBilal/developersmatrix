@@ -45,9 +45,8 @@ export default function HeroDiscovery({
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
-            Developers Matrix combines {toolsLabel} free AI tools, detailed technology trend reports
-            and practical career guides into one platform. Everything free, everything in your
-            browser.
+            Developers Matrix combines {toolsLabel} free tools, detailed technology trend reports
+            and practical career guides into one platform. Everything is free, with no signup.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">

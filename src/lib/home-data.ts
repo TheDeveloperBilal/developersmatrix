@@ -8,9 +8,9 @@ export type TickerItem = { tag: TickerTag; label: string; href: string };
 
 // Kept at the front of the ticker. Everything after these comes from the
 // changelog below (newest first, built in app/page.tsx), so the ticker can
-// never go stale. Remove the GTA 6 items once the launch week is over.
+// never go stale. Check these two items whenever the GTA 6 hub changes.
 export const pinnedTickerItems: TickerItem[] = [
-  { tag: "HOT", label: "GTA 6 is out on PS5 and Xbox: reviews, 30 fps and PC status", href: "/gta-6" },
+  { tag: "HOT", label: "GTA 6: $3.79 billion day one sales, the December 8 patch and PC status", href: "/gta-6" },
   { tag: "LATEST", label: "GTA 6 on PC: still no version or specs, and how consoles run it", href: "/tools/can-you-run-it/gta-6" },
 ];
 
@@ -358,6 +358,7 @@ export type UpdateItem = {
 
 // A real, dated log of changes. Newest guides are added from the blog on the server.
 export const toolUpdates: UpdateItem[] = [
+  { kind: "Updated", title: "GTA 6 hub: Take-Two launch sales, Rockstar patch notes and the PC takedown notices", meta: "Guide · Gaming", href: "/gta-6", date: "2026-12-18" },
   { kind: "Updated", title: "GTA 6 is out: launch guide updated with reviews, console performance and PC status", meta: "Guide · Gaming", href: "/gta-6", date: "2026-11-19" },
   { kind: "New", title: "FPS Calculator: see how many frames per second your PC will get", meta: "Tool · Gaming", href: "/tools/fps-calculator", date: "2026-11-09" },
   { kind: "New", title: "AI Crawler Checker: see which AI bots your robots.txt lets in", meta: "Tool · SEO", href: "/tools/ai-crawler-checker", date: "2026-11-06" },

@@ -63,7 +63,7 @@ export default function HowWeTestPage() {
               <p className="text-muted-foreground leading-relaxed">
                 Several tools have “AI” in their name. The AI Content Detector looks for signs of AI writing, and the
                 AI Prompt Library holds prompts for AI assistants. The Resume Builder, Cover Letter Generator, Interview
-                Simulator and Email Assistant do not run an AI model. They use fixed rules and text written by hand, and the
+                Simulator, Email Assistant and Startup Idea Generator do not run an AI model. They use fixed rules and text written by hand, and the
                 Email Assistant can open your text in ChatGPT or Claude if you choose.
               </p>
             </CardContent>

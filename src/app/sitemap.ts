@@ -15,18 +15,21 @@ import { gamesDatabase, isGameIndexable } from '@/data/games-database';
 // lastmod changes after a production deploy.
 // ---------------------------------------------------------------------------
 const PAGE_DATES: Record<string, string> = {
-  '/': '2026-11-11',
+  // 18 Dec 2026: GTA 6 card and ticker carry Take-Two's launch sales.
+  '/': '2026-12-18',
   '/about': '2026-10-09',
   '/connect': '2026-10-15',
   '/contact': '2026-10-13',
-  '/cookies': '2026-10-08',
-  '/privacy': '2026-10-08',
-  '/terms': '2026-10-08',
-  '/gta-6': '2026-11-19',
+  // Legal pages and the audit service page were rewritten in Round 50 (23 Nov 2026).
+  '/cookies': '2026-11-23',
+  '/privacy': '2026-11-23',
+  '/terms': '2026-11-23',
+  // 18 Dec 2026: launch sales, patch notes and the PC takedown notices added.
+  '/gta-6': '2026-12-18',
   '/trends': '2026-12-11',
-  '/tools': '2026-11-09',
-  '/services/website-audit': '2026-10-15',
-  '/editorial-policy': '2026-12-01',
+  '/tools': '2026-12-01',
+  '/services/website-audit': '2026-11-23',
+  '/editorial-policy': '2026-12-18',
   '/how-we-test-tools': '2026-12-01',
 
   '/tools/website-audit': '2026-12-01',
@@ -56,7 +59,8 @@ const GAME_DATES: Record<string, string> = {
   // Round 43: FPS results section on the 10 games with measured data.
   'fortnite': '2026-12-01',
   'gta-5': '2026-12-01',
-  'gta-6': '2026-11-19',
+  // 18 Dec 2026: Take-Two takedown notice wording on PC status.
+  'gta-6': '2026-12-18',
   'counter-strike-2': '2026-12-11',
   'apex-legends': '2026-12-11',
   'cyberpunk-2077': '2026-12-01',
