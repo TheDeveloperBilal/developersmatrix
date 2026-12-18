@@ -77,6 +77,8 @@ export async function generateMetadata({ params }: TrendPageProps): Promise<Meta
     openGraph: {
       title: trend.title,
       description: trend.subtitle,
+      url: trend.canonicalUrl || `${siteConfig.url}/trends/${resolvedParams.slug}`,
+      siteName: siteConfig.name,
       type: 'article',
       tags: trend.tags,
       publishedTime: trend.publishedAt,
@@ -175,6 +177,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
         datePublished={trend.publishedAt}
         dateModified={trend.updatedAt}
         author={trend.author}
+        image={`${siteConfig.url}/trends/${resolvedParams.slug}/opengraph-image`}
         articleSection={trend.tags?.[0]}
       />
       {/* Hero Section */}
@@ -463,9 +466,10 @@ export default async function TrendPage({ params }: TrendPageProps) {
                           href={tool.url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300"
+                          aria-label={`Visit ${tool.name} (opens in a new tab)`}
+                          className="-m-2 p-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300"
                         >
-                          <ExternalLink className="w-4 h-4" />
+                          <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         </a>
                       )}
                     </div>

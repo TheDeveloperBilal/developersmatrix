@@ -132,7 +132,7 @@ export default function ToolsDirectoryClient({
               AI Powered <span className="text-brand-700 dark:text-brand-300">Tools</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600 dark:text-ink-300">
-              Free tools for your career, your website, your money and your day. Every tool runs in your browser and none of them asks you to sign up.
+              Free tools for your career, your website, your money and your day. Most run entirely in your browser, and none of them asks you to sign up.
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-700 dark:text-ink-200">
               {['Free to use', 'No account needed', 'Works in your browser'].map((f) => (

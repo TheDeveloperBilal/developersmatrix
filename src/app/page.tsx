@@ -28,7 +28,7 @@ import IconDrawObserver from "@/components/icon-draw-observer";
 
 export const metadata: Metadata = {
   title: "Free AI Tools, Resources & Trends | Developers Matrix",
-  description: "Free AI tools for developers, marketers, and career builders. Cover letter generator, website auditor, interview simulator, PC game checkers and more. No signup needed.",
+  description: "Free AI tools for developers, marketers and career builders: website audit, cover letter generator, interview practice, PC game checks and more. No signup.",
   keywords: [
     "free AI tools",
     "AI resume builder",
@@ -59,14 +59,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Free AI Tools, Resources & Trends | Developers Matrix",
-    description: "Free AI tools for developers, marketers, and career builders. Cover letter generator, website auditor, interview simulator, PC game checkers and more. No signup needed.",
+    description: "Free AI tools for developers, marketers and career builders: website audit, cover letter generator, interview practice, PC game checks and more. No signup.",
     url: siteConfig.url,
     siteName: siteConfig.name,
     images: [
       {
         url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
+        width: 1344,
+        height: 768,
         alt: "Developers Matrix - Free AI Tools Platform"
       }
     ],
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Free AI Tools, Resources & Trends | Developers Matrix',
-    description: 'Free AI tools for developers, marketers, and career builders. Cover letter generator, website auditor, interview simulator, PC game checkers and more. No signup needed.',
+    description: 'Free AI tools for developers, marketers and career builders: website audit, cover letter generator, interview practice, PC game checks and more. No signup.',
     images: [siteConfig.ogImage],
     creator: '@developersmatrix',
   },

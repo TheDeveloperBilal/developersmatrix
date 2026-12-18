@@ -168,7 +168,7 @@ export default function SalaryEstimatorPage() {
                       {byMedian.map(({ job, n }) => (
                         <tr key={job.code} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50">
                           <th scope="row" className="px-4 py-2.5 font-medium text-zinc-900 dark:text-white">
-                            <a href={`?job=${job.code}#salary-estimator`} className="hover:text-teal-700 hover:underline dark:hover:text-teal-400">{job.name}</a>
+                            <a href={`#job=${job.code}`} className="hover:text-teal-700 hover:underline dark:hover:text-teal-400">{job.name}</a>
                           </th>
                           <td data-label="Median" className="px-4 py-2.5 text-right font-mono tabular-nums text-zinc-900 dark:text-white">{usd(n.p[2])}</td>
                           <td data-label="Middle half" className="whitespace-nowrap px-4 py-2.5 text-right font-mono tabular-nums text-zinc-600 dark:text-zinc-400">{usd(n.p[1])} to {usd(n.p[3])}</td>

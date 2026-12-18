@@ -23,6 +23,7 @@ import {
   type Period,
   type WageRow,
 } from '@/lib/salary/pay';
+import { onStateHashChange, readUrlParams, stateUrl } from '@/lib/url-state';
 
 const MAX_PLACES = 4;
 const AREA_TYPE_LABEL: Record<number, string> = { 1: 'Country', 2: 'State', 3: 'Territory', 4: 'Metro area', 6: 'Nonmetro area' };
@@ -228,16 +229,20 @@ export default function SalaryEstimatorClient() {
 
   // Read a shared link once, after the first render.
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const j = q.get('job');
-    if (j && JOB_BY_CODE[j]) setJob(j);
-    const a = q.get('area');
-    if (a && /^\d{2,7}$/.test(a)) setArea(a);
-    const vs = (q.get('vs') || '').split(',').filter((v) => /^\d{2,7}$/.test(v)).slice(0, MAX_PLACES - 1);
-    if (vs.length) setCompare(vs);
-    const per = q.get('per');
-    if (per === 'month' || per === 'hour') setPeriod(per);
+    const apply = () => {
+      const q = readUrlParams();
+      const j = q.get('job');
+      if (j && JOB_BY_CODE[j]) setJob(j);
+      const a = q.get('area');
+      if (a && /^\d{2,7}$/.test(a)) setArea(a);
+      const vs = (q.get('vs') || '').split(',').filter((v) => /^\d{2,7}$/.test(v)).slice(0, MAX_PLACES - 1);
+      if (vs.length) setCompare(vs);
+      const per = q.get('per');
+      if (per === 'month' || per === 'hour') setPeriod(per);
+    };
+    apply();
     ready.current = true;
+    return onStateHashChange(apply, 'salary-estimator');
   }, []);
 
   // Keep the address bar in step so the page can be shared or refreshed.
@@ -250,7 +255,7 @@ export default function SalaryEstimatorClient() {
     if (vs.length) q.set('vs', vs.join(','));
     if (period !== 'year') q.set('per', period);
     const s = q.toString().replace(/%2C/g, ',');
-    window.history.replaceState(null, '', `${window.location.pathname}${s ? `?${s}` : ''}${window.location.hash}`);
+    window.history.replaceState(null, '', stateUrl(s));
   }, [job, area, compare, period]);
 
   useEffect(() => {

@@ -541,7 +541,7 @@ export const allTrends: TrendItem[] = [
     readTime: 10,
     publishedAt: '2026-04-23',
     updatedAt: '2026-11-27',
-    author: 'Developers Matrix Team',
+    author: 'Syed Bilal Shah',
     content: {
       quickAnswer: 'AI cybersecurity threats in 2026 are attacks that use artificial intelligence to automate reconnaissance, generate convincing phishing content, bypass traditional detection systems, and accelerate exploit development. The most dangerous aspect is not their sophistication. It is their speed. Attack cycles that previously took weeks now complete in hours using AI-assisted tooling, leaving security teams with significantly less response time than legacy defenses were designed for.',
       whoShouldRead: 'Developers building secure applications, IT professionals and security practitioners defending organizational infrastructure, business owners responsible for data protection, and anyone managing sensitive digital assets should read this guide.',

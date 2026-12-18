@@ -42,7 +42,7 @@ export default function ToolExplorer() {
               Find the right tool in seconds
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-500">
-              Every tool is free and runs in your browser. Filter by what you are working on.
+              Every tool is free and needs no signup. Filter by what you are working on.
             </p>
           </div>
         </div>

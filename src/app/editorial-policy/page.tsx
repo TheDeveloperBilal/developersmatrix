@@ -13,6 +13,8 @@ export const metadata: Metadata = generatePageMetadata({
 
 // Real corrections only, newest first. Add one whenever a published fact is fixed.
 const corrections = [
+  ["December 2026", "On page SEO checklist: rewritten against Google's documentation. We removed before and after ranking figures and title test results for this site that we could not back up with saved data, and corrected advice that had gone out of date, including FAQ rich results and the retired Mobile Friendly Test."],
+  ["December 2026", "Homepage, tools listing and Website Audit page: corrected wording that said every tool runs in your browser. Most do, but the Website Audit, AI Crawler Checker, AI Content Detector, Interview Simulator and Can You Run It send your input to our server."],
   ["November 2026", "AI cybersecurity trend report: replaced misquoted figures with the numbers published by Verizon, CrowdStrike and IBM, and removed timeline entries and a cost calculator we could not source."],
   ["November 2026", "Free resume builder comparison: corrected what it said about our own Resume Builder (it uses no AI model, has three templates and downloads as PDF or plain text) and added a note that the tool is ours."],
   ["November 2026", "Homepage and tool pages: replaced the claim of “20+” tools with the real count, which is now worked out from the tool list itself."],

@@ -242,7 +242,7 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
                 Grand Theft Auto <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">VI</span>
               </h1>
               <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-xl mb-4 sm:mb-8">
-                Out now on consoles. Release times, reviews, performance and the latest confirmed news, plus what PC players can check while they wait.
+                Out now on consoles. Launch sales, patches, reviews, performance and the latest confirmed news, plus what PC players can check while they wait.
               </p>
               {/* Flex wrap, not a two column grid. The Badge component is w-fit and
                   whitespace-nowrap, so a long badge ignores a fixed grid track and runs

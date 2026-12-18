@@ -25,6 +25,7 @@ import {
   type ResolutionId,
 } from "@/lib/hardware/bottleneck";
 import HardwareCombobox, { type PickerItem } from "./HardwareCombobox";
+import { onStateHashChange, readUrlParams, stateUrl } from "@/lib/url-state";
 
 const DEFAULT_RES: ResolutionId = "1080p";
 const DEFAULT_TARGET: RefreshRate = 144;
@@ -197,22 +198,26 @@ export default function BottleneckCalculatorClient() {
   // Read a shared link once, then keep the address bar in step so any result
   // can be copied and sent.
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    const c = cpuBySlug(p.get("cpu"));
-    const g = gpuBySlug(p.get("gpu"));
-    const r = RESOLUTIONS.find((x) => x.id === p.get("res"))?.id;
-    const t = REFRESH_RATES.find((x) => String(x) === p.get("hz"));
-    if (c) setCpuName(c.name);
-    if (g) setGpuName(g.name);
-    if (r) setRes(r);
-    if (t) setTarget(t);
+    const apply = () => {
+      const p = readUrlParams();
+      const c = cpuBySlug(p.get("cpu"));
+      const g = gpuBySlug(p.get("gpu"));
+      const r = RESOLUTIONS.find((x) => x.id === p.get("res"))?.id;
+      const t = REFRESH_RATES.find((x) => String(x) === p.get("hz"));
+      if (c) setCpuName(c.name);
+      if (g) setGpuName(g.name);
+      if (r) setRes(r);
+      if (t) setTarget(t);
+    };
+    apply();
     ready.current = true;
+    return onStateHashChange(apply, "calculator");
   }, []);
 
   useEffect(() => {
     if (!ready.current) return;
     const p = new URLSearchParams({ cpu: slugify(cpuName), gpu: slugify(gpuName), res, hz: String(target) });
-    window.history.replaceState(null, "", `${window.location.pathname}?${p}${window.location.hash}`);
+    window.history.replaceState(null, "", stateUrl(p.toString()));
     setCopied(false);
   }, [cpuName, gpuName, res, target]);
 

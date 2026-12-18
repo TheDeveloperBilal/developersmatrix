@@ -12,6 +12,9 @@ export default function ToolAboutBox() {
   if (!about) return null;
 
   const rows: [string, React.ReactNode][] = [
+    ['Who it is for', about.who],
+    ['What you enter', about.inputs],
+    ['What you get', about.outputs],
     ['How it works', about.how],
     ...(about.data ? ([['Data', about.data]] as [string, React.ReactNode][]) : []),
     ['Where it runs', about.runs],

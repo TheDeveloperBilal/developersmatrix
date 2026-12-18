@@ -4,8 +4,8 @@ import { BreadcrumbSchema } from "@/components/seo/SchemaMarkup";
 import { siteConfig } from "@/data/config";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Your Data, Your Rights",
-  description: "Learn how Developers Matrix collects, uses, and protects your personal information. Our privacy-first approach to your data.",
+  title: "Privacy Policy: Your Data and Your Rights",
+  description: "How Developers Matrix collects, uses and protects your information, what our analytics and advertising partners can see, and the choices you have.",
   alternates: {
     canonical: `${siteConfig.url}/privacy`,
   },
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Developers Matrix",
     description: "Learn how we protect your personal information.",
     url: `${siteConfig.url}/privacy`,
+    type: "website",
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, width: 1344, height: 768, alt: siteConfig.name }],
   },
 };
 
