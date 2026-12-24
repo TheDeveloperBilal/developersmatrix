@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/terms`,
     type: "website",
     siteName: siteConfig.name,
-    images: [{ url: siteConfig.ogImage, width: 1344, height: 768, alt: siteConfig.name }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
   },
 };
 
@@ -32,13 +32,13 @@ export default function TermsPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
         <p className="text-muted-foreground mb-8">
-          Last updated: November 2026
+          Last updated: December 2026
         </p>
 
         <div className="space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle>1. Agreement to Terms</CardTitle>
+              <CardTitle as="h2">1. Agreement to Terms</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
@@ -60,18 +60,18 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>2. Description of Service</CardTitle>
+              <CardTitle as="h2">2. Description of Service</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
-                Developers Matrix provides a platform offering AI-powered tools and resources designed 
+                Developers Matrix provides a platform offering free online tools and resources designed 
                 to help developers, entrepreneurs, and tech professionals optimize their careers and 
                 daily productivity. Our services include, but are not limited to:
               </p>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2">
                   <span className="text-violet-500 mt-1">•</span>
-                  <span><strong>AI Resume Builder:</strong> Create professional resumes with AI assistance</span>
+                  <span><strong>AI Resume Builder:</strong> Write a resume and check it against common recruiter complaints</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-violet-500 mt-1">•</span>
@@ -79,7 +79,7 @@ export default function TermsPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-violet-500 mt-1">•</span>
-                  <span><strong>Interview Simulator:</strong> Practice interviews with AI-powered feedback</span>
+                  <span><strong>Interview Simulator:</strong> Practice interview questions and get scored feedback</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-violet-500 mt-1">•</span>
@@ -104,7 +104,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>3. Acceptable Use Policy</CardTitle>
+              <CardTitle as="h2">3. Acceptable Use Policy</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -156,7 +156,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>4. Intellectual Property Rights</CardTitle>
+              <CardTitle as="h2">4. Intellectual Property Rights</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -183,7 +183,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>5. AI-Generated Content</CardTitle>
+              <CardTitle as="h2">5. AI-Generated Content</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -204,7 +204,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>6. Third-Party Links and Services</CardTitle>
+              <CardTitle as="h2">6. Third-Party Links and Services</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -225,7 +225,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>7. Disclaimer of Warranties</CardTitle>
+              <CardTitle as="h2">7. Disclaimer of Warranties</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -247,7 +247,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>8. Limitation of Liability</CardTitle>
+              <CardTitle as="h2">8. Limitation of Liability</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -269,7 +269,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>9. Indemnification</CardTitle>
+              <CardTitle as="h2">9. Indemnification</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
@@ -285,7 +285,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>10. Modifications to Service and Terms</CardTitle>
+              <CardTitle as="h2">10. Modifications to Service and Terms</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -306,7 +306,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>11. Termination</CardTitle>
+              <CardTitle as="h2">11. Termination</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -326,7 +326,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>12. Governing Law and Dispute Resolution</CardTitle>
+              <CardTitle as="h2">12. Governing Law and Dispute Resolution</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
@@ -345,7 +345,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>13. Severability</CardTitle>
+              <CardTitle as="h2">13. Severability</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
@@ -360,7 +360,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>14. Entire Agreement</CardTitle>
+              <CardTitle as="h2">14. Entire Agreement</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
@@ -374,7 +374,7 @@ export default function TermsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>15. Contact Information</CardTitle>
+              <CardTitle as="h2">15. Contact Information</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">

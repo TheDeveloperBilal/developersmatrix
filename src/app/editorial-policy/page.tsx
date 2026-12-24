@@ -13,6 +13,10 @@ export const metadata: Metadata = generatePageMetadata({
 
 // Real corrections only, newest first. Add one whenever a published fact is fixed.
 const corrections = [
+  ["December 2026", "AI side hustles report: removed claims about who earns the most and how long it takes to go full time, because we had no source for them."],
+  ["December 2026", "AI tools for developers article: rewritten. The old version quoted a survey and future satisfaction scores that we could not trace to any source. The new one uses published surveys and prices we checked on 24 December 2026."],
+  ["December 2026", "Resume Builder, Cover Letter Generator and Interview Simulator pages: removed claims that they were the best of their kind, that hiring software rejects most resumes, and that practice sessions improve results by a set amount. The pages now say plainly that these tools follow fixed rules and use no AI model."],
+  ["December 2026", "Cover Letter Generator: letters could describe a skill as something the job posting asked for when only some of the listed skills were in it. They now name only the ones the posting mentions."],
   ["December 2026", "On page SEO checklist: rewritten against Google's documentation. We removed before and after ranking figures and title test results for this site that we could not back up with saved data, and corrected advice that had gone out of date, including FAQ rich results and the retired Mobile Friendly Test."],
   ["December 2026", "Homepage, tools listing and Website Audit page: corrected wording that said every tool runs in your browser. Most do, but the Website Audit, AI Crawler Checker, AI Content Detector, Interview Simulator and Can You Run It send your input to our server."],
   ["November 2026", "AI cybersecurity trend report: replaced misquoted figures with the numbers published by Verizon, CrowdStrike and IBM, and removed timeline entries and a cost calculator we could not source."],
@@ -85,7 +89,7 @@ export default function EditorialPolicyPage() {
           {sections.map((s) => (
             <Card key={s.title}>
               <CardHeader>
-                <CardTitle>{s.title}</CardTitle>
+                <CardTitle as="h2">{s.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">{s.body}</p>
@@ -95,7 +99,7 @@ export default function EditorialPolicyPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Corrections</CardTitle>
+              <CardTitle as="h2">Corrections</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground leading-relaxed">
