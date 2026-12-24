@@ -313,7 +313,7 @@ export const goals: Goal[] = [
       { name: "Budget Planner", href: "/tools/budget-planner", icon: TOOL_ICONS["budget-planner"], note: "See where money goes" },
     ],
     content: [
-      { label: "Best AI developer tools for 2026", href: "/blog/ai-tools-developers-2026", type: "Guide" },
+      { label: "AI tools for developers: prices and what shut down", href: "/blog/ai-tools-developers-2026", type: "Guide" },
     ],
   },
   {
@@ -358,6 +358,8 @@ export type UpdateItem = {
 
 // A real, dated log of changes. Newest guides are added from the blog on the server.
 export const toolUpdates: UpdateItem[] = [
+  { kind: "Updated", title: "Can You Run It: 36 game pages now show which graphics cards meet the spec", meta: "Tool · Gaming", href: "/tools/can-you-run-it", date: "2026-12-24" },
+  { kind: "Updated", title: "Resume, Cover Letter and Interview pages rebuilt around worked examples", meta: "Tool · Career", href: "/tools/ai-resume-builder", date: "2026-12-24" },
   { kind: "Updated", title: "GTA 6 hub: Take-Two launch sales, Rockstar patch notes and the PC takedown notices", meta: "Guide · Gaming", href: "/gta-6", date: "2026-12-18" },
   { kind: "Updated", title: "GTA 6 is out: launch guide updated with reviews, console performance and PC status", meta: "Guide · Gaming", href: "/gta-6", date: "2026-11-19" },
   { kind: "New", title: "FPS Calculator: see how many frames per second your PC will get", meta: "Tool · Gaming", href: "/tools/fps-calculator", date: "2026-11-09" },
@@ -388,7 +390,7 @@ export const toolUpdates: UpdateItem[] = [
 export const homeFaqs = [
   {
     question: "What is Developers Matrix?",
-    answer: `Developers Matrix is a free platform with ${TOOLS_LABEL} browser tools for resumes, cover letters, interview practice, website audits, prompts, budgeting and more, plus detailed trend reports and guides. No signup required.`,
+    answer: `Developers Matrix is a free website with ${TOOLS_LABEL} tools. The most used ones check whether a PC can run a game, audit a website, and help with resumes, cover letters and interviews. There are also guides and trend reports that name their sources. You don't need an account.`,
   },
   {
     question: "Are the tools on Developers Matrix really free?",
@@ -396,7 +398,7 @@ export const homeFaqs = [
   },
   {
     question: "How does the Resume Builder work?",
-    answer: "You fill in your resume section by section and see it on a real A4 page as you type. A built in check flags weak bullets, missing numbers and gaps, and you download a clean single column PDF. Your data stays in your browser.",
+    answer: "You fill in your resume section by section and see it on a real A4 page as you type. A built in check flags weak bullets, missing numbers and missing contact details, and you download a clean single column PDF. Your data stays in your browser.",
   },
   {
     question: "What does the Website Audit Tool check?",

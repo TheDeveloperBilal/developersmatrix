@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { INDUSTRIES, MODELS, PATTERNS } from "@/lib/ideas/data";
 import { IDEA_COUNT } from "@/lib/ideas/match";
 import StartupIdeaClient from "./StartupIdeaClient";
@@ -68,20 +68,6 @@ export default function StartupIdeaPage() {
         operatingSystem="Web"
         offers={{ price: "0", priceCurrency: "USD" }}
       />
-      <HowToSchema
-        name="How to Find a Startup Idea That Fits You"
-        description="Answer five questions, compare a shortlist of matched ideas, and test the best one with real customers in seven days."
-        url={`${siteConfig.url}/tools/startup-idea-generator`}
-        totalTime="PT10M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        step={[
-          { name: "Answer five questions", text: "Pick your skills, an industry you know, how you want to earn, your hours per week and your starting budget. You can skip any question." },
-          { name: "Compare your shortlist", text: "Ideas that fit your answers come first, each with the reasons it fits and anything you would need to learn or add." },
-          { name: "Open the idea canvas", text: "See the problem, customer, first version, angle, channels, revenue, costs, the number to track and your edge on one page." },
-          { name: "Pressure test it", text: "Open a ready prompt in ChatGPT or Claude that lists risks, competitors to check and questions to ask customers." },
-          { name: "Run the 7 day test", text: "Talk to real customers, send a one page offer and ask for a commitment before you build anything." }
-        ]}
-      />
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: siteConfig.url },
@@ -91,11 +77,11 @@ export default function StartupIdeaPage() {
       />
       <FAQSchema faqs={faqs} />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="border-b border-stone-200 bg-[#f7f5f0] dark:border-stone-800 dark:bg-stone-950">
           <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-10 lg:pt-12">
-            <nav aria-label="Breadcrumb" className="text-sm text-stone-500 dark:text-stone-400">
+            <nav aria-label="Breadcrumb" className="text-sm text-stone-600 dark:text-stone-400">
               <Link href="/tools" className="hover:text-stone-900 dark:hover:text-white">Tools</Link>
               <span className="mx-2 text-stone-300 dark:text-stone-600">/</span>
               <span className="text-stone-700 dark:text-stone-300">Startup Idea Generator</span>
@@ -289,7 +275,7 @@ export default function StartupIdeaPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

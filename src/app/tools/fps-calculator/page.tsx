@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { BreadcrumbSchema, FAQSchema, HowToSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
+import { BreadcrumbSchema, FAQSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { CPU_RATES, GPU_RATES, RATES_UPDATED } from "@/lib/hardware/frame-rates";
 import { allResolutions, cpuByName, gpuByName, shortName } from "@/lib/hardware/bottleneck";
 import { GAMES, TEST_CPU, currentCardsByFps, fpsRows, gameById } from "@/lib/hardware/fps";
@@ -127,17 +127,8 @@ export default function FpsCalculatorPage() {
         ]}
       />
       <FAQSchema faqs={toolFaqs} />
-      <HowToSchema
-        name="How to check how many FPS your PC will get"
-        description="Estimate your average frame rate in demanding games and the gain from an upgrade."
-        url={URL}
-        totalTime="PT1M"
-        estimatedCost={{ currency: "USD", value: "0" }}
-        tool={["Web browser", "Developers Matrix FPS Calculator"]}
-        step={steps}
-      />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero: a dark band like a monitor bezel, with a frame counter in the corner */}
         <section className="relative overflow-hidden border-b border-ink-900 bg-ink-950 text-white">
           <div aria-hidden="true" className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,rgba(255,255,255,0.03)_0_1px,transparent_1px_4px)]" />
@@ -217,7 +208,7 @@ export default function FpsCalculatorPage() {
                             return (
                               <td key={c} className="px-3 py-2.5 text-right font-mono tabular-nums text-ink-900 sm:px-4">
                                 {r(m[0])}
-                                {g.lowShare.gpu !== null && <span className="block text-[12px] text-ink-400">1% low {r(m[1])}</span>}
+                                {g.lowShare.gpu !== null && <span className="block text-[12px] text-ink-500 dark:text-ink-400">1% low {r(m[1])}</span>}
                               </td>
                             );
                           })}
@@ -338,7 +329,7 @@ export default function FpsCalculatorPage() {
                     <details key={faq.question} className="group rounded-2xl border border-ink-200 bg-white">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-ink-900">
                         {faq.question}
-                        <span aria-hidden="true" className="text-ink-400 transition-transform group-open:rotate-45">+</span>
+                        <span aria-hidden="true" className="text-ink-500 dark:text-ink-400 transition-transform group-open:rotate-45">+</span>
                       </summary>
                       <div className="border-t border-ink-100 px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-600">{faq.answer}</div>
                     </details>
@@ -395,7 +386,7 @@ export default function FpsCalculatorPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

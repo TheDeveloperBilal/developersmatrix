@@ -91,7 +91,7 @@ function Ruler({ p, scale, period, mark, size = 'lg', label }: {
 
 function Axis({ scale, period }: { scale: Scale; period: Period }) {
   return (
-    <div aria-hidden="true" className="relative h-5 font-mono text-[10.5px] text-zinc-400 dark:text-zinc-500">
+    <div aria-hidden="true" className="relative h-5 font-mono text-[10.5px] text-zinc-500 dark:text-zinc-400">
       {scale.ticks.map((t, i) => (
         <span
           key={t}
@@ -187,7 +187,7 @@ function JobButton({ code, active, onPick, showBlurb = true }: { code: string; a
       {n && (
         <span className="shrink-0 text-right">
           <span className="block font-mono text-[13px] tabular-nums text-zinc-700 dark:text-zinc-300">{money(n.p[2], 'year')}</span>
-          <span className="block text-[11px] text-zinc-400">US median</span>
+          <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">US median</span>
         </span>
       )}
     </button>
@@ -383,7 +383,7 @@ export default function SalaryEstimatorClient() {
       ) : (
         JOB_GROUPS.map((g) => (
           <div key={g} className="mb-2">
-            <p className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">{g}</p>
+            <p className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">{g}</p>
             {JOBS.filter((j) => j.group === g).map((j) => <JobButton key={j.code} code={j.code} active={j.code === job} onPick={pickJob} />)}
           </div>
         ))
@@ -567,9 +567,9 @@ export default function SalaryEstimatorClient() {
         <section className="border-t border-zinc-200 px-4 py-6 dark:border-zinc-800 sm:px-8" aria-labelledby="se-offer">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,320px)_1fr] lg:items-center lg:gap-8">
             <div>
-              <h3 id="se-offer" className="font-semibold text-zinc-900 dark:text-white">Check an offer or your pay</h3>
+              <h2 id="se-offer" className="font-semibold text-zinc-900 dark:text-white">Check an offer or your pay</h2>
               <label className="mt-2 flex h-12 items-center gap-1 rounded-xl border border-zinc-300 bg-white px-3 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 dark:border-zinc-700 dark:bg-zinc-900">
-                <span className="font-mono text-zinc-400">$</span>
+                <span className="font-mono text-zinc-500 dark:text-zinc-400">$</span>
                 <span className="sr-only">Amount {PERIOD_WORD[period]}</span>
                 <input
                   inputMode="decimal"
@@ -604,7 +604,7 @@ export default function SalaryEstimatorClient() {
       {/* Compare places */}
       <section className="border-t border-zinc-200 px-4 py-6 dark:border-zinc-800 sm:px-8" aria-labelledby="se-compare">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 id="se-compare" className="font-semibold text-zinc-900 dark:text-white">Compare places</h3>
+          <h2 id="se-compare" className="font-semibold text-zinc-900 dark:text-white">Compare places</h2>
           <p className="text-[13px] text-zinc-500">Same job, same scale. Pay is not adjusted for cost of living.</p>
         </div>
 
@@ -682,7 +682,7 @@ export default function SalaryEstimatorClient() {
       <div className="grid border-t border-zinc-200 dark:border-zinc-800 lg:grid-cols-[1.15fr_1fr]">
         <section className="px-4 py-6 sm:px-8" aria-labelledby="se-top">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 id="se-top" className="font-semibold text-zinc-900 dark:text-white">Where {jobLower} {topMode === 'pay' ? 'earn the most' : 'work most'}</h3>
+            <h2 id="se-top" className="font-semibold text-zinc-900 dark:text-white">Where {jobLower} {topMode === 'pay' ? 'earn the most' : 'work most'}</h2>
             <div className="inline-flex rounded-lg border border-zinc-200 p-0.5 text-[13px] dark:border-zinc-800" role="radiogroup" aria-label="Sort areas by">
               {([['pay', 'Highest pay'], ['jobs', 'Most jobs']] as const).map(([k, l]) => (
                 <button key={k} type="button" role="radio" aria-checked={topMode === k} onClick={() => setTopMode(k)} className={`rounded-md px-2.5 py-1 font-medium ${topMode === k ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}>
@@ -696,7 +696,7 @@ export default function SalaryEstimatorClient() {
               {topList.map(({ a, row: r }, i) => (
                 <li key={a[0]}>
                   <button type="button" onClick={() => { setArea(a[0]); setCompare((prev) => prev.filter((x) => x !== a[0])); }} className="group grid w-full grid-cols-[1.5rem_1fr_auto] items-baseline gap-2 rounded-lg px-1.5 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900">
-                    <span className="font-mono text-[12px] tabular-nums text-zinc-400">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-[12px] tabular-nums text-zinc-500 dark:text-zinc-400">{String(i + 1).padStart(2, '0')}</span>
                     <span className="min-w-0">
                       <span className="block text-sm text-zinc-800 sm:truncate group-hover:text-teal-800 dark:text-zinc-200 dark:group-hover:text-teal-300">{areaName(a[1])}</span>
                       {r[6] != null && <span className="block text-[11.5px] text-zinc-500">{r[6].toLocaleString('en-US')} jobs</span>}
@@ -713,7 +713,7 @@ export default function SalaryEstimatorClient() {
         </section>
 
         <section className="border-t border-zinc-200 bg-zinc-50/60 px-4 py-6 dark:border-zinc-800 dark:bg-zinc-900/30 sm:px-8 lg:border-l lg:border-t-0" aria-labelledby="se-read">
-          <h3 id="se-read" className="font-semibold text-zinc-900 dark:text-white">How to read these numbers</h3>
+          <h2 id="se-read" className="font-semibold text-zinc-900 dark:text-white">How to read these numbers</h2>
           <ul className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <li><strong className="text-zinc-900 dark:text-white">Where you might sit.</strong> BLS does not record years of experience. As a rough guide, people new to a job are more often near the 10th to 25th percentile and people with many years in it near the 75th to 90th. Skills, employer and industry matter as much as time in the role.</li>
             <li><strong className="text-zinc-900 dark:text-white">What is included.</strong> Pay before tax: base pay plus commissions, tips and production bonuses where a job has them. Overtime pay, other bonuses and benefits are left out, and so is stock, so total pay at many tech companies is higher.</li>

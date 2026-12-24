@@ -34,6 +34,7 @@ export function SocialShare({ title, url, className }: SocialShareProps) {
         size="sm"
         className="min-h-[40px] gap-1.5 text-sm hover:bg-sky-500/10 hover:text-sky-600 hover:border-sky-500/30 transition-colors"
         onClick={() => window.open(shareUrls.twitter, '_blank', 'width=600,height=400')}
+        aria-label="Share on Twitter"
       >
         <Twitter className="w-4 h-4" />
         <span className="hidden sm:inline">Twitter</span>
@@ -43,6 +44,7 @@ export function SocialShare({ title, url, className }: SocialShareProps) {
         size="sm"
         className="min-h-[40px] gap-1.5 text-sm hover:bg-blue-500/10 hover:text-blue-600 hover:border-blue-500/30 transition-colors"
         onClick={() => window.open(shareUrls.linkedin, '_blank', 'width=600,height=400')}
+        aria-label="Share on LinkedIn"
       >
         <Linkedin className="w-4 h-4" />
         <span className="hidden sm:inline">LinkedIn</span>
@@ -52,6 +54,7 @@ export function SocialShare({ title, url, className }: SocialShareProps) {
         size="sm"
         className="min-h-[40px] gap-1.5 text-sm hover:bg-indigo-500/10 hover:text-indigo-600 hover:border-indigo-500/30 transition-colors"
         onClick={() => window.open(shareUrls.facebook, '_blank', 'width=600,height=400')}
+        aria-label="Share on Facebook"
       >
         <Facebook className="w-4 h-4" />
         <span className="hidden sm:inline">Facebook</span>
@@ -61,6 +64,7 @@ export function SocialShare({ title, url, className }: SocialShareProps) {
         size="sm"
         className="min-h-[40px] gap-1.5 text-sm hover:bg-violet-500/10 hover:text-violet-600 hover:border-violet-500/30 transition-colors"
         onClick={handleCopy}
+        aria-label="Copy link"
       >
         {copied ? <Check className="w-4 h-4 text-green-500" /> : <Link2 className="w-4 h-4" />}
         <span className="hidden sm:inline">{copied ? 'Copied!' : 'Copy Link'}</span>

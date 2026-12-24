@@ -179,7 +179,7 @@ export default function ToolsDirectoryClient({
 
               <div className="relative mt-4">
                 <label htmlFor="tool-search" className="sr-only">Search tools</label>
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500 dark:text-ink-400" aria-hidden="true" />
                 <input
                   ref={searchRef}
                   id="tool-search"
@@ -238,7 +238,7 @@ export default function ToolsDirectoryClient({
             aria-label="Tool categories"
             className="sticky top-16 z-20 -mx-5 border-b border-ink-200 bg-white/95 px-5 py-3 backdrop-blur dark:border-ink-800 dark:bg-ink-900/95 sm:-mx-8 sm:px-8 lg:top-24 lg:col-span-3 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
           >
-            <p className="mb-3 hidden text-xs font-semibold uppercase tracking-[0.18em] text-ink-400 lg:block">Browse by category</p>
+            <p className="mb-3 hidden text-xs font-semibold uppercase tracking-[0.18em] text-ink-500 lg:block">Browse by category</p>
             <ul className="flex gap-2 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:gap-0.5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
               {categories.map((c) => {
                 const count = tools.filter((t) => t.category === c.id && matches(t)).length;
@@ -281,7 +281,7 @@ export default function ToolsDirectoryClient({
                     return (
                       <li key={s.slug} className="bg-ink-950 dark:bg-ink-800">
                         <Link href={t.path} className="group flex h-full flex-col gap-3 p-5 transition hover:bg-white/5">
-                          <span className="text-sm text-ink-400">{s.lead}</span>
+                          <span className="text-sm text-ink-300">{s.lead}</span>
                           <span className="flex items-center gap-3 font-sora text-lg font-semibold">
                             <ToolIcon tool={t.slug} className="h-5 w-5 text-brand-300" />
                             {t.name}
@@ -332,7 +332,7 @@ export default function ToolsDirectoryClient({
                         </h2>
                         <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">{c.description}</p>
                       </div>
-                      <span className="font-sora text-sm font-semibold tabular-nums text-ink-400" aria-hidden="true">
+                      <span className="font-sora text-sm font-semibold tabular-nums text-ink-500 dark:text-ink-400" aria-hidden="true">
                         {String(visible).padStart(2, '0')}
                       </span>
                     </div>
@@ -375,7 +375,7 @@ function ToolRow({ tool: t, hidden }: { tool: DirectoryTool; hidden: boolean }) 
         <div className="hidden shrink-0 items-center gap-5 sm:flex">
           {t.youGet && (
             <span className="text-right text-xs leading-tight">
-              <span className="block uppercase tracking-[0.14em] text-ink-400">You get</span>
+              <span className="block uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">You get</span>
               <span className="mt-1 block text-sm font-semibold text-ink-800 dark:text-ink-100">{t.youGet}</span>
             </span>
           )}
@@ -389,20 +389,20 @@ function ToolRow({ tool: t, hidden }: { tool: DirectoryTool; hidden: boolean }) 
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2 sm:pl-16">
+      <div className="relative mt-3 sm:pl-16">
+        <Link
+          href={t.path}
+          className="absolute right-0 top-0 z-10 inline-flex items-center gap-1 text-sm font-semibold text-ink-950 dark:text-white sm:hidden"
+        >
+          Open tool <span className="sr-only">{t.name}</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
         <details className="group w-full [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-brand-700 dark:text-brand-300 sm:inline-flex sm:justify-start">
+          <summary className="flex cursor-pointer list-none items-center gap-3 pr-28 text-sm font-semibold text-brand-700 dark:text-brand-300 sm:inline-flex sm:pr-0">
             <span className="inline-flex items-center gap-1.5">
               Quick look
               <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
             </span>
-            <Link
-              href={t.path}
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-ink-950 dark:text-white sm:hidden"
-            >
-              Open tool <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </summary>
           <div className="mt-3 grid gap-5 rounded-2xl bg-ink-50 p-5 dark:bg-ink-950 sm:grid-cols-[1.4fr_1fr]">
             <ul className="space-y-2">
@@ -416,13 +416,13 @@ function ToolRow({ tool: t, hidden }: { tool: DirectoryTool; hidden: boolean }) 
             <dl className="space-y-3 text-sm">
               {t.bestFor && (
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.14em] text-ink-400">Best for</dt>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">Best for</dt>
                   <dd className="mt-1 font-medium text-ink-800 dark:text-ink-100">{t.bestFor}</dd>
                 </div>
               )}
               {t.youGet && (
                 <div className="sm:hidden">
-                  <dt className="text-xs uppercase tracking-[0.14em] text-ink-400">You get</dt>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">You get</dt>
                   <dd className="mt-1 font-medium text-ink-800 dark:text-ink-100">{t.youGet}</dd>
                 </div>
               )}

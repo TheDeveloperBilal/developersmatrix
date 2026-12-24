@@ -117,7 +117,7 @@ export default function WebsiteAuditServicesPage() {
         ]}
       />
 
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         {/* Hero */}
         <section className="border-b bg-muted/20 border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -466,7 +466,7 @@ export default function WebsiteAuditServicesPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

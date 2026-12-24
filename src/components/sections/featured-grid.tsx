@@ -142,7 +142,7 @@ export default function FeaturedGrid() {
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-xs font-medium text-ink-400">Hub updated Dec 18, 2026</span>
+                <span className="text-xs font-medium text-ink-500 dark:text-ink-400">Hub updated Dec 18, 2026</span>
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
                   Open the hub <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
@@ -167,7 +167,7 @@ export default function FeaturedGrid() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="flex items-center gap-2.5 text-xs text-ink-400">
+                  <p className="flex items-center gap-2.5 text-xs text-ink-500">
                     <span className={`chip ${latestArticle.categoryStyle}`}>{latestArticle.category}</span>
                     {latestArticle.readTime}
                   </p>
@@ -189,7 +189,7 @@ export default function FeaturedGrid() {
           {/* min-w-0 lets long game names truncate instead of widening the grid on phones. */}
           <Reveal delay={190} className="min-w-0">
             <div className="card flex h-full min-w-0 flex-col p-6 sm:p-7">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
                 Can my PC run it?
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-500">
@@ -207,7 +207,7 @@ export default function FeaturedGrid() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold leading-snug text-ink-900">{game.name}</span>
-                        <span className="block truncate text-xs text-ink-400">{game.meta}</span>
+                        <span className="block truncate text-xs text-ink-500 dark:text-ink-400">{game.meta}</span>
                       </span>
                       <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-600" />
                     </Link>

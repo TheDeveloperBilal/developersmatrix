@@ -43,7 +43,7 @@ export default function HowWeTestPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>What we hold every tool to</CardTitle>
+              <CardTitle as="h2">What we hold every tool to</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {principles.map(([title, text]) => (
@@ -57,7 +57,7 @@ export default function HowWeTestPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>A note on tool names</CardTitle>
+              <CardTitle as="h2">A note on tool names</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground leading-relaxed">
@@ -74,7 +74,7 @@ export default function HowWeTestPage() {
             {tools.map(([path, t]) => (
               <Card key={path}>
                 <CardHeader>
-                  <CardTitle>
+                  <CardTitle as="h3">
                     <Link href={path} className="hover:underline">{t.name}</Link>
                   </CardTitle>
                 </CardHeader>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/contact`,
     type: "website",
     siteName: siteConfig.name,
-    images: [{ url: siteConfig.ogImage, width: 1344, height: 768, alt: siteConfig.name }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
   },
 };
 

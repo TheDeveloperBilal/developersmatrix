@@ -27,8 +27,8 @@ import LatestUpdates from "@/components/sections/latest-updates";
 import IconDrawObserver from "@/components/icon-draw-observer";
 
 export const metadata: Metadata = {
-  title: "Free AI Tools, Resources & Trends | Developers Matrix",
-  description: "Free AI tools for developers, marketers and career builders: website audit, cover letter generator, interview practice, PC game checks and more. No signup.",
+  title: "Free PC Game, Website and Career Tools | Developers Matrix",
+  description: `Check which games your PC can run, audit your website and write a better resume. ${TOOLS_LABEL} free tools, plus guides that name their sources. No signup.`,
   keywords: [
     "free AI tools",
     "AI resume builder",
@@ -58,16 +58,16 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "Free AI Tools, Resources & Trends | Developers Matrix",
-    description: "Free AI tools for developers, marketers and career builders: website audit, cover letter generator, interview practice, PC game checks and more. No signup.",
+    title: "Free PC Game, Website and Career Tools | Developers Matrix",
+    description: `Check which games your PC can run, audit your website and write a better resume. ${TOOLS_LABEL} free tools, plus guides that name their sources. No signup.`,
     url: siteConfig.url,
     siteName: siteConfig.name,
     images: [
       {
         url: siteConfig.ogImage,
-        width: 1344,
-        height: 768,
-        alt: "Developers Matrix - Free AI Tools Platform"
+        width: 1200,
+        height: 630,
+        alt: "Developers Matrix: free PC game, website and career tools"
       }
     ],
     locale: 'en_US',

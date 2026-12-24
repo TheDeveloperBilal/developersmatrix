@@ -4,6 +4,7 @@ import type React from 'react';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, Copy, Check, Quote, Info, AlertTriangle, Lightbulb, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { extractHeadings } from '@/lib/headings';
 
 function HeadingWithCopy({ level, children, id }: { level: number; children: React.ReactNode; id: string }) {
   const [copied, setCopied] = useState(false);
@@ -170,6 +171,7 @@ export function BlogContent({ content }: { content: string }) {
       btn.className = 'blog-heading-copy-btn';
       btn.type = 'button';
       btn.title = 'Copy link to section';
+      btn.setAttribute('aria-label', 'Copy link to section');
       btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
       
       btn.addEventListener('click', async () => {
@@ -184,19 +186,6 @@ export function BlogContent({ content }: { content: string }) {
       });
       
       heading.appendChild(btn);
-    });
-  }, [content]);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-    // Auto-assign IDs to headings for anchor links
-    const headings = containerRef.current.querySelectorAll('h2, h3, h4');
-    headings.forEach((heading, index) => {
-      if (!heading.id) {
-        const text = heading.textContent || '';
-        const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').substring(0, 60) || `heading-${index}`;
-        heading.id = `${id}-${index}`;
-      }
     });
   }, [content]);
 
@@ -222,11 +211,13 @@ export function BlogContent({ content }: { content: string }) {
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:text-bottom;margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Copy
           </button>
         </div>
-        <div class="blog-pre-body">
+        <div class="blog-pre-body" tabindex="0">
           <code class="blog-precode">${escapedCode}</code>
         </div>
       </div>`;
     };
+
+    const headingIds = extractHeadings(rawContent).map((h) => h.id);
 
     // Code is taken out before any other rule runs, so headings, bold, lists,
     // links and the bare URL rule never touch it. It goes back in at the very end.
@@ -252,14 +243,12 @@ export function BlogContent({ content }: { content: string }) {
       .replace(/>/g, '&gt;')
       // Blockquotes (> text)
       .replace(/^&gt;\s*(.+?)$/gm, '<blockquote class="quote-block">$1</blockquote>')
-      // H1
-      .replace(/^# (.+)$/gm, '<h2 class="blog-h1">$1</h2>')
-      // H2
-      .replace(/^## (.+)$/gm, '<h2 class="blog-h2">$1</h2>')
-      // H3
-      .replace(/^### (.+)$/gm, '<h3 class="blog-h3">$1</h3>')
-      // H4
-      .replace(/^#### (.+)$/gm, '<h4 class="blog-h4">$1</h4>')
+      // Headings, # to ####. The page title is the only h1, so a single # becomes an h2.
+      .replace(/^(#{1,4}) (.+)$/gm, (_m: string, marks: string, text: string) => {
+        const level = marks.length;
+        const tag = `h${Math.max(level, 2)}`;
+        return `<${tag} id="${headingIds.shift() ?? ''}" class="blog-h${level}">${text}</${tag}>`;
+      })
       // Bold
       .replace(/\*\*(.+?)\*\*/g, '<strong class="blog-strong">$1</strong>')
       // Italic
@@ -272,6 +261,9 @@ export function BlogContent({ content }: { content: string }) {
       .replace(/^(\d+)\.\s+(.+)$/gm, '<li class="blog-oli" data-num="$1">$2</li>')
       // Images ![alt](src). This has to run before the link rule, which would
       // otherwise turn the [alt](src) part into a link and leave a stray "!".
+      // Write the size as ![alt](src =800x420) so the text below does not jump
+      // when the image loads.
+      .replace(/!\[([^\]]*)\]\((\S+) =(\d+)x(\d+)\)/g, '<img src="$2" alt="$1" width="$3" height="$4" class="blog-img" loading="lazy" />')
       .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="blog-img" loading="lazy" />')
       // Links [text](url). Add a "sponsored" title, [text](url "sponsored"), for a paid
       // or exchanged link: it gets rel="sponsored" as Google requires.
@@ -291,7 +283,7 @@ export function BlogContent({ content }: { content: string }) {
           const tds = row.split('|').filter(Boolean).map(d => `<td class="blog-td">${d.trim()}</td>`).join('');
           return `<tr class="blog-tr">${tds}</tr>`;
         }).join('');
-        return `<div class="overflow-x-auto"><table class="blog-table"><thead class="blog-thead"><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+        return `<div class="overflow-x-auto" tabindex="0"><table class="blog-table"><thead class="blog-thead"><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
       })
       // Line breaks
       .replace(/\n\n/g, '\n')

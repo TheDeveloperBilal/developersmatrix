@@ -249,7 +249,7 @@ export default function FpsCalculatorClient() {
       <div className="grid lg:grid-cols-[20rem_1fr]">
         {/* Inputs */}
         <div className="space-y-5 border-b border-ink-100 p-5 sm:p-6 lg:border-b-0 lg:border-r">
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">Your PC</p>
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">Your PC</p>
           <HardwareCombobox label="Processor" tag="CPU" tagClass="bg-sky-100 text-sky-800" items={CPU_ITEMS} value={cpuName} onChange={setCpuName} />
           <HardwareCombobox label="Graphics card" tag="GPU" tagClass="bg-brand-100 text-brand-700" items={GPU_ITEMS} value={gpuName} onChange={setGpuName} />
           <div>
@@ -269,12 +269,12 @@ export default function FpsCalculatorClient() {
                 </option>
               ))}
             </select>
-            <p className="mt-1.5 text-[0.75rem] text-ink-400">
+            <p className="mt-1.5 text-[0.75rem] text-ink-500">
               {game ? `Tested at ${game.settings}.` : "Ultra settings, no ray tracing."} {GAMES.length} games have measured results.
             </p>
           </div>
           <Segmented label="Monitor refresh rate" name="fps-hz" options={MONITOR_RATES} value={hz} onChange={setHz} render={(o) => `${o}`} />
-          <p className="-mt-3 text-[0.75rem] text-ink-400">In Hz. Most monitors are 60, 144 or 165.</p>
+          <p className="-mt-3 text-[0.75rem] text-ink-500 dark:text-ink-400">In Hz. Most monitors are 60, 144 or 165.</p>
           <button type="button" onClick={copy} className="inline-flex items-center gap-2 text-[0.8125rem] font-medium text-ink-600 transition-colors hover:text-ink-950">
             {copied ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />}
             {copied ? "Link copied" : "Copy a link to this result"}
@@ -297,7 +297,7 @@ export default function FpsCalculatorClient() {
             </div>
           </div>
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-700">{fitLine}</p>
-          <p className="mt-2 text-[0.75rem] leading-relaxed text-ink-400">
+          <p className="mt-2 text-[0.75rem] leading-relaxed text-ink-500 dark:text-ink-400">
             {game ? (
               <>
                 {untested ? `${game.short} was tested at ${game.settings}.` : gameSourceLine(rows[1], game, cpu, gpu)}
@@ -319,7 +319,7 @@ export default function FpsCalculatorClient() {
       <div className="border-t border-ink-100 bg-[#fbfaf7] p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>
-            <h3 className="font-sora text-lg font-semibold text-ink-950">How many fps would an upgrade add?</h3>
+            <h2 className="font-sora text-lg font-semibold text-ink-950">How many fps would an upgrade add?</h2>
             <p className="mt-0.5 text-[0.8125rem] text-ink-500">Pick a new part and compare it with your PC at each resolution.</p>
           </div>
           <div className="w-full sm:w-72">
@@ -367,8 +367,8 @@ export default function FpsCalculatorClient() {
                       </span>
                     </div>
                     <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-ink-950">
-                      {round(r.before)} <span className="text-ink-300">to</span> {round(r.after)}
-                      <span className="ml-1 text-sm font-normal text-ink-400">fps</span>
+                      {round(r.before)} <span className="text-ink-500">to</span> {round(r.after)}
+                      <span className="ml-1 text-sm font-normal text-ink-500 dark:text-ink-400">fps</span>
                     </p>
                     <div className="mt-3 space-y-1.5" aria-hidden="true">
                       <div className="h-2 rounded-full bg-ink-100">

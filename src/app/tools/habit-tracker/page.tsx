@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import HabitTrackerClient from "./HabitTrackerClient";
 
 export const metadata: Metadata = generatePageMetadata(toolMetadata['habit-tracker']);
@@ -56,20 +56,6 @@ export default function HabitTrackerPage() {
         url={`${siteConfig.url}/tools/habit-tracker`}
         offers={{ price: "0", priceCurrency: "USD" }}
       />
-      <HowToSchema
-        name="How to Track a Daily Habit"
-        description="Pick a small habit, tick it each day and use your streak and 12 week wall to stay consistent."
-        url={`${siteConfig.url}/tools/habit-tracker`}
-        totalTime="PT2M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        step={[
-          { name: "Add one small habit", text: "Type a habit or pick a suggestion. Keep it small enough to do on a busy day." },
-          { name: "Tick it each day", text: "Tap the check button when you have done it. Each tick is saved against today's date." },
-          { name: "Fix missed check ins", text: "Tap any of the last seven days, or any past day on the 12 week wall, to correct it." },
-          { name: "Watch the wall fill in", text: "Your streak, best streak and 30 day rate update from the dates you ticked." },
-          { name: "Back it up", text: "Download a backup file now and then so you can restore your habits on another device." }
-        ]}
-      />
       <BreadcrumbSchema
         items={[
           { name: "Home", url: siteConfig.url },
@@ -79,7 +65,7 @@ export default function HabitTrackerPage() {
       />
       <FAQSchema faqs={faqs} />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
           <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-10 lg:pt-12">
@@ -291,7 +277,7 @@ export default function HabitTrackerPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -133,10 +133,10 @@ function Segmented<T extends string>({
 
 function SectionTitle({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <h3 className="text-[15px] font-semibold text-slate-900 dark:text-white">
+    <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">
       <span className="mr-2 font-mono text-slate-400">{n}</span>
       {children}
-    </h3>
+    </h2>
   );
 }
 
@@ -749,9 +749,9 @@ function EmptyState() {
   return (
     <div className="flex flex-col">
       <p className={eyebrow}>How it works</p>
-      <h3 className="mt-2 max-w-md text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+      <h2 className="mt-2 max-w-md text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
         A letter built from your real results, not filler.
-      </h3>
+      </h2>
       <ol className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
         {[
           ['01', 'Paste the posting', 'The tool finds the skills it asks for and leads with the ones you share.'],

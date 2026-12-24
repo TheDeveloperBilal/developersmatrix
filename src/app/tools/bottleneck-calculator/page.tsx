@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { BreadcrumbSchema, FAQSchema, HowToSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
+import { BreadcrumbSchema, FAQSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { CPU_RATES, GPU_RATES, RATES_UPDATED, REFERENCE_CPU_FPS } from "@/lib/hardware/frame-rates";
 import { DEFAULT_CPU, DEFAULT_GPU, POPULAR_PAIRS, allResolutions, cpuByName, gpuByName, resolutionLabel, shortName, slugify } from "@/lib/hardware/bottleneck";
 import BottleneckCalculatorClient from "./BottleneckCalculatorClient";
@@ -128,17 +128,8 @@ export default function BottleneckCalculatorPage() {
         ]}
       />
       <FAQSchema faqs={toolFaqs} />
-      <HowToSchema
-        name="How to check a CPU and GPU bottleneck"
-        description="Find out whether your processor or your graphics card limits your frame rate."
-        url={URL}
-        totalTime="PT1M"
-        estimatedCost={{ currency: "USD", value: "0" }}
-        tool={["Web browser", "Developers Matrix Bottleneck Calculator"]}
-        step={steps}
-      />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-ink-200 bg-[#fbfaf7]">
           <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pb-24 lg:px-8 lg:pb-28 lg:pt-12">
@@ -212,7 +203,7 @@ export default function BottleneckCalculatorPage() {
                           {all.map((b) => (
                             <td key={b.res} data-label={resolutionLabel(b.res)} className="whitespace-nowrap px-4 py-2.5 text-right">
                               <span className="font-mono tabular-nums text-ink-900">{Math.round(b.expected)} fps</span>
-                              <span className={`ml-2 text-[12px] ${b.band !== "matched" && b.limit === "cpu" ? "text-amber-700" : "text-ink-400"}`}>
+                              <span className={`ml-2 text-[12px] ${b.band !== "matched" && b.limit === "cpu" ? "text-amber-700" : "text-ink-500 dark:text-ink-400"}`}>
                                 {b.band === "matched" ? "balanced" : b.limit === "cpu" ? `CPU ${Math.round(b.gap * 100)}%` : "GPU bound"}
                               </span>
                             </td>
@@ -306,7 +297,7 @@ export default function BottleneckCalculatorPage() {
                     <details key={faq.question} className="group rounded-2xl border border-ink-200 bg-white">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-ink-900">
                         {faq.question}
-                        <span aria-hidden="true" className="text-ink-400 transition-transform group-open:rotate-45">+</span>
+                        <span aria-hidden="true" className="text-ink-500 dark:text-ink-400 transition-transform group-open:rotate-45">+</span>
                       </summary>
                       <div className="border-t border-ink-100 px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-600">{faq.answer}</div>
                     </details>
@@ -365,7 +356,7 @@ export default function BottleneckCalculatorPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

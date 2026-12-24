@@ -326,12 +326,12 @@ export default function ProductivityPlannerClient() {
               <div className="absolute left-16 right-0 bg-rose-50/70 dark:bg-rose-950/20" style={{ top: y(sched.dayEnd), height: y(rangeEnd) - y(sched.dayEnd) }} aria-hidden="true" />
               {hours.map((m) => (
                 <div key={m} className="absolute left-0 right-0 flex items-start" style={{ top: y(m) }} aria-hidden="true">
-                  <span className="-mt-2 w-16 shrink-0 whitespace-nowrap pr-2 text-right font-mono text-[11px] tabular-nums text-slate-400">{clock(m, fmt)}</span>
+                  <span className="-mt-2 w-16 shrink-0 whitespace-nowrap pr-2 text-right font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">{clock(m, fmt)}</span>
                   <span className="mt-0 h-px flex-1 bg-slate-200 dark:bg-slate-800" />
                 </div>
               ))}
               <div className="absolute left-16 right-0 border-t-2 border-dashed border-rose-400" style={{ top: y(sched.dayEnd) }} aria-hidden="true">
-                <span className="absolute -top-5 right-0 text-[11px] font-medium text-rose-500">End of day</span>
+                <span className="absolute -top-5 right-0 text-[11px] font-medium text-rose-700 dark:text-rose-400">End of day</span>
               </div>
 
               <ol aria-label="Your day in order">

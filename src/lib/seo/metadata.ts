@@ -42,12 +42,12 @@ export function generatePageMetadata({
       url,
       type: type === 'article' ? 'article' : 'website',
       siteName: siteConfig.name,
-      // The default site image is 1344 x 768. A custom image's size is not
+      // The default site image is 1200 x 630. A custom image's size is not
       // known here, so none is declared rather than a wrong one.
       images: [
         image
           ? { url: ogImage, alt: title }
-          : { url: ogImage, width: 1344, height: 768, alt: title }
+          : { url: ogImage, width: 1200, height: 630, alt: title }
       ],
       ...(publishedTime && { publishedTime }),
       ...(modifiedTime && { modifiedTime }),

@@ -12,7 +12,7 @@ function Stat({ value, label }: { value: string; label: string }) {
       <p className="font-sora text-2xl font-bold tracking-tight text-ink-950 sm:text-[1.7rem]">
         {value}
       </p>
-      <p className="mt-0.5 text-xs font-medium text-ink-400">{label}</p>
+      <p className="mt-0.5 text-xs font-medium text-ink-500 dark:text-ink-400">{label}</p>
     </div>
   );
 }
@@ -40,18 +40,19 @@ export default function HeroDiscovery({
           </div>
 
           <h1 className="mt-6 font-sora text-[2.6rem] font-bold leading-[1.06] tracking-tight text-ink-950 sm:text-5xl lg:text-[3.5rem]">
-            {toolsLabel} Free AI Tools for{" "}
-            <span className="text-brand-600">Developers, Marketers</span> & Career Builders
+            Check your <span className="text-brand-600">PC</span>, your{" "}
+            <span className="text-brand-600">website</span> and your next{" "}
+            <span className="text-brand-600">job application</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
-            Developers Matrix combines {toolsLabel} free tools, detailed technology trend reports
-            and practical career guides into one platform. Everything is free, with no signup.
+            See which games your computer can run, find out what is slowing your website down, and
+            write a resume that shows your results. {toolsLabel} free tools, no signup.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link href="/tools" className="btn-primary">
-              Explore the platform <ArrowRight className="h-4 w-4" />
+              See all {toolsLabel} tools <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/tools/website-audit" className="btn-secondary">
               <span className="text-brand-600">

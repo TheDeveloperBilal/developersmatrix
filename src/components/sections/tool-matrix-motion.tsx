@@ -242,7 +242,7 @@ export default function ToolMatrixMotion() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="text-center text-xs font-medium text-ink-400"
+              className="text-center text-xs font-medium text-ink-500 dark:text-ink-400"
             >
               {TOOLS_LABEL} free tools · {touch ? "Tap a tile to open a tool" : "Point at a tile to see what it does"}
             </motion.p>

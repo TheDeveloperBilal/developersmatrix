@@ -195,7 +195,7 @@ export default function SearchModal({
       <div className="relative z-10 w-full max-w-xl mx-4 rounded-2xl border border-ink-100 bg-white shadow-[0_24px_80px_-16px_rgba(20,26,38,0.25)] animate-menu-in overflow-hidden">
         {/* Search input */}
         <div className="flex items-center gap-3 px-5 py-4 border-b border-ink-100">
-          <Search className="h-4 w-4 text-ink-400 shrink-0" />
+          <Search className="h-4 w-4 text-ink-500 dark:text-ink-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -234,7 +234,7 @@ export default function SearchModal({
         {/* Results */}
         <div className="max-h-[50vh] overflow-y-auto">
           {results.length === 0 ? (
-            <div className="px-5 py-8 text-center text-sm text-ink-400">
+            <div className="px-5 py-8 text-center text-sm text-ink-500 dark:text-ink-400">
               {loadingContent
                 ? "Loading articles and trends..."
                 : query
@@ -257,7 +257,7 @@ export default function SearchModal({
                     <p className="text-sm font-medium text-ink-900 truncate">
                       {item.name}
                     </p>
-                    <p className="text-[0.6875rem] font-medium text-ink-400 mt-0.5">
+                    <p className="text-[0.6875rem] font-medium text-ink-500 dark:text-ink-400 mt-0.5">
                       {item.category}
                     </p>
                   </div>
@@ -269,7 +269,7 @@ export default function SearchModal({
 
         {/* Footer hint */}
         <div className="px-5 py-2.5 border-t border-ink-100 bg-ink-50/50">
-          <p className="text-[0.625rem] text-ink-400">
+          <p className="text-[0.625rem] text-ink-500 dark:text-ink-400">
             Press <kbd className="rounded border border-ink-200 bg-white px-1 py-0.5 text-[0.625rem] font-semibold">Esc</kbd> to close
           </p>
         </div>

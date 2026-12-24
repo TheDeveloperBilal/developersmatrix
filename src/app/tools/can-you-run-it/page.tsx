@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { SidebarAd, InContentAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { siteConfig } from "@/data/config";
 import CanYouRunItClient from "./CanYouRunItClient";
 import { gamesDatabase } from "@/data/games-database";
@@ -98,36 +98,8 @@ export default function CanYouRunItPage() {
           priceCurrency: "USD"
         }}
       />
-      <HowToSchema
-        name="How to Check If Your PC Can Run a Game"
-        description="Step-by-step guide to checking game compatibility with your PC hardware using the Developers Matrix Can You Run It tool."
-        url={`${siteConfig.url}/tools/can-you-run-it`}
-        totalTime="PT2M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        step={[
-          {
-            name: "Find your PC hardware specs",
-            text: "Identify your CPU model, GPU model, and RAM amount. On Windows, search 'System Information' in the Start menu, or use free tools like CPU-Z and GPU-Z for detailed specs. For laptops, check the manufacturer's website or system settings. Note whether you have a desktop or laptop GPU. Laptop versions are typically 15-30% slower.",
-            url: `${siteConfig.url}/tools/can-you-run-it`
-          },
-          {
-            name: "Search for the game",
-            text: "Enter the game name in the search box. The tool checks a curated list of major releases and a few upcoming launches. GTA 6 is listed too, with a note that Rockstar has not announced a PC version. Select the correct game from the dropdown to view its official minimum and recommended requirements.",
-            url: `${siteConfig.url}/tools/can-you-run-it`
-          },
-          {
-            name: "Compare your hardware to requirements",
-            text: "Enter your CPU, GPU, and RAM into the comparison fields. The tool automatically evaluates whether each component meets minimum requirements, recommended requirements, or exceeds them. You get a clear verdict with a score out of 100, a likely preset and an estimated frame rate range.",
-            url: `${siteConfig.url}/tools/can-you-run-it`
-          },
-          {
-            name: "Review upgrade recommendations",
-            text: "If your hardware falls short, the tool provides specific upgrade recommendations. Instead of a generic 'your PC is too weak' message, you get actionable guidance: which component to upgrade first, what specific models to consider, and the expected performance improvement. This helps you avoid buying unnecessary upgrades."
-          }
-        ]}
-      />
 
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         {/* Hero + Tool */}
         <section className="relative isolate border-b border-slate-900/[0.06] dark:border-white/[0.06]">
           {/* Background: a quiet grid and two soft light fields for the glass to sit on.
@@ -151,7 +123,7 @@ export default function CanYouRunItPage() {
               Can You Run It? Free PC Game Requirements Checker
             </h1>
             <p className="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">
-              Can my PC run it? Pick a game, enter your processor, graphics card and memory, and see how your PC compares with the specs the publisher released, with an estimated frame rate. Each game page also shows the cheapest upgrade if you fall short.
+              Can my PC run it? Pick a game, enter your processor, graphics card and memory, and see how your PC compares with the specs the publisher released, with an estimated frame rate. Each game page also lists which common graphics cards pass.
             </p>
             <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
               {[
@@ -182,7 +154,7 @@ export default function CanYouRunItPage() {
                   <p className="text-sm text-slate-500 dark:text-slate-400">{gamesDatabase.length} games, each with its own requirements page</p>
                 </div>
                 <p className="mt-2 max-w-3xl text-slate-600 dark:text-slate-300">
-                  Every game below has its own page with the publisher stated minimum and recommended specs, what each requirement actually means, and the cheapest upgrade if your machine falls short.
+                  Every game below has its own page with the minimum and recommended specs its publisher released, which common graphics cards meet them, and a quick check for your own PC.
                 </p>
 
                 <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -538,7 +510,7 @@ export default function CanYouRunItPage() {
             </aside>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

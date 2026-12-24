@@ -50,7 +50,7 @@ function Segmented<T extends string>({ value, options, onChange, label, size = '
           role="radio"
           aria-checked={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`rounded-lg px-2 font-medium transition-colors ${size === 'sm' ? 'py-1 text-[12.5px]' : 'py-1.5 text-sm'} ${value === o.id ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
+          className={`rounded-lg px-2 font-medium transition-colors ${size === 'sm' ? 'py-1 text-[12.5px]' : 'py-1.5 text-sm'} ${value === o.id ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white' : 'text-zinc-600 hover:text-zinc-900 dark:hover:text-white'}`}
         >
           {o.label}
         </button>
@@ -359,7 +359,7 @@ export default function AIEmailAssistantClient() {
                 })}
               </ul>
               {filledCount > 0 && (
-                <button type="button" onClick={() => setValues(values['Your name'] ? { 'Your name': values['Your name'] } : {})} className="mt-2 inline-flex items-center gap-1 text-[12.5px] text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                <button type="button" onClick={() => setValues(values['Your name'] ? { 'Your name': values['Your name'] } : {})} className="mt-2 inline-flex items-center gap-1 text-[12.5px] text-zinc-600 hover:text-zinc-900 dark:hover:text-white">
                   <RotateCcw className="h-3 w-3" aria-hidden="true" /> Clear blanks
                 </button>
               )}
@@ -406,7 +406,7 @@ export default function AIEmailAssistantClient() {
                 Load a weak example
               </button>
               {ckBody && (
-                <button type="button" onClick={() => { setCkSubject(''); setCkBody(''); }} className="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                <button type="button" onClick={() => { setCkSubject(''); setCkBody(''); }} className="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-sm text-zinc-600 hover:text-zinc-900 dark:hover:text-white">
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Clear
                 </button>
               )}

@@ -32,72 +32,72 @@ function getToolRecommendations(tags: string[]): ToolRecommendation[] {
   
   if (tagStr.includes('resume') || tagStr.includes('ats') || tagStr.includes('cv') || tagStr.includes('cover letter')) {
     return [
-      { slug: '/tools/ai-resume-builder', name: 'AI Resume Builder', description: 'Create an ATS-friendly resume in minutes' },
-      { slug: '/tools/ai-cover-letter-generator', name: 'Cover Letter Generator', description: 'Generate tailored cover letters instantly' },
+      { slug: '/tools/ai-resume-builder', name: 'AI Resume Builder', description: 'Write it on a live page and download a clean PDF' },
+      { slug: '/tools/ai-cover-letter-generator', name: 'Cover Letter Generator', description: 'A letter built from your own results' },
     ];
   }
   
   if (tagStr.includes('interview') || tagStr.includes('faang') || tagStr.includes('coding interview')) {
     return [
-      { slug: '/tools/ai-interview-simulator', name: 'AI Interview Simulator', description: 'Practice tech interviews with AI feedback' },
-      { slug: '/tools/ai-resume-builder', name: 'AI Resume Builder', description: 'Build a resume that gets interviews' },
+      { slug: '/tools/ai-interview-simulator', name: 'AI Interview Simulator', description: '101 questions with a score and a model answer' },
+      { slug: '/tools/ai-resume-builder', name: 'AI Resume Builder', description: 'A live check for weak bullets and missing numbers' },
     ];
   }
   
   if (tagStr.includes('website') || tagStr.includes('seo') || tagStr.includes('audit') || tagStr.includes('performance')) {
     return [
-      { slug: '/tools/website-audit', name: 'Free Website Audit', description: 'Check SEO, speed & security instantly' },
+      { slug: '/tools/website-audit', name: 'Free Website Audit', description: 'Check SEO, speed and security' },
     ];
   }
   
   if (tagStr.includes('salary') || tagStr.includes('compensation') || tagStr.includes('pay')) {
     return [
-      { slug: '/tools/salary-estimator', name: 'Salary Estimator', description: 'Check tech salaries by role & city' },
+      { slug: '/tools/salary-estimator', name: 'Salary Estimator', description: 'Official US pay data by job and city' },
     ];
   }
   
   if (tagStr.includes('budget') || tagStr.includes('finance') || tagStr.includes('money') || tagStr.includes('income')) {
     return [
-      { slug: '/tools/budget-planner', name: 'Budget Planner', description: 'Track income, expenses & savings goals' },
+      { slug: '/tools/budget-planner', name: 'Budget Planner', description: 'Track income, expenses and savings goals' },
     ];
   }
   
   if (tagStr.includes('productivity') || tagStr.includes('habit') || tagStr.includes('routine')) {
     return [
-      { slug: '/tools/productivity-planner', name: 'Productivity Planner', description: 'AI task manager & daily schedule' },
-      { slug: '/tools/habit-tracker', name: 'Habit Tracker', description: 'Build daily routines & track streaks' },
+      { slug: '/tools/productivity-planner', name: 'Productivity Planner', description: 'Plan your day hour by hour' },
+      { slug: '/tools/habit-tracker', name: 'Habit Tracker', description: 'Build daily routines and track streaks' },
     ];
   }
   
   if (tagStr.includes('gaming') || tagStr.includes('gta') || tagStr.includes('pc game') || tagStr.includes('requirements')) {
     return [
-      { slug: '/tools/can-you-run-it', name: 'Can You Run It?', description: 'Check PC game requirements free' },
+      { slug: '/tools/can-you-run-it', name: 'Can You Run It?', description: 'Check your PC against official game specs' },
     ];
   }
   
   if (tagStr.includes('startup') || tagStr.includes('business') || tagStr.includes('entrepreneur')) {
     return [
-      { slug: '/tools/startup-idea-generator', name: 'Startup Idea Generator', description: 'AI business ideas by industry' },
+      { slug: '/tools/startup-idea-generator', name: 'Startup Idea Generator', description: 'Ideas matched to your budget, time and skills' },
       { slug: '/tools/budget-planner', name: 'Budget Planner', description: 'Plan your startup finances' },
     ];
   }
   
   if (tagStr.includes('email') || tagStr.includes('outreach') || tagStr.includes('communication')) {
     return [
-      { slug: '/tools/ai-email-assistant', name: 'AI Email Assistant', description: 'Write professional emails instantly' },
+      { slug: '/tools/ai-email-assistant', name: 'AI Email Assistant', description: 'Draft work emails and check the tone' },
     ];
   }
   
   if (tagStr.includes('content') || tagStr.includes('prompt') || tagStr.includes('chatgpt') || tagStr.includes('ai tool')) {
     return [
       { slug: '/tools/ai-prompt-library', name: 'AI Prompt Library', description: '64 ready prompts for ChatGPT and Claude' },
-      { slug: '/tools/ai-content-detector', name: 'AI Content Detector', description: 'Check text authenticity instantly' },
+      { slug: '/tools/ai-content-detector', name: 'AI Content Detector', description: 'See which sentences read as machine written' },
     ];
   }
   
   // Default fallback
   return [
-    { slug: '/tools/ai-content-detector', name: 'AI Content Detector', description: 'Check text authenticity instantly' },
+    { slug: '/tools/ai-content-detector', name: 'AI Content Detector', description: 'See which sentences read as machine written' },
     { slug: '/tools/ai-prompt-library', name: 'AI Prompt Library', description: '64 ready prompts for ChatGPT and Claude' },
   ];
 }
@@ -107,63 +107,63 @@ function getMidArticleCTA(tags: string[]): { title: string; description: string;
   
   if (tagStr.includes('resume') || tagStr.includes('ats') || tagStr.includes('interview') || tagStr.includes('career') || tagStr.includes('job')) {
     return {
-      title: 'Land Your Dream Job Faster',
-      description: 'Build an ATS-optimized resume and practice interviews with our free AI tools.',
-      buttonText: 'Start Your Career Toolkit →',
+      title: 'Check your resume line by line',
+      description: 'Our free builder flags weak bullets and missing numbers as you type, then gives you a clean PDF. No account needed.',
+      buttonText: 'Open the resume builder',
       href: '/tools/ai-resume-builder',
     };
   }
   
   if (tagStr.includes('website') || tagStr.includes('seo') || tagStr.includes('audit')) {
     return {
-      title: 'Audit Your Website in 60 Seconds',
-      description: 'Check SEO, speed, mobile UX, and security, completely free. Get actionable fixes.',
-      buttonText: 'Run Free Audit →',
+      title: 'Run these checks on your own site',
+      description: 'Over 70 checks on SEO, speed, security and mobile, with a list of what to fix first. Free, no account needed.',
+      buttonText: 'Run a free audit',
       href: '/tools/website-audit',
     };
   }
   
   if (tagStr.includes('gaming') || tagStr.includes('gta') || tagStr.includes('pc')) {
     return {
-      title: 'Can Your PC Run the Latest Games?',
-      description: 'Compare your specs against popular games including GTA 6. Get FPS estimates instantly.',
-      buttonText: 'Check Your PC →',
+      title: 'Can your PC run it?',
+      description: 'Pick your processor, graphics card and memory, and compare them with the specs each publisher released.',
+      buttonText: 'Check your PC',
       href: '/tools/can-you-run-it',
     };
   }
   
   if (tagStr.includes('startup') || tagStr.includes('business') || tagStr.includes('side hustle')) {
     return {
-      title: 'Validate Your Business Idea in Seconds',
-      description: 'Get AI-generated startup ideas with market analysis and MVP timelines.',
-      buttonText: 'Generate Ideas →',
+      title: 'Find an idea that fits your budget',
+      description: 'Answer a few questions and get business ideas with their main risks and a seven day test for each one.',
+      buttonText: 'Find an idea',
       href: '/tools/startup-idea-generator',
     };
   }
   
   if (tagStr.includes('budget') || tagStr.includes('finance') || tagStr.includes('salary')) {
     return {
-      title: 'Plan Your Finances Smarter',
+      title: 'Plan your month before it starts',
       description: 'Track income, expenses, and savings goals with our free budget planner.',
-      buttonText: 'Start Budgeting →',
+      buttonText: 'Open the budget planner',
       href: '/tools/budget-planner',
     };
   }
   
   if (tagStr.includes('productivity') || tagStr.includes('habit')) {
     return {
-      title: 'Build Better Habits & Routines',
-      description: 'Track streaks, plan your day, and boost productivity with AI-powered tools.',
-      buttonText: 'Start Tracking →',
+      title: 'Plan your day on one page',
+      description: 'Pick your top three tasks, block out time for them and see if the day is overbooked. It saves in your browser.',
+      buttonText: 'Open the planner',
       href: '/tools/productivity-planner',
     };
   }
   
   // Default
   return {
-    title: 'Audit Your Website in 60 Seconds',
-    description: 'Check SEO, speed, mobile UX, and security, completely free. Get actionable fixes to improve your rankings.',
-    buttonText: 'Run Free Audit →',
+    title: 'Is something holding your website back?',
+    description: 'Over 70 checks on SEO, speed, security and mobile, with a list of what to fix first. Free, no account needed.',
+    buttonText: 'Run a free audit',
     href: '/tools/website-audit',
   };
 }

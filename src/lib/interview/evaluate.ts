@@ -227,6 +227,7 @@ const BEHAVIORAL_WORDING: [RegExp, string][] = [
   [/resolution or compromise/i, 'agreed to|settled on|chose to|we chose|landed on|went ahead|both happy'],
   [/trade off/i, 'pros and cons|weighed|weighing|in exchange|at the cost|gave up|accepted|cost of|on the other hand'],
   [/owned the mistake/i, 'i messed up|i got it wrong|i should have|i overlooked|my error'],
+  [/how you fixed it/i, 'reverted|restored|undid it|rolled it back|rolled that back|rolled everything back|put it right|corrected it'],
   [/told the right people|communicated/i, 'emailed|messaged|let them know|let the team know|wrote up|status update|heads up|kept them posted|kept everyone|briefed'],
 ];
 
@@ -565,6 +566,9 @@ export function evaluateAnswer(q: BankQuestion, answerText: string, level: Level
   // number rules add credit, but never rescue an answer that is off topic.
   let rubricCovered = 0;
   const notEcho = (hit: string) => {
+    // "My mistake" or "my fault" is the candidate owning it, not the question
+    // pasted back, even when the question uses the same noun.
+    if (hit.startsWith('my ')) return true;
     const content = hit.split(' ').filter((s) => !STOPWORDS.has(s));
     return content.length === 0 || !content.every((s) => qContent.has(s));
   };

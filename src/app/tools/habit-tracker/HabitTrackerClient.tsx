@@ -59,10 +59,10 @@ function Wall({
     <div className="w-full max-w-full overflow-x-auto" aria-label={label}>
       <div className="inline-grid grid-cols-[auto_1fr] gap-x-2">
         <div />
-        <div className="grid gap-[3px] text-[10px] text-zinc-500" style={{ gridTemplateColumns: `repeat(${cols.length}, var(--cell))` }}>
+        <div className="grid gap-[3px] text-[10px] text-zinc-400" style={{ gridTemplateColumns: `repeat(${cols.length}, var(--cell))` }}>
           {monthLabels.map((m, i) => <span key={i} className="h-4 whitespace-nowrap">{m}</span>)}
         </div>
-        <div className="grid grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-500">
+        <div className="grid grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-400">
           {['Mon', '', 'Wed', '', 'Fri', '', 'Sun'].map((d, i) => <span key={i} className="flex h-[var(--cell)] items-center">{d}</span>)}
         </div>
         <div className="grid grid-flow-col grid-rows-7 gap-[3px]">
@@ -165,7 +165,7 @@ function HabitCard({
               aria-pressed={on}
               aria-label={`${shortDate(day)}${isToday ? ' (today)' : ''}: ${on ? 'done' : 'not done'}`}
               className={`flex h-12 flex-col items-center justify-center rounded-lg border text-[11px] transition ${
-                on ? `${CELL_ON[habit.color]} border-transparent font-semibold text-zinc-950` : 'border-zinc-800 bg-zinc-950 text-zinc-500 hover:border-zinc-500'
+                on ? `${CELL_ON[habit.color]} border-transparent font-semibold text-zinc-950` : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-500'
               } ${isToday ? 'ring-2 ring-white/70 ring-offset-2 ring-offset-zinc-900' : ''}`}
             >
               <span>{weekdayLetter(day)}</span>
@@ -199,7 +199,7 @@ function HabitCard({
         <button
           type="button"
           onClick={() => (confirmDelete ? onDelete() : setConfirmDelete(true))}
-          className={`ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[13px] ${confirmDelete ? 'bg-rose-600 font-medium text-white' : 'text-zinc-500 hover:bg-zinc-800 hover:text-rose-400'}`}
+          className={`ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[13px] ${confirmDelete ? 'bg-rose-600 font-medium text-white' : 'text-zinc-400 hover:bg-zinc-800 hover:text-rose-400'}`}
         >
           <Trash2 className="h-3.5 w-3.5" /> {confirmDelete ? 'Tap again to delete' : 'Delete'}
         </button>
@@ -226,7 +226,7 @@ function HabitCard({
               );
             }}
           />
-          <p className="mt-2 text-[12px] text-zinc-500">Tap any past day to fix a check in you missed.</p>
+          <p className="mt-2 text-[12px] text-zinc-400">Tap any past day to fix a check in you missed.</p>
         </div>
       )}
     </li>
@@ -327,7 +327,7 @@ export default function HabitTrackerClient() {
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">
-            <p className="font-mono text-2xl font-semibold tabular-nums text-white">{doneToday}<span className="text-zinc-500">/{habits.length}</span></p>
+            <p className="font-mono text-2xl font-semibold tabular-nums text-white">{doneToday}<span className="text-zinc-400">/{habits.length}</span></p>
             <p className="text-[12px] text-zinc-400">done today</p>
           </div>
           {habits.length > 0 && (
@@ -344,7 +344,7 @@ export default function HabitTrackerClient() {
       <section aria-labelledby="ht-wall" className="border-b border-zinc-800 px-4 py-6 sm:px-8">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="ht-wall" className="text-lg font-semibold text-white">Last 12 weeks</h2>
-          <div className="flex items-center gap-1.5 text-[11px] text-zinc-500" aria-hidden="true">
+          <div className="flex items-center gap-1.5 text-[11px] text-zinc-400" aria-hidden="true">
             Less {LEVELS.map((c) => <span key={c} className={`h-3 w-3 rounded-[3px] ${c}`} />)} All done
           </div>
         </div>
@@ -375,7 +375,7 @@ export default function HabitTrackerClient() {
             <dl className="grid gap-3 sm:grid-cols-3 lg:w-72 lg:shrink-0 lg:grid-cols-1">
               {summary.map((x) => (
                 <div key={x.label} className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3 sm:px-4">
-                  <dt className="text-[11px] uppercase tracking-[0.1em] text-zinc-500 sm:text-[12px]">{x.label}</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.1em] text-zinc-400 sm:text-[12px]">{x.label}</dt>
                   <dd className="mt-1 font-mono text-xl font-semibold tabular-nums text-white sm:text-2xl">{x.value}</dd>
                   {x.note && <dd className="truncate text-[12px] text-zinc-400">{x.note}</dd>}
                 </div>
@@ -443,7 +443,7 @@ export default function HabitTrackerClient() {
 
       {/* Footer */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 px-4 py-4 sm:px-8">
-        <p className="text-[12px] text-zinc-500">
+        <p className="text-[12px] text-zinc-400">
           {!ready ? 'Loading your habits…' : saved ? 'Saved in this browser only. Download a backup to move to another device.' : 'Your browser is blocking storage, so habits will not be kept. Download a backup before you leave.'}
         </p>
         <div className="flex gap-2">

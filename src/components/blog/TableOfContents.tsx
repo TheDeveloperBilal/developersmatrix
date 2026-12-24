@@ -1,14 +1,11 @@
 'use client';
 
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import { Link, Copy, Check, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { extractHeadings } from '@/lib/headings';
 
-interface TOCItem {
-  id: string;
-  text: string;
-  level: number;
-}
+const tocItems = (content: string) => extractHeadings(content).filter((h) => h.level === 2 || h.level === 3);
 
 interface TableOfContentsProps {
   content: string;
@@ -16,20 +13,9 @@ interface TableOfContentsProps {
 }
 
 export function TableOfContents({ content, className }: TableOfContentsProps) {
-  const [items, setItems] = useState<TOCItem[]>([]);
+  const items = useMemo(() => tocItems(content), [content]);
   const [activeId, setActiveId] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const headings = content.match(/^#{2,3}\s+.+$/gm) || [];
-    const tocItems = headings.map((heading, index) => {
-      const level = heading.match(/^#{2,3}/)?.[0].length || 2;
-      const text = heading.replace(/^#{2,3}\s+/, '');
-      const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').substring(0, 60) || `heading-${index}`;
-      return { id: `${id}-${index}`, text, level };
-    });
-    setItems(tocItems);
-  }, [content]);
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -60,6 +46,8 @@ export function TableOfContents({ content, className }: TableOfContentsProps) {
       const offset = 100;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
+      // Keep the address in step, so the link can be shared or reloaded.
+      window.history.replaceState(null, '', `#${id}`);
     }
   }, []);
 
@@ -84,8 +72,12 @@ export function TableOfContents({ content, className }: TableOfContentsProps) {
             key={item.id}
             className="group relative"
           >
-            <button
-              onClick={() => handleClick(item.id)}
+            <a
+              href={`#${item.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                handleClick(item.id);
+              }}
               className={cn(
                 'w-full text-left text-sm transition-colors duration-150 rounded-md px-2 py-1.5 flex items-center gap-1.5',
                 item.level === 3 && 'pl-5',
@@ -101,7 +93,7 @@ export function TableOfContents({ content, className }: TableOfContentsProps) {
                 )}
               />
               <span className="line-clamp-2">{item.text}</span>
-            </button>
+            </a>
             <button
               onClick={(e) => handleCopyLink(item.id, e)}
               className={cn(
@@ -109,6 +101,7 @@ export function TableOfContents({ content, className }: TableOfContentsProps) {
                 'hover:bg-muted text-muted-foreground hover:text-foreground'
               )}
               title="Copy link to heading"
+              aria-label={`Copy link to ${item.text}`}
             >
               {copiedId === item.id ? (
                 <Check className="w-3 h-3 text-green-500" />
@@ -125,18 +118,7 @@ export function TableOfContents({ content, className }: TableOfContentsProps) {
 
 export function TableOfContentsDrawer({ content }: { content: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [items, setItems] = useState<TOCItem[]>([]);
-
-  useEffect(() => {
-    const headings = content.match(/^#{2,3}\s+.+$/gm) || [];
-    const tocItems = headings.map((heading, index) => {
-      const level = heading.match(/^#{2,3}/)?.[0].length || 2;
-      const text = heading.replace(/^#{2,3}\s+/, '');
-      const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').substring(0, 60) || `heading-${index}`;
-      return { id: `${id}-${index}`, text, level };
-    });
-    setItems(tocItems);
-  }, [content]);
+  const items = useMemo(() => tocItems(content), [content]);
 
   const handleClick = (id: string) => {
     const el = document.getElementById(id);
@@ -144,6 +126,8 @@ export function TableOfContentsDrawer({ content }: { content: string }) {
       const offset = 100;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
+      // Keep the address in step, so the link can be shared or reloaded.
+      window.history.replaceState(null, '', `#${id}`);
     }
     setIsOpen(false);
   };
@@ -173,6 +157,7 @@ export function TableOfContentsDrawer({ content }: { content: string }) {
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-1 rounded-md hover:bg-muted text-muted-foreground"
+                aria-label="Close table of contents"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <line x1="18" y1="6" x2="6" y2="18" />

@@ -78,7 +78,7 @@ export default function ExploreByGoal() {
                 key={active.id}
                 className={`rounded-3xl bg-white p-7 shadow-2xl sm:p-9 ${changed ? "animate-panel-in" : ""}`}
               >
-                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
                   I want to {active.label.toLowerCase()}
                 </p>
                 <h3 className="mt-2.5 font-sora text-2xl font-bold tracking-tight text-ink-950">
@@ -101,7 +101,7 @@ export default function ExploreByGoal() {
                         </span>
                         <span className="flex-1">
                           <span className="block text-sm font-bold text-ink-900">{tool.name}</span>
-                          <span className="block text-xs text-ink-400">{tool.note}</span>
+                          <span className="block text-xs text-ink-500 dark:text-ink-400">{tool.note}</span>
                         </span>
                         <ArrowUpRight className="h-4 w-4 text-ink-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-600" />
                       </Link>
@@ -116,7 +116,7 @@ export default function ExploreByGoal() {
                       href={c.href}
                       className="inline-flex items-center gap-2 rounded-full bg-ink-50 px-3.5 py-2 text-xs font-semibold text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
                     >
-                      <span className="chip bg-ink-50 text-ink-400">{c.type}</span>
+                      <span className="chip bg-ink-50 text-ink-500 dark:text-ink-400">{c.type}</span>
                       {c.label}
                     </Link>
                   ))}

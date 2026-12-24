@@ -80,7 +80,7 @@ export default function TrendingNow({
             <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink-500">{featured.summary}</p>
 
             <div className="mt-8 space-y-2.5">
-              <div className="flex items-center justify-between text-xs text-ink-400">
+              <div className="flex items-center justify-between text-xs text-ink-500 dark:text-ink-400">
                 <span>Updated {featured.updated}</span>
                 <span className="font-mono tabular-nums">{featured.readTime} min read</span>
               </div>
@@ -116,7 +116,7 @@ export default function TrendingNow({
               </h3>
               <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-ink-500">{card.summary}</p>
               <div className="mt-5 space-y-2">
-                <div className="flex items-center justify-between text-xs text-ink-400">
+                <div className="flex items-center justify-between text-xs text-ink-500 dark:text-ink-400">
                   <span>Updated {card.updated}</span>
                   <span className="font-mono tabular-nums">{card.readTime} min</span>
                 </div>
@@ -132,7 +132,7 @@ export default function TrendingNow({
             aria-label="Trend report topics"
             className="mt-6 flex flex-col gap-3 border-t border-ink-100/70 pt-5 sm:flex-row sm:items-baseline sm:gap-6"
           >
-            <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-ink-400">
+            <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">
               {trendCount} reports, {topics.length} topics
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -143,7 +143,7 @@ export default function TrendingNow({
                     className="text-ink-600 underline-offset-4 transition-colors hover:text-brand-700 hover:underline"
                   >
                     {t.label}
-                    <sup className="ml-0.5 font-mono text-[10px] text-ink-400">{t.count}</sup>
+                    <sup className="ml-0.5 font-mono text-[10px] text-ink-500 dark:text-ink-400">{t.count}</sup>
                   </Link>
                 </li>
               ))}

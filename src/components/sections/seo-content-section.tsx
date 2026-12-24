@@ -11,7 +11,7 @@ const topicClusters = [
   {
     icon: TOOL_ICONS["ai-resume-builder"],
     title: "Career Tools",
-    text: "Build an ATS friendly resume with a live check on every bullet, practice interview questions with instant feedback, and write cover letters around the job posting. Every tool is free and runs in your browser.",
+    text: "Build an ATS friendly resume with a live check on every bullet, practice interview questions with instant feedback, and write cover letters around the job posting. All free, no account needed.",
     links: [
       { label: "AI Resume Builder", href: "/tools/ai-resume-builder" },
       { label: "Interview Simulator", href: "/tools/ai-interview-simulator" },
@@ -57,7 +57,7 @@ const topicClusters = [
       { label: "Blog", href: "/blog" },
       { label: "GTA 6 Hub", href: "/gta-6" },
       { label: "AI Cybersecurity Threats 2026", href: "/trends/ai-cybersecurity-threats-protection-2026" },
-      { label: "Best AI Developer Tools 2026", href: "/blog/ai-tools-developers-2026" },
+      { label: "AI Tools for Developers 2026", href: "/blog/ai-tools-developers-2026" },
       { label: "Small Business Website Statistics 2026", href: "/blog/small-business-website-statistics-2026" },
     ],
   },
@@ -88,7 +88,7 @@ function FaqItem({ question, answer, wide }: { question: string; answer: string;
         >
           <span>{question}</span>
           <ChevronDown
-            className={`mt-0.5 h-4 w-4 shrink-0 text-ink-400 transition-transform sm:hidden ${open ? "rotate-180" : ""}`}
+            className={`mt-0.5 h-4 w-4 shrink-0 text-ink-500 dark:text-ink-400 transition-transform sm:hidden ${open ? "rotate-180" : ""}`}
             aria-hidden="true"
           />
         </button>
@@ -123,7 +123,7 @@ export default function SeoContentSection() {
               id="seo-content-heading"
               className="mt-4 font-sora text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl"
             >
-              Free AI tools that do what they say
+              Free tools that do what they say
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-500">
               Developers Matrix brings free browser tools, detailed trend reports and practical
@@ -168,7 +168,7 @@ export default function SeoContentSection() {
               Frequently asked questions
             </h3>
           </Reveal>
-          <p className="mt-2 text-center text-[0.8125rem] text-ink-400 sm:hidden">Tap a question to see the answer.</p>
+          <p className="mt-2 text-center text-[0.8125rem] text-ink-500 dark:text-ink-400 sm:hidden">Tap a question to see the answer.</p>
           <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {faqs.map((faq) => (
               <Reveal key={faq.question}>

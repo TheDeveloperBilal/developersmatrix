@@ -105,7 +105,7 @@ function BotRow({ bot, result, check }: { bot: AiBot; result: BotResult; check: 
             <span className="text-[0.75rem] text-ink-500">{bot.company}, {bot.product}</span>
           </p>
           <p className="mt-0.5 text-[0.8125rem] leading-snug text-ink-600">{bot.does}</p>
-          <p className="mt-1 font-mono text-[0.6875rem] text-ink-400">{decisionText(result, check)}</p>
+          <p className="mt-1 font-mono text-[0.6875rem] text-ink-500 dark:text-ink-400">{decisionText(result, check)}</p>
           {bot.robots === "may-ignore" && (
             <p className="mt-1 text-[0.6875rem] font-medium text-amber-700">{bot.company} says this fetcher may ignore robots.txt.</p>
           )}
@@ -122,7 +122,7 @@ function Pill({ label, value, tone = "plain" }: { label: string; value: string; 
   const toneClass = tone === "good" ? "text-emerald-700" : tone === "warn" ? "text-amber-700" : "text-ink-900";
   return (
     <div className="min-w-0 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5">
-      <p className="text-[0.6875rem] uppercase tracking-[0.12em] text-ink-400">{label}</p>
+      <p className="text-[0.6875rem] uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">{label}</p>
       <p className={`mt-0.5 truncate text-[0.875rem] font-medium ${toneClass}`} title={value}>{value}</p>
     </div>
   );
@@ -293,7 +293,7 @@ export default function AiCrawlerCheckerClient() {
             <div key={p.id} className="bg-white p-5 sm:p-6">
               <p className="font-sora text-[0.9375rem] font-semibold text-ink-900">{p.title}</p>
               <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-500">{p.blurb}</p>
-              <p className="mt-3 font-mono text-[0.75rem] leading-relaxed text-ink-400">
+              <p className="mt-3 font-mono text-[0.75rem] leading-relaxed text-ink-500 dark:text-ink-400">
                 {AI_BOTS.filter((b) => b.purpose === p.id).map((b) => b.token).join("  ")}
               </p>
             </div>
@@ -313,7 +313,7 @@ export default function AiCrawlerCheckerClient() {
       {check && sum && !loading && (
         <div ref={resultRef} tabIndex={-1} className="outline-none">
           <div className="p-5 sm:p-7">
-            <p className="font-mono text-[0.75rem] text-ink-400">
+            <p className="font-mono text-[0.75rem] text-ink-500 dark:text-ink-400">
               {host}
               {check.path !== "/" ? check.path : ""}
             </p>
@@ -377,7 +377,7 @@ export default function AiCrawlerCheckerClient() {
             <section key={p.id} aria-labelledby={`purpose-${p.id}`} className="border-t border-ink-100">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-ink-50/70 px-4 py-3 sm:px-5">
                 <h3 id={`purpose-${p.id}`} className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-600">
-                  {p.title} <span className="ml-1 font-mono text-ink-400">{p.allowed}/{p.rows.length}</span>
+                  {p.title} <span className="ml-1 font-mono text-ink-500 dark:text-ink-400">{p.allowed}/{p.rows.length}</span>
                 </h3>
                 <p className="text-[0.75rem] text-ink-500">{p.blurb}</p>
               </div>
@@ -394,9 +394,9 @@ export default function AiCrawlerCheckerClient() {
             <details className="group border-t border-ink-100">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-[0.875rem] font-medium text-ink-800 sm:px-5">
                 <span>
-                  Show robots.txt <span className="ml-1 text-ink-400">({check.robots.lines.length} lines, deciding lines marked)</span>
+                  Show robots.txt <span className="ml-1 text-ink-500">({check.robots.lines.length} lines, deciding lines marked)</span>
                 </span>
-                <span aria-hidden="true" className="text-ink-400 transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-ink-500 transition-transform group-open:rotate-45">+</span>
               </summary>
               <div className="max-h-96 overflow-auto border-t border-ink-100 bg-ink-950 py-3 font-mono text-[0.75rem] leading-relaxed">
                 {check.robots.lines.map((l, i) => {
@@ -423,7 +423,7 @@ export default function AiCrawlerCheckerClient() {
 
       {/* Policy builder, always available */}
       <div className="border-t border-ink-100 p-5 sm:p-7">
-        <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-400">Build your AI rules</p>
+        <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">Build your AI rules</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="AI crawler policy">
           {POLICIES.map((p) => (
             <label
@@ -439,10 +439,10 @@ export default function AiCrawlerCheckerClient() {
         </div>
         <div className="mt-3 overflow-hidden rounded-2xl bg-ink-950">
           <div className="flex items-center justify-between border-b border-ink-800 px-4 py-2.5">
-            <span className="font-mono text-[0.75rem] text-ink-400">robots.txt</span>
+            <span className="font-mono text-[0.75rem] text-ink-300">robots.txt</span>
             <CopyButton text={chosen.code} />
           </div>
-          <pre className="max-h-80 overflow-auto px-4 py-3 font-mono text-[0.75rem] leading-relaxed text-ink-200">{chosen.code}</pre>
+          <pre tabIndex={0} className="max-h-80 overflow-auto px-4 py-3 font-mono text-[0.75rem] leading-relaxed text-ink-200">{chosen.code}</pre>
         </div>
         <p className="mt-3 text-[0.8125rem] leading-relaxed text-ink-600">{chosen.note}</p>
         <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-600">

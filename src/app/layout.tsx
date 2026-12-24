@@ -69,8 +69,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImage,
-        width: 1344,
-        height: 768,
+        width: 1200,
+        height: 630,
         alt: siteConfig.name
       }
     ]
@@ -169,8 +169,9 @@ export default function RootLayout({
         
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem
+          // The site has no theme switch and several pages are designed for a light
+          // background only, so a "dark" value saved by an older version is ignored.
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <SiteHeader />

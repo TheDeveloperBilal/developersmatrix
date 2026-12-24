@@ -50,7 +50,7 @@ export const TOOL_ABOUT: Record<string, ToolAbout> = {
     name: 'Can You Run It',
     who: 'PC gamers checking a game before they buy it or upgrade their computer.',
     inputs: 'A game, plus your graphics card, processor, memory and free storage.',
-    outputs: "How each part compares with the publisher's minimum and recommended specs, an overall score, an estimated frame rate and, on game pages, the cheapest upgrade if you fall short.",
+    outputs: "How each part compares with the publisher's minimum and recommended specs, an overall score, an estimated frame rate and, on game pages, which common graphics cards meet each spec.",
     how: 'Compares your graphics card, processor, memory and storage with the minimum and recommended specs each publisher released, and weights the result: graphics card 40%, processor 30%, memory and storage 15% each.',
     data: 'Game requirements come from each publisher and are linked and dated on every game page. Part speeds come from our hardware scale.',
     runs: 'Your parts are sent to our server to be matched and scored. Nothing is saved.',

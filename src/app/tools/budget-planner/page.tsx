@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { CURRENCIES } from "@/lib/planner/budget";
 import BudgetPlannerClient from "./BudgetPlannerClient";
 
@@ -55,20 +55,6 @@ export default function BudgetPlannerPage() {
         url={`${siteConfig.url}/tools/budget-planner`}
         offers={{ price: "0", priceCurrency: "USD" }}
       />
-      <HowToSchema
-        name="How to Make a Monthly Budget"
-        description="Build a simple monthly budget from your take home pay and bills, then plan a savings goal."
-        url={`${siteConfig.url}/tools/budget-planner`}
-        totalTime="PT15M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        step={[
-          { name: "Add your take home pay", text: "List every source of pay after tax, each with how often it arrives." },
-          { name: "Add your bills and spending", text: "Use your bank statements to list rent, food, transport, subscriptions and yearly bills. Mark each one as a need, a want or a saving." },
-          { name: "Check what is left over", text: "The statement shows money in, money out and the difference per month." },
-          { name: "Compare with 50/30/20", text: "See how your needs, wants and savings compare with the rule of thumb and decide what to change." },
-          { name: "Set a savings goal", text: "Enter a target and what you can put aside each month to see when you will reach it." }
-        ]}
-      />
       <BreadcrumbSchema
         items={[
           { name: "Home", url: siteConfig.url },
@@ -78,11 +64,11 @@ export default function BudgetPlannerPage() {
       />
       <FAQSchema faqs={faqs} />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="border-b border-slate-200 bg-[#f4f2ec] dark:border-slate-800 dark:bg-slate-950">
           <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-10 lg:pt-12">
-            <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
+            <nav aria-label="Breadcrumb" className="text-sm text-slate-600 dark:text-slate-400">
               <Link href="/tools" className="hover:text-slate-900 dark:hover:text-white">Tools</Link>
               <span className="mx-2 text-slate-300 dark:text-slate-600">/</span>
               <span className="text-slate-700 dark:text-slate-300">Budget Planner</span>
@@ -269,7 +255,7 @@ export default function BudgetPlannerPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

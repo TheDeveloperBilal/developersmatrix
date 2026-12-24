@@ -18,7 +18,7 @@ const offers: Offer[] = [
   {
     service: 'sponsored-post',
     title: 'Sponsored or guest posts',
-    body: 'A feature article on our blog, written by your team or by ours, on a topic our readers actively search for. Links are placed to your requirements and agreed with you by email.',
+    body: 'A feature article on our blog, written by your team or by ours, on a topic our readers actively search for. You choose the pages to link to, and every paid link is marked as sponsored.',
     fit: 'SaaS, developer tools, courses, agencies',
   },
   {
@@ -56,7 +56,7 @@ const steps = [
 
 const sponsorBenefits = [
   'A professionally edited article, formatted and optimized for search',
-  'Links placed to your requirements, agreed with you by email',
+  'Links to the pages you choose, marked as sponsored',
   'Internal links from related articles across our blog',
   'Promotion across our social media channels',
   'The live link sent to you as soon as the article is published',

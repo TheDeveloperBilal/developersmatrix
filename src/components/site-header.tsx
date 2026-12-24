@@ -47,7 +47,7 @@ function MegaMenu() {
         <div className="grid grid-cols-[1.25fr_1fr_0.9fr]">
           {/* Featured tools */}
           <div className="border-r border-ink-100 p-6">
-            <p className="mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+            <p className="mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
               <span className="h-px w-6 bg-ink-300" /> Featured tools
             </p>
             <ul className="space-y-1">
@@ -67,7 +67,7 @@ function MegaMenu() {
                           <span
                             className={`chip ${
                               tool.badge === "NEW"
-                                ? "bg-emerald-50 text-emerald-600"
+                                ? "bg-emerald-50 text-emerald-800"
                                 : "bg-brand-100 text-brand-700"
                             }`}
                           >
@@ -87,7 +87,7 @@ function MegaMenu() {
 
           {/* More tools */}
           <div className="border-r border-ink-100 p-6">
-            <p className="mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+            <p className="mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
               <span className="h-px w-6 bg-ink-300" /> More tools
             </p>
             <ul className="space-y-px">
@@ -111,7 +111,7 @@ function MegaMenu() {
 
           {/* By category */}
           <div className="bg-ink-50/60 p-6">
-            <p className="mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+            <p className="mb-4 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500">
               <span className="h-px w-6 bg-ink-300" /> By category
             </p>
             <ul className="space-y-0.5">
@@ -124,7 +124,7 @@ function MegaMenu() {
                     <span className="text-sm font-medium text-ink-700 transition-colors group-hover:text-brand-700">
                       {cat.name}
                     </span>
-                    <span className="text-[0.6875rem] font-medium text-ink-400">{cat.count}</span>
+                    <span className="text-[0.6875rem] font-medium text-ink-500">{cat.count}</span>
                   </Link>
                 </li>
               ))}
@@ -141,7 +141,7 @@ function MegaMenu() {
 
         {/* Menu footer strip */}
         <div className="flex items-center justify-between border-t border-ink-100 bg-white px-6 py-3">
-          <p className="text-xs text-ink-400">
+          <p className="text-xs text-ink-500">
             {TOOLS_LABEL} free tools · No signup · Works in your browser
           </p>
           <Link prefetch={false}
@@ -282,7 +282,7 @@ export default function SiteHeader() {
           >
             <Search className="h-3.5 w-3.5" />
             Search
-            <kbd className="rounded border border-ink-200 bg-ink-50 px-1.5 py-0.5 text-[0.625rem] font-semibold text-ink-400">
+            <kbd className="rounded border border-ink-200 bg-ink-50 px-1.5 py-0.5 text-[0.625rem] font-semibold text-ink-500 dark:text-ink-400">
               ⌘K
             </kbd>
           </button>
@@ -324,14 +324,14 @@ export default function SiteHeader() {
             >
               Tools
               <ChevronDown
-                className={`h-5 w-5 text-ink-400 transition-transform ${mobileToolsOpen ? "rotate-180" : ""}`}
+                className={`h-5 w-5 text-ink-500 transition-transform ${mobileToolsOpen ? "rotate-180" : ""}`}
               />
             </button>
 
             {mobileToolsOpen && (
               <div className="space-y-5 rounded-2xl bg-ink-50/70 p-4">
                 <div>
-                  <p className="mb-2 px-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+                  <p className="mb-2 px-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
                     All tools
                   </p>
                   {[...featuredTools, ...moreTools].map((tool) => (
@@ -349,7 +349,7 @@ export default function SiteHeader() {
                         <span
                           className={`chip ${
                             tool.badge === "NEW"
-                              ? "bg-emerald-50 text-emerald-600"
+                              ? "bg-emerald-50 text-emerald-800"
                               : "bg-brand-100 text-brand-700"
                           }`}
                         >
@@ -360,7 +360,7 @@ export default function SiteHeader() {
                   ))}
                 </div>
                 <div>
-                  <p className="mb-2 px-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">
+                  <p className="mb-2 px-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
                     By category
                   </p>
                   <div className="grid grid-cols-2 gap-1">
