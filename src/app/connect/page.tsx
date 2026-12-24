@@ -75,7 +75,7 @@ const faqs = [
   {
     question: "How are links in a sponsored article handled?",
     answer:
-      "Links are placed to your requirements. Share the pages you would like to link to and your preferred anchor text, and we will confirm every placement detail with you by email before the article goes live.",
+      "Every paid link is marked as sponsored, as Google asks. Share the pages you would like to link to, and we will confirm the placement with you by email before the article goes live.",
   },
   {
     question: "Are traffic figures available before booking?",

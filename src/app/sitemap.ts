@@ -18,7 +18,7 @@ const PAGE_DATES: Record<string, string> = {
   // 24 Dec 2026: new headline, intro and first question.
   '/': '2026-12-24',
   '/about': '2026-10-09',
-  '/connect': '2026-10-15',
+  '/connect': '2026-12-24',
   '/contact': '2026-10-13',
   // 24 Dec 2026: wording corrected (no accounts, no newsletter, no AI model behind the tools).
   '/cookies': '2026-12-24',
