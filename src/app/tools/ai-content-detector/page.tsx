@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from '@/data/config';
-import { SoftwareApplicationSchema, BreadcrumbSchema, FAQSchema, HowToSchema } from '@/components/seo/SchemaMarkup';
+import { SoftwareApplicationSchema, BreadcrumbSchema, FAQSchema } from '@/components/seo/SchemaMarkup';
 import { InContentAd, SidebarAd } from '@/components/ads/AdBanner';
 import AIContentDetectorClient from './AIContentDetectorClient';
 
@@ -72,34 +72,8 @@ export default function AIContentDetectorPage() {
       />
       <FAQSchema faqs={faqs} />
 
-      <HowToSchema
-        name="How to check whether text was written by AI"
-        description="Use the free Developers Matrix AI Content Detector to see whether text reads like AI writing, which sentences carry AI patterns, and how much weight to give the result."
-        url={`${siteConfig.url}/tools/ai-content-detector`}
-        totalTime="PT1M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        tool={['Web browser', 'Developers Matrix AI Content Detector']}
-        step={[
-          {
-            name: 'Paste the text',
-            text: 'Paste at least 80 words of English text into the detector. Results are steadier from about 150 words.',
-          },
-          {
-            name: 'Read the verdict and score',
-            text: 'The tool shows Likely human, Unclear or Likely AI, with an AI signal score from 0 to 100. Under 35 is likely human, 35 to 69 is unclear, and 70 or more is likely AI. Texts under 150 words need 75 or more.',
-          },
-          {
-            name: 'Check why',
-            text: 'Read the list of signals that drove the score, then open the highlighted text to see which sentences carry stock AI patterns.',
-          },
-          {
-            name: 'Weigh it as evidence, not proof',
-            text: 'Treat the result as one signal among several. Formal writing and non native English can look AI like. Never use a single score to accuse anyone.',
-          },
-        ]}
-      />
 
-      <main className="pt-16" id="ai-content-detector">
+      <div className="pt-16" id="ai-content-detector">
         <AIContentDetectorClient />
 
         <InContentAd />
@@ -357,7 +331,7 @@ export default function AIContentDetectorPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

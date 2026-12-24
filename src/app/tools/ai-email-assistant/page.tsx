@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { SCENARIOS } from "@/lib/email/scenarios";
 import { GROUPS, TONES } from "@/lib/email/template";
 import AIEmailAssistantClient from "./AIEmailAssistantClient";
@@ -80,23 +80,8 @@ export default function AIEmailAssistantPage() {
         offers={{ price: "0", priceCurrency: "USD" }}
       />
       <FAQSchema faqs={toolFaqs} />
-      <HowToSchema
-        name="How to Write a Professional Email With the AI Email Assistant"
-        description="Pick a situation, fill in the blanks inside the email, check it, then copy it or open it in your mail app."
-        url={`${siteConfig.url}/tools/ai-email-assistant`}
-        totalTime="PT3M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        tool={['Web browser', 'AI Email Assistant']}
-        step={[
-          { name: "Pick a situation", text: `Choose one of ${SCENARIO_COUNT} situations, such as asking for more time, following up on an application or reminding a client about an invoice.` },
-          { name: "Choose a tone", text: "Pick Friendly, Professional or Formal. The email changes, and anything you already filled in stays." },
-          { name: "Fill in the blanks", text: "Type your details straight into the highlighted blanks in the subject and the email. The side panel shows which blanks are left." },
-          { name: "Check it", text: "Read the checks in the side panel, or paste any draft into Check a draft to see problems marked in the text." },
-          { name: "Send it", text: "Copy the email, or open it as a draft in Gmail, Outlook or your mail app. To reply to or rewrite a different email, use the AI option to open a ready prompt in ChatGPT or Claude." }
-        ]}
-      />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
           <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-10 lg:pt-12">
@@ -305,7 +290,7 @@ export default function AIEmailAssistantPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

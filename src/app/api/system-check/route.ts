@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { gamesDatabase, type Game, type GameRequirement } from '@/data/games-database';
 import { matchHardware, matchAllHardware, suggestHardware, type HardwareItem, type HardwareKind } from '@/lib/hardware/catalogue';
+import { UNKNOWN_REQUIREMENT_SCORE, parseRequirement, requiredPart } from '@/lib/hardware/requirements';
 
 export const runtime = 'nodejs';
 
@@ -12,16 +13,6 @@ interface SystemSpecs {
 }
 
 type Status = 'excellent' | 'good' | 'pass' | 'fail';
-
-// When a publisher describes the minimum part in words rather than naming one
-// ("4 core processor", "DirectX 11 card with 1 GB"), the requirement is always
-// low end, so it is scored as entry level rather than mid range.
-const UNKNOWN_REQUIREMENT_SCORE = 10;
-
-function parseRequirement(req: string): number {
-  const match = req.match(/(\d+)/);
-  return match ? parseInt(match[1], 10) : 0;
-}
 
 // Storage in GB. Handles figures given in MB (Roblox lists 300 MB) and returns 0
 // when no size is stated, so a missing figure never fails the check.
@@ -37,27 +28,6 @@ function ratioStatus(ratio: number): Status {
   if (ratio >= 1.2) return 'good';
   if (ratio >= 1.0) return 'pass';
   return 'fail';
-}
-
-// Publishers list several parts they treat as equal ("GTX 1060 / RX 580"), and
-// often the parts are not equally fast. Any of them is enough to run the game
-// in the publisher's own words, so the visitor is compared with the slowest
-// listed part. Comparing only with the first part used to fail visitors whose
-// exact processor or graphics card the publisher names.
-// One exception: an Intel Arc card on the same line is often far slower than
-// the NVIDIA and AMD cards next to it, so it only sets the bar for visitors
-// with Intel graphics.
-function requiredPart(text: string, kind: HardwareKind, yours: HardwareItem): HardwareItem | null {
-  const listed = matchAllHardware(text, kind);
-  if (listed.length === 0) return null;
-  let pool = listed;
-  if (kind === 'gpu') {
-    const intel = listed.filter((part) => part.brand === 'Intel');
-    const others = listed.filter((part) => part.brand !== 'Intel');
-    if (yours.brand === 'Intel' && intel.length > 0) pool = intel;
-    else if (others.length > 0) pool = others;
-  }
-  return pool.reduce((lowest, part) => (part.score < lowest.score ? part : lowest));
 }
 
 // The "Min" label shows every listed part we recognise, the visitor's own brand

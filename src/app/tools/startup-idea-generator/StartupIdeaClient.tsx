@@ -52,7 +52,7 @@ function CanvasBox({ n, label, children, wide }: { n: number; label: string; chi
   return (
     <div className={`border-b border-r border-stone-300/80 p-4 dark:border-stone-700 ${wide ? 'sm:col-span-2' : ''}`}>
       <p className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">
-        <span className="font-mono text-orange-600">{String(n).padStart(2, '0')}</span>
+        <span className="font-mono text-orange-700 dark:text-orange-400">{String(n).padStart(2, '0')}</span>
         {label}
       </p>
       <div className="text-[14.5px] leading-relaxed text-stone-800 dark:text-stone-200">{children}</div>
@@ -178,7 +178,7 @@ export default function StartupIdeaClient() {
             <div className="mt-3 grid grid-cols-5 gap-1.5" aria-hidden="true">
               {STEPS.map((s, i) => <span key={s} className={`h-1.5 rounded-full ${i <= step ? 'bg-orange-600' : 'bg-stone-200 dark:bg-stone-800'}`} />)}
             </div>
-            <h3 className="mt-6 text-2xl font-semibold tracking-tight text-stone-900 dark:text-white sm:text-3xl">{STEP_TEXT[stepId].q}</h3>
+            <h2 className="mt-6 text-2xl font-semibold tracking-tight text-stone-900 dark:text-white sm:text-3xl">{STEP_TEXT[stepId].q}</h2>
             <p className="mt-1.5 text-[15px] text-stone-600 dark:text-stone-400">{STEP_TEXT[stepId].help}</p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -240,9 +240,9 @@ export default function StartupIdeaClient() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <section aria-labelledby="si-shortlist">
           <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h3 id="si-shortlist" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">
+            <h2 id="si-shortlist" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">
               {done ? 'Your shortlist' : 'Ideas for anyone'}
-            </h3>
+            </h2>
             <span className="text-[12px] text-stone-500">{ranked.length} ideas match</span>
           </div>
           <ol className="space-y-2.5">
@@ -257,7 +257,7 @@ export default function StartupIdeaClient() {
                     className={`w-full rounded-2xl border p-4 text-left transition-colors ${active ? 'border-orange-600 bg-orange-50/70 ring-1 ring-orange-600 dark:bg-orange-500/10' : 'border-stone-200 bg-white hover:border-stone-400 dark:border-stone-800 dark:bg-stone-950 dark:hover:border-stone-600'}`}
                   >
                     <span className="flex items-start gap-3">
-                      <span className="font-mono text-[12px] text-orange-600">{String(k + 1).padStart(2, '0')}</span>
+                      <span className="font-mono text-[12px] text-orange-700 dark:text-orange-400">{String(k + 1).padStart(2, '0')}</span>
                       <span className="min-w-0">
                         <span className="block font-semibold leading-snug text-stone-900 dark:text-white">{i.title}</span>
                         <span className="mt-1 block text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">{i.pitch}</span>
@@ -277,7 +277,7 @@ export default function StartupIdeaClient() {
 
           {savedIdeas.length > 0 && (
             <div className="mt-6">
-              <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">Saved in this browser ({savedIdeas.length})</h3>
+              <h2 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">Saved in this browser ({savedIdeas.length})</h2>
               <ul className="space-y-1">
                 {savedIdeas.map((i) => (
                   <li key={i.id} className="flex items-center gap-2">
@@ -299,7 +299,7 @@ export default function StartupIdeaClient() {
             <article aria-labelledby="si-title" className="overflow-hidden rounded-3xl border border-stone-300 bg-[#fbfaf7] dark:border-stone-700 dark:bg-stone-950">
               <header className="border-b border-stone-300/80 p-5 dark:border-stone-700 sm:p-6">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange-700 dark:text-orange-400">Idea canvas</p>
-                <h3 id="si-title" className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-stone-900 dark:text-white">{current.title}</h3>
+                <h2 id="si-title" className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-stone-900 dark:text-white">{current.title}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-stone-700 dark:text-stone-300">{current.pitch}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-[12.5px]">
                   <span className="rounded-full border border-stone-300 px-2.5 py-1 text-stone-700 dark:border-stone-700 dark:text-stone-300">{MODELS.find((m) => m.id === current.pattern.model)?.label}</span>
@@ -333,13 +333,13 @@ export default function StartupIdeaClient() {
 
               <div className="grid gap-0 border-t border-stone-300/80 dark:border-stone-700 lg:grid-cols-[1fr_1.3fr]">
                 <div className="border-b border-stone-300/80 p-5 dark:border-stone-700 lg:border-b-0 lg:border-r sm:p-6">
-                  <h4 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">Main risks</h4>
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">Main risks</h3>
                   <ul className="mt-2 space-y-2 text-[14px] leading-relaxed text-stone-700 dark:text-stone-300">
                     {current.risks.map((r) => <li key={r}>{r}</li>)}
                   </ul>
                 </div>
                 <div className="p-5 sm:p-6">
-                  <h4 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">Test it in 7 days, before you build</h4>
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-500">Test it in 7 days, before you build</h3>
                   <ol className="mt-3 space-y-3">
                     {testPlan(current).map((t) => (
                       <li key={t.day} className="grid gap-0.5 text-[14px] leading-relaxed sm:grid-cols-[6.5rem_1fr] sm:gap-3">
@@ -379,7 +379,7 @@ export default function StartupIdeaClient() {
               </footer>
 
               <div className="border-t border-stone-300/80 bg-stone-900 p-5 text-stone-200 dark:border-stone-700 dark:bg-black sm:p-6">
-                <h4 className="font-semibold text-white">Pressure test it with AI</h4>
+                <h3 className="font-semibold text-white">Pressure test it with AI</h3>
                 <p className="mt-1 text-[13.5px] leading-relaxed text-stone-400">
                   Opens a prompt that asks ChatGPT or Claude to act as a skeptical advisor: likely reasons it fails, what to check about competitors, and questions for real customers. Check anything it states before you rely on it.
                 </p>

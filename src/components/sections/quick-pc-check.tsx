@@ -49,8 +49,14 @@ function preset(settings: string): { pct: number; text: string } {
 
 type Field = "gpu" | "cpu";
 
+/**
+ * The short checker. The homepage passes every game and shows the picker. A
+ * game page passes its own game only, so the picker and the links back to that
+ * same page are left out.
+ */
 export default function QuickPcCheck({ games }: { games: GameOption[] }) {
   const uid = useId();
+  const single = games.length === 1 ? games[0] : null;
   const [gameId, setGameId] = useState(games[0]?.id ?? "");
   const [gpu, setGpu] = useState("");
   const [cpu, setCpu] = useState("");
@@ -162,13 +168,15 @@ export default function QuickPcCheck({ games }: { games: GameOption[] }) {
 
       <form onSubmit={submit} onFocus={loadParts} onPointerEnter={loadParts} className="relative">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-sora text-lg font-medium">Can my PC run it?</h3>
-          <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.07] px-2.5 py-1 text-[0.6875rem] text-brand-200">
-            {games.length} with published specs
-          </span>
+          <h3 className="font-sora text-lg font-medium">{single ? `Can my PC run ${label(single)}?` : "Can my PC run it?"}</h3>
+          {!single && (
+            <span className="shrink-0 rounded-full border border-white/12 bg-white/[0.07] px-2.5 py-1 text-[0.6875rem] text-brand-200">
+              {games.length} with published specs
+            </span>
+          )}
         </div>
 
-        <fieldset className="mt-5 min-w-0">
+        {!single && <fieldset className="mt-5 min-w-0">
           <legend className="sr-only">Game</legend>
           <div className="flex flex-wrap gap-2">
             {chips.map((g) => (
@@ -208,7 +216,7 @@ export default function QuickPcCheck({ games }: { games: GameOption[] }) {
               </span>
             )}
           </div>
-        </fieldset>
+        </fieldset>}
 
         <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           {(
@@ -331,7 +339,7 @@ export default function QuickPcCheck({ games }: { games: GameOption[] }) {
             >
               <span
                 className={`grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full bg-ink-950 px-1 text-center font-sora font-medium leading-tight ${
-                  ring && ring.text.length > 6 ? "text-[0.625rem]" : "text-[0.8125rem]"
+                  ring && ring.text.length > 4 ? "text-[0.625rem]" : "text-[0.8125rem]"
                 }`}
               >
                 {ring ? ring.text : "?"}
@@ -350,12 +358,14 @@ export default function QuickPcCheck({ games }: { games: GameOption[] }) {
                     Checked {ok.matched.gpu}, {ok.matched.cpu}, {ok.ram} GB. Free space not checked.
                   </p>
                   <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                    <Link
-                      href={`/tools/can-you-run-it/${ok.gameId}`}
-                      className="inline-flex items-center gap-1 font-medium text-brand-300 hover:text-brand-200"
-                    >
-                      Full breakdown <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                    {!single && (
+                      <Link
+                        href={`/tools/can-you-run-it/${ok.gameId}`}
+                        className="inline-flex items-center gap-1 font-medium text-brand-300 hover:text-brand-200"
+                      >
+                        Full breakdown <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
                     <Link href={`/tools/can-you-run-it#game=${ok.gameId}`} className="text-white/55 hover:text-white">
                       Check storage too
                     </Link>

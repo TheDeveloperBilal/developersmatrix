@@ -191,6 +191,10 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.18em;
+  color: #647084;
+}
+
+.dark .eyebrow {
   color: #97a1b3;
 }
 
@@ -803,6 +807,7 @@
 
 .blog-content-wrapper .blog-img {
   width: 100%;
+  height: auto;
   border-radius: 0.75rem;
   margin: 1.5rem 0;
   box-shadow: 0 4px 20px oklch(0.1 0.01 270 / 0.08);
@@ -1143,4 +1148,49 @@ svg[data-draw].draw-in :is(path, line, circle, rect, polyline, polygon, ellipse)
   .table-stack--grid tbody th { grid-column: 1 / -1; }
   .table-stack--grid td[data-label] { display: block; text-align: left; }
   .table-stack--grid td[data-label]::before { display: block; max-width: none; margin-bottom: 0.125rem; font-size: 0.6875rem; }
+}
+
+/* Long text from Markdown and policy pages. The typography plugin is not
+   installed, so the "prose" class needs its own spacing, bullets and links.
+   Everything is wrapped in :where() so any utility class on an element wins. */
+@layer components {
+  .prose :where(p, ul, ol, pre, blockquote, table) {
+    margin-block: 1em;
+  }
+  .prose :where(p) {
+    line-height: 1.7;
+  }
+  .prose :where(ul, ol) {
+    padding-inline-start: 1.4em;
+  }
+  .prose :where(ul) {
+    list-style: disc;
+  }
+  .prose :where(ol) {
+    list-style: decimal;
+  }
+  .prose :where(li) {
+    margin-block: 0.4em;
+    line-height: 1.6;
+  }
+  .prose :where(h3, h4) {
+    margin-block: 1.4em 0.5em;
+    font-weight: 600;
+  }
+  .prose :where(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose :where(code) {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+    background: oklch(0.5 0.02 270 / 0.1);
+  }
+  .prose :where(p, ul, ol, pre, h3, h4):where(:first-child) {
+    margin-block-start: 0;
+  }
+  .prose :where(p, ul, ol, pre):where(:last-child) {
+    margin-block-end: 0;
+  }
 }

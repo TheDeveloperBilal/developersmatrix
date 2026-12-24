@@ -19,6 +19,8 @@ import { siteConfig } from '@/data/config';
 import { FAQSchema, BreadcrumbSchema } from '@/components/seo/SchemaMarkup';
 import { matchHardware } from '@/lib/hardware/catalogue';
 import { shortName, slugify } from '@/lib/hardware/bottleneck';
+import { commonCardsFor, parseRequirement, type Fit } from '@/lib/hardware/requirements';
+import QuickPcCheck from '@/components/sections/quick-pc-check';
 import { TEST_CPU, gameById } from '@/lib/hardware/fps';
 import { GAME_RATES_SOURCE_DATE } from '@/lib/hardware/game-rates';
 
@@ -36,6 +38,16 @@ export async function generateStaticParams() {
 
 function getGame(id: string): Game | undefined {
   return gamesDatabase.find((g) => g.id === id);
+}
+
+/** The published minimum card and memory, so the search result already answers part of the question. */
+function metaDescription(game: Game): string {
+  const short = game.searchName || game.name;
+  const card = matchHardware(game.minimumRequirements.graphics, 'gpu');
+  const ram = game.minimumRequirements.memory.match(/^\d+ GB/)?.[0];
+  const article = card && /^(RTX|RX|HD|R\d|Intel|Arc)/.test(shortName(card.name)) ? 'an' : 'a';
+  const needs = card && ram ? `${short} needs at least ${article} ${shortName(card.name)} and ${ram} of memory on PC. ` : `Official ${short} PC requirements. `;
+  return `${needs}See the full specs${card ? ', which common graphics cards pass,' : ''} and check your own PC free.`;
 }
 
 export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {
@@ -80,8 +92,8 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
 
   return {
     // A searchName (e.g. 'GTA 5') goes in the title because that is what people type.
-    title: game.seoTitle || (game.searchName ? `Can You Run ${game.searchName}? PC Requirements` : `Can You Run ${game.name}?`),
-    description: `${game.name} PC system requirements. Minimum and recommended specs side by side, plus a free check to see whether your computer can run it.`,
+    title: game.seoTitle || `Can You Run ${short}? PC Requirements`,
+    description: metaDescription(game),
     keywords: [
       `can i run ${game.name.toLowerCase()}`,
       `${game.name.toLowerCase()} system requirements`,
@@ -162,17 +174,13 @@ function SpecCard({
         {SPEC_ROWS.map(({ key, label, Icon }) => (
           <div
             key={key}
-            className="flex items-start gap-3 rounded-xl bg-white/70 dark:bg-gray-900/40 border border-gray-100 dark:border-gray-700/60 px-3.5 py-3"
+            className="rounded-xl bg-white/70 dark:bg-gray-900/40 border border-gray-100 dark:border-gray-700/60 px-3.5 py-3"
           >
-            <Icon className="w-4 h-4 mt-0.5 shrink-0 text-gray-400 dark:text-gray-500" aria-hidden="true" />
-            <div className="min-w-0">
-              <dt className="text-[0.7rem] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {label}
-              </dt>
-              <dd className="text-sm font-medium text-gray-900 dark:text-white break-words">
-                {req[key]}
-              </dd>
-            </div>
+            <dt className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              <Icon className="w-4 h-4 shrink-0 text-gray-400 dark:text-gray-500" aria-hidden="true" />
+              {label}
+            </dt>
+            <dd className="mt-0.5 pl-6 text-sm font-medium text-gray-900 dark:text-white break-words">{req[key]}</dd>
           </div>
         ))}
       </dl>
@@ -270,7 +278,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
         ]}
       />
 
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
 
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -568,9 +576,55 @@ function UnannouncedGamePage({ game }: { game: Game }) {
           </section>
 
         </div>
-      </main>
+      </div>
     </>
   );
+}
+
+const CARD_GROUPS: { fit: Fit; label: string; dot: string }[] = [
+  { fit: 'recommended', label: 'Meets the recommended spec', dot: 'bg-emerald-500' },
+  { fit: 'minimum', label: 'Meets the minimum only', dot: 'bg-sky-500' },
+  { fit: 'borderline', label: 'Too close to call', dot: 'bg-amber-500' },
+  { fit: 'below', label: 'Below the minimum', dot: 'bg-rose-500' },
+];
+
+/** One or two sentences that answer the heading, worked out from the sorted cards. */
+function cardAnswer(short: string, groups: Record<Fit, string[]>): string {
+  // The groups list the slowest card of each brand first.
+  const slowest = (fits: Fit[], brand: string) => {
+    const name = fits.flatMap((f) => groups[f]).find((n) => n.startsWith(brand));
+    return name ? shortName(name) : null;
+  };
+  const pair = (fits: Fit[], joiner: string) => [slowest(fits, 'NVIDIA'), slowest(fits, 'AMD')].filter(Boolean).join(joiner);
+
+  if (groups.below.length === 0 && groups.borderline.length === 0) {
+    return groups.minimum.length === 0
+      ? `Almost any PC graphics from the last decade. Every common card on our list is at least as fast as the recommended spec for ${short}.`
+      : `Every common card on our list meets the minimum for ${short}. For the recommended spec, start at the ${pair(['recommended'], ' or ')}.`;
+  }
+  const rec = pair(['recommended'], ', ');
+  const min = pair(['minimum', 'recommended'], ' and ');
+  const fastestBelow = groups.below.filter((n) => n.startsWith('NVIDIA')).pop() ?? groups.below[groups.below.length - 1];
+  return [
+    rec ? `For the recommended spec, aim for the ${rec} or anything faster.` : '',
+    `The slowest common cards that meet the minimum are the ${min}.`,
+    !fastestBelow ? '' : fastestBelow.startsWith('Intel') ? 'Intel Iris Xe laptop graphics fall short.' : `The ${shortName(fastestBelow)} falls short.`,
+  ].filter(Boolean).join(' ');
+}
+
+/** What the published memory figure means for an 8 GB or 16 GB PC. Empty when none is given. */
+function memoryAnswer(short: string, game: Game): string {
+  if (!/^\d+ GB/.test(game.minimumRequirements.memory)) return '';
+  const min = parseRequirement(game.minimumRequirements.memory);
+  const rec =
+    game.recommendedPublished !== false && /^\d+ GB/.test(game.recommendedRequirements.memory)
+      ? parseRequirement(game.recommendedRequirements.memory)
+      : null;
+  if (min > 8) {
+    return `Memory matters too: ${short} needs ${min} GB at minimum, so a PC with 8 GB misses the spec whatever card it has.${rec && rec > 16 ? ` The recommended spec asks for ${rec} GB.` : ''}`;
+  }
+  if (rec && rec > 8) return `On memory, 8 GB is enough for the minimum, and the recommended spec asks for ${rec} GB.`;
+  return `On memory, 8 GB is enough${rec ? ' for the recommended spec' : ''}.`;
 }
 
 export default async function GamePage({ params }: GamePageProps) {
@@ -587,11 +641,6 @@ export default async function GamePage({ params }: GamePageProps) {
   const hasRecommended = game.recommendedPublished !== false;
   // Storage is only quoted as a size when the publisher actually gives one.
   const storageSize = /^\d/.test(min.storage) ? min.storage.replace(' available space', '') : null;
-  const mentionsSsd = !!game.requirementsNote && /SSD/.test(game.requirementsNote);
-  // Memory as a plain figure ("16 GB"), only when the publisher gives one.
-  const ramFigure = (s: string) => s.match(/^\d+ GB/)?.[0] ?? null;
-  const minRam = ramFigure(min.memory);
-  const recRam = hasRecommended ? ramFigure(rec.memory) : null;
 
   // The publisher's recommended processor and card, opened in the bottleneck
   // calculator. Only when both name a part we have figures for.
@@ -610,54 +659,10 @@ export default async function GamePage({ params }: GamePageProps) {
         : '') +
       (storageSize ? `Set aside ${storageSize} of drive space.` : '')).trim();
 
-  // Joins a spec tier into one readable line, skipping fields the publisher left blank.
-  const specLine = (req: GameRequirement) =>
-    [
-      req.os,
-      req.processor,
-      req.memory,
-      req.graphics,
-      /^Version/.test(req.directX) ? `DirectX ${req.directX.replace('Version ', '')}` : null,
-      /^\d/.test(req.storage) ? req.storage : null,
-    ]
-      .filter(Boolean)
-      .join(', ');
-
-  const faqs = [
-    {
-      question: `Can I run ${game.name} on my PC?`,
-      answer:
-        `Start with your graphics card, because it decides most of the result. ` +
-        (minRam ? `${game.name} needs at least ${minRam} of memory${recRam && recRam !== minRam ? `, and ${recRam} for the recommended spec` : ''}. ` : '') +
-        `Enter your processor, graphics card and memory in the checker above. It compares them with the official ${game.name} requirements and gives you a compatibility score with an estimated frame rate, not just a yes or no.`,
-    },
-    {
-      question: `What are the minimum requirements for ${game.name}?`,
-      answer: `${specLine(min)}. Minimum specs mean the game launches and runs, usually at low settings.${game.requirementsSource ? ` These figures come from ${game.requirementsSource.label}.` : ''}`,
-    },
-    {
-      question: `What are the recommended requirements for ${game.name}?`,
-      answer: hasRecommended
-        ? `${specLine(rec)}. Recommended specs target a smooth experience at higher settings.`
-        : game.recommendedMissingText ||
-          `${game.developer} does not publish a recommended spec for ${game.name}, only a minimum. Any chart quoting official recommended requirements for it is a guess.`,
-    },
-    {
-      question: `How much storage does ${game.name} need?`,
-      answer: storageSize
-        ? `${game.name} needs ${storageSize} of free space.` +
-          (mentionsSsd
-            ? ` ${game.requirementsNote}`
-            : !/GB/.test(storageSize)
-            ? ''
-            : ' Install it on an SSD if you can. Modern games stream assets while you play, and a mechanical drive causes texture pop in and longer loading even when every other component is strong enough.')
-        : `${game.developer} does not state an install size for ${game.name}. Keep plenty of free space on an SSD and check the size your store or launcher shows before installing.`,
-    },
-    {
-      question: `Does ${game.name} run on a laptop?`,
-      answer: `It can, but compare the actual laptop GPU rather than the desktop card with a similar name. Laptop graphics chips typically run 15 to 30 percent slower than their desktop counterparts because of power and cooling limits, so a laptop card that matches the recommended spec on paper often performs closer to the minimum.`,
-    },
-  ];
+  const short = game.searchName ?? game.name;
+  const cards = commonCardsFor(game);
+  const cardSummary = cards ? cardAnswer(short, cards.groups) : null;
+  const memorySummary = memoryAnswer(short, game);
 
   const related = relatedGames(game);
 
@@ -684,7 +689,6 @@ export default async function GamePage({ params }: GamePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoGameSchema) }}
       />
-      <FAQSchema faqs={faqs} />
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: siteConfig.url },
@@ -694,7 +698,7 @@ export default async function GamePage({ params }: GamePageProps) {
         ]}
       />
 
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
 
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -748,9 +752,8 @@ export default async function GamePage({ params }: GamePageProps) {
             <p className="text-base sm:text-lg leading-relaxed text-gray-800 dark:text-gray-100">
               {quickAnswer}
             </p>
-            {/* A plain link, so the checker page loads fresh and reads the game from the hash. */}
             <a
-              href={`/tools/can-you-run-it#game=${game.id}`}
+              href="#check-your-pc"
               className="mt-5 inline-flex items-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-700 px-5 py-3 text-sm font-semibold text-white transition-colors"
             >
               Check your own PC <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -829,6 +832,57 @@ export default async function GamePage({ params }: GamePageProps) {
             )}
           </section>
 
+          {cards && cardSummary && (
+            <section className="mb-12" aria-labelledby="cards-heading">
+              <h2 id="cards-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                Which graphics cards can run {short}?
+              </h2>
+              <p className="mb-5 text-gray-700 dark:text-gray-300 leading-relaxed">
+                {cardSummary} {memorySummary}
+              </p>
+              <dl className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-100 dark:divide-gray-700 bg-white dark:bg-gray-800/50">
+                {CARD_GROUPS.filter(({ fit }) => cards.groups[fit].length > 0).map(({ fit, label, dot }) => (
+                  <div key={fit} className="grid gap-1.5 px-5 py-4 sm:grid-cols-[13rem_1fr] sm:gap-5">
+                    <dt className="flex items-center gap-2.5 text-sm font-semibold text-gray-900 dark:text-white">
+                      <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot}`} />
+                      {fit === 'minimum' && !cards.hasRecommended ? 'Meets the published spec' : label}
+                    </dt>
+                    <dd className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                      {cards.groups[fit].map(shortName).join(', ')}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+                How we sorted them: each card&apos;s average 1080p speed next to the cards {game.developer} names above. Speeds come from
+                Tom&apos;s Hardware testing where the card was tested and from our own estimate where it was not, so this is a
+                guide and not a benchmark of {short}. Laptop versions of these cards are slower than the desktop ones.
+              </p>
+            </section>
+          )}
+
+          <section id="check-your-pc" className="mb-12 scroll-mt-24" aria-labelledby="check-heading">
+            <h2 id="check-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+              Check your own PC
+            </h2>
+            {!cards && memorySummary && (
+              <p className="mb-5 text-gray-700 dark:text-gray-300 leading-relaxed">{memorySummary}</p>
+            )}
+            <QuickPcCheck games={[{ id: game.id, name: game.name, short: game.searchName ?? null }]} />
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+              See{' '}
+              <Link href="/tools/can-you-run-it#how-the-score-works" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">how the check works</Link>
+              {fpsData ? '' : (
+                <>
+                  , or use the{' '}
+                  <Link href="/tools/fps-calculator" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">FPS Calculator</Link>{' '}
+                  for your average across 11 demanding games. We have no benchmark results for {short} itself yet
+                </>
+              )}
+              .
+            </p>
+          </section>
+
           {game.pcNotes && game.pcNotes.length > 0 && (
             <section className="mb-12" aria-labelledby="pc-notes-heading">
               <h2 id="pc-notes-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
@@ -899,53 +953,6 @@ export default async function GamePage({ params }: GamePageProps) {
             </section>
           )}
 
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-              What these numbers mean in practice
-            </h2>
-            <div className="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
-              <p>
-                Minimum specs get {game.name} running, usually at low settings.
-                {hasRecommended ? ' Recommended specs are for higher settings.' : ''} Your graphics card counts most
-                in the score, and the{' '}
-                <Link href="/tools/can-you-run-it#how-the-score-works" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">Can You Run It page</Link>{' '}
-                explains how it is worked out. If you are not sure whether your processor will hold back your
-                card, check the pair in the{' '}
-                <Link href="/tools/bottleneck-calculator" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">bottleneck calculator</Link>.
-              </p>
-              {!fpsData && (
-                <p>
-                  Want a frame rate rather than a pass or fail? {game.name} does not have its own benchmark
-                  results in our data yet, so the{' '}
-                  <Link href="/tools/fps-calculator" className="text-purple-700 dark:text-purple-300 underline underline-offset-2">FPS Calculator</Link>{' '}
-                  cannot give a figure for this game itself. It does show your average across 11 demanding
-                  games on Ultra settings at 1080p, 1440p and 4K, so you can see where your graphics card
-                  stands. Lighter games run faster than that average, and the heaviest new releases run slower.
-                </p>
-              )}
-            </div>
-          </section>
-
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              Frequently asked questions
-            </h2>
-            <div className="space-y-3">
-              {faqs.map((f) => (
-                <details
-                  key={f.question}
-                  className="group rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 px-5 py-4"
-                >
-                  <summary className="cursor-pointer list-none font-semibold text-gray-900 dark:text-white flex items-center justify-between gap-4">
-                    {f.question}
-                    <ChevronRight className="w-4 h-4 shrink-0 text-gray-400 transition-transform group-open:rotate-90" aria-hidden="true" />
-                  </summary>
-                  <p className="mt-3 text-gray-700 dark:text-gray-300 leading-relaxed">{f.answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
               Check another game
@@ -970,7 +977,7 @@ export default async function GamePage({ params }: GamePageProps) {
           </section>
 
         </div>
-      </main>
+      </div>
     </>
   );
 }

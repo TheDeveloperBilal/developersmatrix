@@ -96,7 +96,7 @@ export default function ToolMatrix() {
       </div>
 
       <div className="absolute inset-x-3 bottom-3 sm:inset-x-6 sm:bottom-5" aria-live="polite">
-        <p className="text-center text-xs font-medium text-ink-400">
+        <p className="text-center text-xs font-medium text-ink-500 dark:text-ink-400">
           {TOOLS_LABEL} free tools · {touch ? "Tap a tile to open a tool" : "Point at a tile to see what it does"}
         </p>
       </div>

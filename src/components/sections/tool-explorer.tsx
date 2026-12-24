@@ -10,10 +10,10 @@ import { explorerCategories, explorerTools } from "@/lib/home-data";
 const PHONE_LIMIT = 6;
 
 const badgeStyles: Record<string, string> = {
-  NEW: "bg-emerald-50 text-emerald-600",
+  NEW: "bg-emerald-50 text-emerald-800",
   POPULAR: "bg-brand-100 text-brand-700",
   TRENDING: "bg-sky-50 text-sky-600",
-  UPDATED: "bg-amber-50 text-amber-600",
+  UPDATED: "bg-amber-50 text-amber-800",
   HOT: "bg-rose-50 text-rose-600",
 };
 
@@ -101,7 +101,7 @@ export default function ToolExplorer() {
                   </p>
                   {/* On phones the whole card is the link, so the footer row is left out to save space. */}
                   <div className="mt-5 hidden items-center justify-between border-t border-ink-100/50 pt-4 sm:flex">
-                    <span className="text-xs font-medium text-ink-400">
+                    <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
                       {tool.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">

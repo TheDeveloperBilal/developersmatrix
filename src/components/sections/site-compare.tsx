@@ -84,12 +84,12 @@ export default function SiteCompare() {
             style={{ left: `${(AVERAGE / total) * 100}%` }}
           />
         </div>
-        <p aria-hidden="true" className="relative mt-1.5 h-4 text-[0.6875rem] text-ink-400">
+        <p aria-hidden="true" className="relative mt-1.5 h-4 text-[0.6875rem] text-ink-500 dark:text-ink-400">
           <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(AVERAGE / total) * 100}%` }}>
             Average site
           </span>
         </p>
-        <p className="mt-1 text-[0.6875rem] text-ink-400">Based on your answers, not a scan of your site.</p>
+        <p className="mt-1 text-[0.6875rem] text-ink-500 dark:text-ink-400">Based on your answers, not a scan of your site.</p>
       </div>
 
       <ul className="mt-5">
@@ -109,7 +109,7 @@ export default function SiteCompare() {
                   <span className="block text-sm font-medium text-ink-900" title={c.question}>
                     {c.label}
                   </span>
-                  <span className="block text-xs text-ink-400 sm:min-h-[1rem]">
+                  <span className="block text-xs text-ink-500 sm:min-h-[1rem]">
                     {a === "yes" ? c.yes : a === "no" ? c.no : a === "unsure" ? "The free audit checks this" : ""}
                   </span>
                 </span>
@@ -167,7 +167,7 @@ export default function SiteCompare() {
           </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
-          <p className={`text-[0.75rem] ${siteError ? "text-rose-700" : "text-ink-400"}`} aria-live="polite">
+          <p className={`text-[0.75rem] ${siteError ? "text-rose-700" : "text-ink-500 dark:text-ink-400"}`} aria-live="polite">
             {siteError ? "Type an address like yourbusiness.com" : "Add your address to start the scan straight away."}
           </p>
           <Link href={STUDY} className="text-[0.8125rem] text-ink-500 hover:text-brand-700">

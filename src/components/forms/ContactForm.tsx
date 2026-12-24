@@ -233,7 +233,7 @@ export default function ContactForm({ kind, preset, submitLabel }: Props) {
         />
         <div className="mt-1.5 flex items-start justify-between gap-4">
           <div className="min-w-0">{err('message')}</div>
-          <span className="shrink-0 text-xs tabular-nums text-ink-400 dark:text-ink-500">
+          <span className="shrink-0 text-xs tabular-nums text-ink-500 dark:text-ink-500">
             {messageLength}/{LIMITS.messageMax}
           </span>
         </div>

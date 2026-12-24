@@ -254,10 +254,17 @@ const OPENINGS: Record<LetterInput['tone'], ((job: string, company: string) => s
   ],
 };
 
-const SKILL_LINES: Record<LetterInput['tone'], (skills: string, fromPosting: boolean) => string> = {
-  professional: (s, p) => (p ? `Most of that work has been with ${s}, which your posting lists as core to the role.` : `My main tools are ${s}.`),
-  warm: (s, p) => (p ? `Day to day I work with ${s}, which I noticed are central to this role too.` : `Day to day I work with ${s}.`),
-  direct: (s, p) => (p ? `I use ${s} every week, and your posting asks for exactly that.` : `I work mainly with ${s}.`),
+/**
+ * The skills sentence. Only skills that are in the posting are described as
+ * something the posting asks for; the rest are named on their own.
+ */
+const SKILL_LINES: Record<LetterInput['tone'], (asked: string, others: string) => string> = {
+  professional: (a, o) =>
+    !a ? `My main ${/ and /.test(o) ? 'tools are' : 'tool is'} ${o}.` : `Most of that work has been with ${a}, which your posting asks for.${o ? ` I also use ${o}.` : ''}`,
+  warm: (a, o) =>
+    !a ? `Day to day I work with ${o}.` : `Day to day I work with ${a}, which I noticed this role uses too.${o ? ` I also use ${o}.` : ''}`,
+  direct: (a, o) =>
+    !a ? `I work mainly with ${o}.` : `I use ${a} every week, and your posting asks for exactly that.${o ? ` I also use ${o}.` : ''}`,
 };
 
 const CLOSINGS: Record<LetterInput['tone'], (company: string) => string[]> = {
@@ -324,7 +331,10 @@ export function composeLetter(input: LetterInput, variant = 0, today = new Date(
     ? [...mySkills.filter((s) => matchedSet.has(canonical(s))), ...mySkills.filter((s) => !matchedSet.has(canonical(s)))]
     : mySkills;
   const featured = ordered.slice(0, input.length === 'short' ? 3 : 5);
-  const fromPosting = !!match && featured.length >= 2 && featured.slice(0, 2).every((s) => matchedSet.has(canonical(s)));
+  // One shared skill on its own is too thin to build a sentence around.
+  const shared = featured.filter((s) => matchedSet.has(canonical(s)));
+  const asked = shared.length >= 2 ? shared : [];
+  const others = featured.filter((s) => !asked.includes(s));
 
   const opening = OPENINGS[input.tone][variant % OPENINGS[input.tone].length](job, company);
   const why = input.whyCompany.trim()
@@ -334,7 +344,7 @@ export function composeLetter(input: LetterInput, variant = 0, today = new Date(
   const p1 = `${opening} ${why}`;
 
   const p2Parts = [roleSentence(input.currentRole, input.years)];
-  if (featured.length > 0) p2Parts.push(SKILL_LINES[input.tone](list(featured.map(skillInSentence)), fromPosting));
+  if (featured.length > 0) p2Parts.push(SKILL_LINES[input.tone](list(asked.map(skillInSentence)), list(others.map(skillInSentence))));
   p2Parts.push(withLead('In that role, ', achievementSentence(input.achievement1)));
   const p2 = p2Parts.join(' ');
 

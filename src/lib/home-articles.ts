@@ -33,16 +33,16 @@ export type Article = {
 // Category style map for article cards
 const categoryStyles: Record<string, string> = {
   Career: "bg-brand-100 text-brand-700",
-  SEO: "bg-emerald-50 text-emerald-600",
-  Productivity: "bg-amber-50 text-amber-600",
+  SEO: "bg-emerald-50 text-emerald-800",
+  Productivity: "bg-amber-50 text-amber-800",
   AI: "bg-brand-100 text-brand-700",
   "Artificial Intelligence": "bg-brand-100 text-brand-700",
-  Technology: "bg-sky-50 text-sky-600",
-  Gaming: "bg-rose-50 text-rose-600",
-  Startup: "bg-violet-50 text-violet-600",
-  "Web Development": "bg-indigo-50 text-indigo-600",
-  "Social Media Marketing": "bg-pink-50 text-pink-600",
-  "Social Media": "bg-pink-50 text-pink-600",
+  Technology: "bg-sky-50 text-sky-800",
+  Gaming: "bg-rose-50 text-rose-800",
+  Startup: "bg-violet-50 text-violet-800",
+  "Web Development": "bg-indigo-50 text-indigo-800",
+  "Social Media Marketing": "bg-pink-50 text-pink-800",
+  "Social Media": "bg-pink-50 text-pink-800",
 };
 
 function fmtDate(iso: string) {
@@ -73,7 +73,7 @@ export const articles: Article[] = listedBlogs
     title: b.title,
     description: b.excerpt,
     category: b.category,
-    categoryStyle: categoryStyles[b.category] || "bg-sky-50 text-sky-600",
+    categoryStyle: categoryStyles[b.category] || "bg-sky-50 text-sky-800",
     readTime: `${b.readTime} min read`,
     updated: `Updated ${fmtDate(b.dateModified || b.publishedAt)}`,
     image: b.image,

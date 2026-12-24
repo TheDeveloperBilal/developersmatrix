@@ -114,7 +114,6 @@ const profilePageSchema = {
   url: `${siteConfig.url}/about`,
   name: 'About Syed Bilal Shah, Founder',
   mainEntity: { '@id': PERSON_ID },
-  isPartOf: { '@type': 'WebSite', url: siteConfig.url, publisher: { '@id': ORG_ID } },
 };
 
 export default function AboutPage() {
@@ -336,7 +335,7 @@ export default function AboutPage() {
             <ol className="mt-10 divide-y divide-ink-200 border-y border-ink-200 dark:divide-ink-800 dark:border-ink-800">
               {principles.map((p, i) => (
                 <li key={p.title} className="grid gap-3 py-8 sm:grid-cols-[5rem_14rem_1fr] sm:gap-8">
-                  <span className="font-mono text-sm text-ink-400">0{i + 1}</span>
+                  <span className="font-mono text-sm text-ink-500">0{i + 1}</span>
                   <h3 className="font-sora text-xl font-semibold text-ink-950 dark:text-white">{p.title}</h3>
                   <div>
                     <p className="leading-relaxed text-ink-600 dark:text-ink-300">{p.text}</p>
@@ -369,7 +368,7 @@ export default function AboutPage() {
                 <details key={faq.question} className="group rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-950">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-ink-950 dark:text-white">
                     {faq.question}
-                    <span aria-hidden="true" className="text-xl leading-none text-ink-400 transition-transform group-open:rotate-45">+</span>
+                    <span aria-hidden="true" className="text-xl leading-none text-ink-500 transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <div className="border-t border-ink-100 px-5 pb-5 pt-4 text-[0.95rem] leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-300">
                     {faq.answer}

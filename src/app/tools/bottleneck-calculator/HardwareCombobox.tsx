@@ -136,7 +136,7 @@ export default function HardwareCombobox({ label, tag, tagClass, items, value, o
           onKeyDown={onKeyDown}
           className="h-12 w-full rounded-xl border border-ink-200 bg-white pl-3.5 pr-10 text-[0.9375rem] text-ink-950 shadow-sm outline-none transition-colors placeholder:text-ink-400 focus:border-ink-400 focus:ring-4 focus:ring-ink-100"
         />
-        <ChevronsUpDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+        <ChevronsUpDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500 dark:text-ink-400" />
       </div>
 
       {open && (
@@ -168,9 +168,9 @@ export default function HardwareCombobox({ label, tag, tagClass, items, value, o
             >
               <span className="min-w-0 truncate">
                 {item.name}
-                {item.integrated && <span className="ml-2 text-[0.6875rem] text-ink-400">integrated</span>}
+                {item.integrated && <span className="ml-2 text-[0.6875rem] text-ink-500 dark:text-ink-400">integrated</span>}
               </span>
-              <span className="flex shrink-0 items-center gap-1.5 text-[0.6875rem] text-ink-400">
+              <span className="flex shrink-0 items-center gap-1.5 text-[0.6875rem] text-ink-500">
                 <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${SOURCE_DOT[item.source]}`} />
                 {SOURCE_LABEL[item.source]}
               </span>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { JOBS, JOB_BY_CODE, TITLE_HINTS } from "@/lib/salary/jobs";
 import { AREA_COUNT, AREA_COUNTS, DATA_PERIOD, DATA_RELEASED, NATIONAL } from "@/lib/salary/national";
 import SalaryEstimatorClient from "./SalaryEstimatorClient";
@@ -78,23 +78,8 @@ export default function SalaryEstimatorPage() {
         offers={{ price: "0", priceCurrency: "USD" }}
       />
       <FAQSchema faqs={toolFaqs} />
-      <HowToSchema
-        name="How to Check a Salary Range for Your Job"
-        description="Look up the official pay range for a job and place, then check an offer against it."
-        url={`${siteConfig.url}/tools/salary-estimator`}
-        totalTime="PT2M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        tool={['Web browser', 'Developers Matrix Salary Estimator']}
-        step={[
-          { name: "Choose a job", text: `Search your job title or browse ${JOB_COUNT} job categories. If BLS does not track your title separately, the tool shows the closest official categories.` },
-          { name: "Choose a place", text: "Pick the whole US, a state, or a metro area. Type a city name to find the metro area it belongs to." },
-          { name: "Read the pay range", text: "See the median and the 10th, 25th, 75th and 90th percentile pay for that job and place, per year, month or hour." },
-          { name: "Check an offer", text: "Type an offer or your current pay to see roughly which percentile it falls at." },
-          { name: "Compare places", text: "Add up to three more places to compare the same job on one scale." }
-        ]}
-      />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="relative border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
           <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-12 lg:pt-12">
@@ -361,7 +346,7 @@ export default function SalaryEstimatorPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

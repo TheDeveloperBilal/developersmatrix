@@ -2,6 +2,8 @@
 // Supports: Organization, Person, WebApplication, Article, FAQPage, BreadcrumbList,
 // HowTo, Review, AggregateRating, Dataset, ClaimReview, ItemList
 
+import { siteAuthor } from '@/data/authors';
+
 // One identity for the site and one for the founder. Every page that outputs
 // these uses the same @id, so search engines read them as the same entities
 // instead of several slightly different copies.
@@ -118,7 +120,7 @@ export function PersonSchema({
   name,
   url,
   image,
-  jobTitle = 'Lead Editor',
+  jobTitle = siteAuthor.jobTitle,
   worksFor = 'Developers Matrix',
   description,
   alumniOf,
@@ -228,7 +230,7 @@ export function ArticleSchema({
   author,
   authorUrl,
   authorImage,
-  authorJobTitle = 'Lead Editor',
+  authorJobTitle = siteAuthor.jobTitle,
   datePublished,
   dateModified,
   image,

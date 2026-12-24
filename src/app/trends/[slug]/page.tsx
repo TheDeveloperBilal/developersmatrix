@@ -111,16 +111,16 @@ export default async function TrendPage({ params }: TrendPageProps) {
   const hotTrends = getHotTrends(3).filter((t) => t.slug !== resolvedParams.slug);
 
   const colorMap: Record<string, string> = {
-    violet: 'text-violet-600 dark:text-violet-400',
-    purple: 'text-purple-600 dark:text-purple-400',
-    green: 'text-green-600 dark:text-green-400',
-    pink: 'text-pink-600 dark:text-pink-400',
-    blue: 'text-blue-600 dark:text-blue-400',
-    red: 'text-red-600 dark:text-red-400',
-    cyan: 'text-cyan-600 dark:text-cyan-400',
-    orange: 'text-orange-600 dark:text-orange-400',
-    emerald: 'text-emerald-600 dark:text-emerald-400',
-    amber: 'text-amber-600 dark:text-amber-400'
+    violet: 'text-violet-700 dark:text-violet-400',
+    purple: 'text-purple-700 dark:text-purple-400',
+    green: 'text-green-700 dark:text-green-400',
+    pink: 'text-pink-700 dark:text-pink-400',
+    blue: 'text-blue-700 dark:text-blue-400',
+    red: 'text-red-700 dark:text-red-400',
+    cyan: 'text-cyan-700 dark:text-cyan-400',
+    orange: 'text-orange-700 dark:text-orange-400',
+    emerald: 'text-emerald-700 dark:text-emerald-400',
+    amber: 'text-amber-700 dark:text-amber-400'
   };
 
   const bgColorMap: Record<string, string> = {
@@ -198,12 +198,12 @@ export default async function TrendPage({ params }: TrendPageProps) {
               {categoryInfo?.name}
             </Badge>
             {trend.trending && (
-              <Badge className="bg-green-100 dark:bg-green-500/10 text-green-600 dark:text-green-400 border-0">
+              <Badge className="bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 border-0">
                 Trending
               </Badge>
             )}
             {trend.hot && (
-              <Badge className="bg-orange-100 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 border-0">
+              <Badge className="bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 border-0">
                 Hot
               </Badge>
             )}
@@ -251,7 +251,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
             <div className="mt-8 p-5 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Quick Answer</span>
+                <span className="text-xs font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-wider">Quick Answer</span>
               </div>
               <p className="text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
                 {trend.content.quickAnswer}
@@ -277,7 +277,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
             {trend.content.whoShouldRead && (
               <section className="p-5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-500/5 dark:to-orange-500/5 border border-amber-100 dark:border-amber-500/20">
                 <div className="flex items-center gap-2 mb-3">
-                  <svg className="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <svg className="w-4 h-4 text-amber-700 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                   <span className="text-sm font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wider">Who Should Read This</span>
@@ -292,7 +292,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
             <section className="p-6 rounded-2xl bg-purple-50 dark:bg-purple-500/5 border border-purple-100 dark:border-purple-500/20">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-purple-100 dark:bg-purple-500/20 rounded-lg">
-                  <Lightbulb className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                  <Lightbulb className="w-5 h-5 text-purple-700 dark:text-purple-400" />
                 </div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Why This Matters in 2026</h2>
               </div>
@@ -305,7 +305,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
             <section>
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg">
-                  <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <BookOpen className="w-5 h-5 text-blue-700 dark:text-blue-400" />
                 </div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Getting Started</h2>
               </div>
@@ -318,7 +318,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
             <section>
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-amber-100 dark:bg-amber-500/20 rounded-lg">
-                  <Rocket className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <Rocket className="w-5 h-5 text-amber-700 dark:text-amber-400" />
                 </div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">Advanced Insights</h2>
               </div>
@@ -397,9 +397,9 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       {trend.content.earningRanges.map((row, i) => (
                         <TableRow key={i} className="hover:bg-blue-50/50 dark:hover:bg-blue-500/5">
                           <TableCell className="font-medium text-slate-900 dark:text-white">{row.hustle}</TableCell>
-                          <TableCell className="text-green-600 dark:text-green-400">{row.beginner}</TableCell>
-                          <TableCell className="text-blue-600 dark:text-blue-400">{row.intermediate}</TableCell>
-                          <TableCell className="text-purple-600 dark:text-purple-400 font-semibold">{row.pro}</TableCell>
+                          <TableCell className="text-green-700 dark:text-green-400">{row.beginner}</TableCell>
+                          <TableCell className="text-blue-700 dark:text-blue-400">{row.intermediate}</TableCell>
+                          <TableCell className="text-purple-700 dark:text-purple-400 font-semibold">{row.pro}</TableCell>
                           <TableCell className="text-slate-500 dark:text-slate-400 text-sm">{row.timeToFirstDollar}</TableCell>
                         </TableRow>
                       ))}
@@ -416,7 +416,9 @@ export default async function TrendPage({ params }: TrendPageProps) {
                 {trend.content.realWorldExamples.map((example, index) => (
                   <div key={index} className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
                     <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    <p className="text-slate-700 dark:text-slate-300">{example}</p>
+                    <div className="min-w-0 text-slate-700 dark:text-slate-300 [&_a]:underline [&_a]:underline-offset-2">
+                      <ReactMarkdown>{example}</ReactMarkdown>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -433,7 +435,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   {trend.content.industryExamples.map((item, index) => (
                     <div key={index} className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50 transition-colors">
                       <div className="flex items-center gap-2 mb-2">
-                        <Badge className="bg-purple-100 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 border-0">
+                        <Badge className="bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 border-0">
                           {item.industry}
                         </Badge>
                       </div>
@@ -467,7 +469,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                           target="_blank" 
                           rel="noopener noreferrer"
                           aria-label={`Visit ${tool.name} (opens in a new tab)`}
-                          className="-m-2 p-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300"
+                          className="-m-2 p-2 text-purple-700 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300"
                         >
                           <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         </a>
@@ -503,7 +505,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       className="p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
                     >
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-sm font-bold">
+                        <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 flex items-center justify-center text-sm font-bold">
                           {idx + 1}
                         </div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">{guide.hustle}</h3>
@@ -546,7 +548,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {trend.content.statistics.map((stat, index) => (
                     <div key={index} className="p-5 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-500/5 dark:to-blue-500/5 border border-purple-100 dark:border-purple-500/20">
-                      <p className="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-1">{stat.value}</p>
+                      <p className="text-2xl font-bold text-purple-700 dark:text-purple-400 mb-1">{stat.value}</p>
                       <p className="text-sm text-slate-700 dark:text-slate-300">{stat.label}</p>
                       {stat.source && <p className="text-xs text-slate-400 mt-2">Source: {stat.source}</p>}
                     </div>
@@ -560,7 +562,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
               <section className="p-6 rounded-2xl bg-amber-50 dark:bg-amber-500/5 border border-amber-100 dark:border-amber-500/20">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 bg-amber-100 dark:bg-amber-500/20 rounded-lg">
-                    <svg className="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-5 h-5 text-amber-700 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                     </svg>
                   </div>
@@ -582,7 +584,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       <h3 className="font-semibold text-slate-900 dark:text-white mb-3">{item.name}</h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <p className="text-sm font-medium text-green-600 dark:text-green-400 mb-2">Pros</p>
+                          <p className="text-sm font-medium text-green-700 dark:text-green-400 mb-2">Pros</p>
                           <ul className="space-y-1">
                             {item.pros.map((pro, i) => (
                               <li key={i} className="text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
@@ -592,7 +594,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                           </ul>
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-red-500 dark:text-red-400 mb-2">Cons</p>
+                          <p className="text-sm font-medium text-red-700 dark:text-red-400 mb-2">Cons</p>
                           <ul className="space-y-1">
                             {item.cons.map((con, i) => (
                               <li key={i} className="text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
@@ -618,7 +620,9 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       <div className="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm font-bold shrink-0">
                         {index + 1}
                       </div>
-                      <p className="text-slate-700 dark:text-slate-300 leading-relaxed pt-0.5">{step}</p>
+                      <div className="min-w-0 pt-0.5 leading-relaxed text-slate-700 dark:text-slate-300 [&_a]:underline [&_a]:underline-offset-2">
+                        <ReactMarkdown>{step}</ReactMarkdown>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -684,27 +688,27 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                     <div className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
                       <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Average Cost of a Breach</h3>
-                      <p className="text-2xl font-bold text-red-600 dark:text-red-400">$4.99M</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Global average, up 12% on 2025 and the highest IBM has recorded</p>
+                      <p className="text-2xl font-bold text-red-700 dark:text-red-400">$4.99M</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">Global average, up 12% on 2025 and the highest IBM has recorded</p>
                     </div>
                     <div className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
                       <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Time to Identify and Contain</h3>
-                      <p className="text-2xl font-bold text-red-600 dark:text-red-400">247 days</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Up from 241 days in IBM&apos;s 2025 report</p>
+                      <p className="text-2xl font-bold text-red-700 dark:text-red-400">247 days</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">Up from 241 days in IBM&apos;s 2025 report</p>
                     </div>
                     <div className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
                       <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Saved With Security AI</h3>
-                      <p className="text-2xl font-bold text-green-600 dark:text-green-400">$1.93M</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Lower average cost for organizations using security AI and automation extensively, compared with those using none</p>
+                      <p className="text-2xl font-bold text-green-700 dark:text-green-400">$1.93M</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">Lower average cost for organizations using security AI and automation extensively, compared with those using none</p>
                     </div>
                     <div className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
                       <h3 className="font-semibold text-slate-900 dark:text-white mb-2">AI-Related Breaches</h3>
-                      <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">1 in 5</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Organizations reporting a breach involving AI models or applications, up from about 1 in 8 a year earlier</p>
+                      <p className="text-2xl font-bold text-orange-700 dark:text-orange-400">1 in 5</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">Organizations reporting a breach involving AI models or applications, up from about 1 in 8 a year earlier</p>
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Source: <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">IBM Cost of a Data Breach Report 2026</a>; <a href="https://www.helpnetsecurity.com/2026/07/30/ibm-cost-of-a-data-breach-2026/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Help Net Security summary, July 30, 2026</a>.
                   </p>
                 </section>
@@ -721,7 +725,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                         <div className="w-0.5 h-full bg-slate-200 dark:bg-slate-700"></div>
                       </div>
                       <div className="pb-4">
-                        <p className="text-sm font-semibold text-red-600 dark:text-red-400">February 2026</p>
+                        <p className="text-sm font-semibold text-red-700 dark:text-red-400">February 2026</p>
                         <p className="text-slate-700 dark:text-slate-300 text-sm">CrowdStrike&apos;s 2026 Global Threat Report finds the average eCrime breakout time fell to 29 minutes in 2025, with the fastest breakout observed at 27 seconds. Activity by AI-enabled adversaries rose 89%.</p>
                       </div>
                     </div>
@@ -731,7 +735,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                         <div className="w-0.5 h-full bg-slate-200 dark:bg-slate-700"></div>
                       </div>
                       <div className="pb-4">
-                        <p className="text-sm font-semibold text-orange-600 dark:text-orange-400">May 2026</p>
+                        <p className="text-sm font-semibold text-orange-700 dark:text-orange-400">May 2026</p>
                         <p className="text-slate-700 dark:text-slate-300 text-sm">Verizon&apos;s 2026 Data Breach Investigations Report finds exploited software flaws (31% of breaches) have overtaken stolen credentials as the most common way in, and 48% of breaches involved a third party.</p>
                       </div>
                     </div>
@@ -741,7 +745,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                         <div className="w-0.5 h-full bg-slate-200 dark:bg-slate-700"></div>
                       </div>
                       <div className="pb-4">
-                        <p className="text-sm font-semibold text-yellow-600 dark:text-yellow-400">July 2026</p>
+                        <p className="text-sm font-semibold text-yellow-800 dark:text-yellow-400">July 2026</p>
                         <p className="text-slate-700 dark:text-slate-300 text-sm">IBM&apos;s Cost of a Data Breach Report 2026 puts the global average cost of a breach at a record $4.99 million, up 12%, with 247 days on average to identify and contain a breach.</p>
                       </div>
                     </div>
@@ -750,7 +754,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                         <div className="w-3 h-3 rounded-full bg-blue-500"></div>
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">September 2026</p>
+                        <p className="text-sm font-semibold text-blue-700 dark:text-blue-400">September 2026</p>
                         <p className="text-slate-700 dark:text-slate-300 text-sm">From 11 September, the EU Cyber Resilience Act requires manufacturers of products with digital elements to report actively exploited vulnerabilities and severe incidents, with an early warning due within 24 hours.</p>
                       </div>
                     </div>

@@ -37,11 +37,11 @@ const SHORT: Record<string, string> = {
 const HEX: Record<string, string> = {
   violet: '#7c3aed',
   purple: '#9333ea',
-  green: '#16a34a',
+  green: '#15803d',
   pink: '#db2777',
   blue: '#2563eb',
   red: '#dc2626',
-  cyan: '#0891b2',
+  cyan: '#0e7490',
   orange: '#ea580c',
   emerald: '#059669',
   amber: '#d97706',
@@ -380,11 +380,11 @@ export default function TrendNewsroom({ trends }: { trends: NewsroomTrend[] }) {
                         {clean(active.title)}
                       </Link>
                     </p>
-                    <p className="mt-1 text-sm text-stone-500 dark:text-ink-400">
+                    <p className="mt-1 text-sm text-stone-600 dark:text-ink-400">
                       {active.readTime} min read <span aria-hidden="true">·</span> Updated {formatDate(active.updatedAt)}
                     </p>
-                    <p className="mt-2 text-xs text-stone-400 sm:hidden">Tap a dot to preview a report, tap again to open it.</p>
-                    <p className="mt-2 hidden text-xs text-stone-400 sm:block">Point at a dot to preview a report, click to read it.</p>
+                    <p className="mt-2 text-xs text-stone-600 dark:text-ink-400 sm:hidden">Tap a dot to preview a report, tap again to open it.</p>
+                    <p className="mt-2 hidden text-xs text-stone-600 dark:text-ink-400 sm:block">Point at a dot to preview a report, click to read it.</p>
                   </div>
                 )}
               </div>
@@ -448,7 +448,7 @@ export default function TrendNewsroom({ trends }: { trends: NewsroomTrend[] }) {
               return (
                 <li key={t.slug} hidden={!show} className="break-inside-avoid border-b border-stone-200 py-6 dark:border-ink-800">
                   <div className="flex gap-5">
-                    <span className="w-10 shrink-0 font-sora text-2xl font-bold tabular-nums leading-none text-stone-300 dark:text-ink-700" aria-hidden="true">
+                    <span className="w-10 shrink-0 font-sora text-2xl font-bold tabular-nums leading-none text-stone-500 dark:text-ink-400" aria-hidden="true">
                       {String(n).padStart(2, '0')}
                     </span>
                     <div className="min-w-0">
@@ -497,7 +497,7 @@ export default function TrendNewsroom({ trends }: { trends: NewsroomTrend[] }) {
             {PATHS.map((p) => (
               <div key={p.title}>
                 <h3 className="font-sora text-xl font-bold tracking-tight text-ink-950 dark:text-white sm:text-2xl">{p.title}</h3>
-                <p className="mt-1 text-sm text-stone-500 dark:text-ink-400">{p.blurb}</p>
+                <p className="mt-1 text-sm text-stone-600 dark:text-ink-400">{p.blurb}</p>
                 <ol className="relative mt-6 space-y-5 border-l border-stone-300 pl-6 dark:border-ink-700">
                   {p.steps.map((slug, i) => {
                     const t = bySlug[slug];

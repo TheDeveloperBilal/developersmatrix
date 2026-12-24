@@ -1,7 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { Search, Gauge, Smartphone, Accessibility } from 'lucide-react';
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from '@/components/seo/SchemaMarkup';
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from '@/components/seo/SchemaMarkup';
 import { siteConfig } from '@/data/config';
 import { SidebarAd, InContentAd } from '@/components/ads/AdBanner';
 import { generatePageMetadata } from '@/lib/seo/metadata';
@@ -266,44 +266,6 @@ export default function WebsiteAuditPage() {
       />
       <FAQSchema faqs={toolFaqsForSchema} />
 
-      <HowToSchema
-        name="How to Audit Your Website for SEO, Speed and Security in 2026"
-        description="Step by step guide to running a website audit using the Developers Matrix free tool. Covers preparation, running the audit, and prioritizing fixes by severity."
-        url={`${siteConfig.url}/tools/website-audit`}
-        totalTime="PT5M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        tool={['Web browser', 'Developers Matrix Website Audit Tool']}
-        step={[
-          {
-            name: "Prepare your website URL",
-            text: "Copy the exact URL of the page or site you want to audit. Use the canonical version with https:// and without tracking parameters. If auditing a single page, use that specific URL. For a wider view of the site, use your homepage, since the tool also checks up to 4 pages it links to. Make sure the site is publicly accessible and not behind a login wall or IP restriction."
-          },
-          {
-            name: "Enter the URL and start the audit",
-            text: `Paste your URL into the audit input field and click 'Audit Website'. The tool fetches your page and up to 4 internal pages it links to, reads the HTML your server sends, and runs ${NAMED_CHECK_COUNT} named checks across seven scored areas. This usually takes under a minute. Do not refresh the page during the scan.`
-          },
-          {
-            name: "Review your overall score and category breakdown",
-            text: "Your report opens with an overall score out of 100, followed by 7 category scores: SEO, Technical, Performance, Security, Content, Accessibility, and Mobile. Conversion tips are listed separately and do not change the score, and Core Web Vitals from Google PageSpeed appear next to the report, with Google's mobile score counted as half of Performance. Click any failing check to see the detail and the fix. A score below 50 in any category requires immediate attention. Scores between 50 and 69 indicate moderate issues. Scores above 70 are solid with minor improvements available."
-          },
-          {
-            name: "Prioritize fixes by impact level",
-            text: "Each finding is labeled Critical, High, Medium, or Low. Always fix Critical issues first. These include no HTTPS, a homepage set to noindex, robots.txt blocking Googlebot, a password form on plain HTTP, and server errors. High priority covers a missing title tag, no mobile viewport, broken internal links found in the crawl, mixed content, duplicate titles, and a broken sitemap. Medium includes a missing H1, a missing canonical tag, missing security headers, and no text compression. Low priority items are small notes such as title or description length and the Open Graph description. Work down the list in that order."
-          },
-          {
-            name: "Fix Technical SEO issues first",
-            text: "Technical SEO is the foundation. Start with your title tag and meta description. Ensure every page has a unique, descriptive title under 60 characters and a meta description under 160 characters. Fix any broken internal links and redirect chains. Add a canonical tag to every page. Verify your XML sitemap is submitted to Google Search Console. Google sees these fixes the next time it crawls the page."
-          },
-          {
-            name: "Address Core Web Vitals and performance",
-            text: "Performance improvements require the most technical skill but yield strong results. Compress images using WebP or AVIF formats. Enable browser caching for static assets. Minify CSS, JavaScript, and HTML. Remove render blocking resources by inlining critical CSS and deferring scripts the page does not need straight away. Use a CDN for asset delivery. If your server response time exceeds 800ms, consider upgrading your hosting or enabling server side caching."
-          },
-          {
-            name: "Re-audit after implementing fixes",
-            text: "Run the audit again once your fixes are live to confirm them, because the score is recalculated on every run. Rankings take longer, since Google has to recrawl the page first, which can take days or weeks. Some changes like DNS updates and CDN propagation also take time to reflect. Compare your new scores to the baseline and document the delta. If a critical issue persists, verify your fix was deployed correctly and clear any server or CDN caches that might be serving the old version."
-          }
-        ]}
-      />
 
       {/* Main Tool Interface, renders its own full page UI */}
       <div id="website-audit">
@@ -463,7 +425,7 @@ export default function WebsiteAuditPage() {
               <p className="text-sm text-gray-500 dark:text-gray-400">Site Health Score</p>
               <p className="mt-1 text-5xl font-bold text-gray-900 dark:text-white">
                 {SAMPLE.overall}
-                <span className="text-xl font-semibold text-gray-400">/100</span>
+                <span className="text-xl font-semibold text-gray-500 dark:text-gray-400">/100</span>
               </p>
               <dl className="mt-5 space-y-2 text-sm">
                 <div className="flex justify-between gap-4"><dt className="text-gray-500 dark:text-gray-400">Pages scanned</dt><dd className="font-medium text-gray-900 dark:text-white">{SAMPLE.pages}</dd></div>
@@ -586,7 +548,7 @@ export default function WebsiteAuditPage() {
                       {group.checks.map((check) => (
                         <li key={check.id} className="rounded-md bg-gray-50 px-2 py-1 text-xs text-gray-700 ring-1 ring-gray-200 dark:bg-gray-900 dark:text-gray-300 dark:ring-gray-700">
                           {check.name.replace(/ Test$/, '')}
-                          {check.category === 'conversion' && <span className="ml-1 text-gray-400 dark:text-gray-500">(tip)</span>}
+                          {check.category === 'conversion' && <span className="ml-1 text-gray-500 dark:text-gray-400">(tip)</span>}
                         </li>
                       ))}
                     </ul>
@@ -827,7 +789,7 @@ export default function WebsiteAuditPage() {
             {/* CTA */}
             <div className="mb-12 rounded-2xl bg-blue-600 p-8 text-white text-center">
               <p className="text-2xl sm:text-3xl font-bold mb-4">Audit Your Website in Seconds. It is Free</p>
-              <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+              <p className="text-white mb-6 max-w-2xl mx-auto">
                 No signup. No credit card. Paste a URL and get a clear list of what to fix, in order of impact.
               </p>
               <a
@@ -890,15 +852,15 @@ export default function WebsiteAuditPage() {
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">What Google counts as good, for 75% of visits</p>
                 <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
                   <li className="flex items-start gap-2">
-                    <span className="text-green-600 dark:text-green-400 font-bold whitespace-nowrap">2.5 s</span>
+                    <span className="text-green-700 dark:text-green-400 font-bold whitespace-nowrap">2.5 s</span>
                     <span>or less for Largest Contentful Paint, how fast the main content appears</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-green-600 dark:text-green-400 font-bold whitespace-nowrap">200 ms</span>
+                    <span className="text-green-700 dark:text-green-400 font-bold whitespace-nowrap">200 ms</span>
                     <span>or less for Interaction to Next Paint, how quickly the page reacts</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-green-600 dark:text-green-400 font-bold whitespace-nowrap">0.1</span>
+                    <span className="text-green-700 dark:text-green-400 font-bold whitespace-nowrap">0.1</span>
                     <span>or less for Cumulative Layout Shift, how much the layout jumps</span>
                   </li>
                 </ul>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { PROMPTS } from "@/lib/prompts/library";
 import { CATEGORIES } from "@/lib/prompts/types";
 import AIPromptLibraryClient from "./AIPromptLibraryClient";
@@ -75,38 +75,8 @@ export default function AIPromptLibraryPage() {
       />
       <FAQSchema faqs={toolFaqsForSchema} />
 
-      <HowToSchema
-        name="How to Use the AI Prompt Library"
-        description="Find a prompt, fill in the blanks and use it in ChatGPT, Claude or another AI tool."
-        url={`${siteConfig.url}/tools/ai-prompt-library`}
-        totalTime="PT2M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        tool={['Web browser', 'AI Prompt Library']}
-        step={[
-          {
-            name: "Find a prompt",
-            text: `Search the library or browse the ${CATEGORY_COUNT} categories. Use the Chat and Image filter to see prompts for chat assistants or for image generators.`
-          },
-          {
-            name: "Fill in the blanks",
-            text: "Open the prompt. Each blank in square brackets becomes a field. Type your details and watch the prompt update as you go."
-          },
-          {
-            name: "Copy it or open it in an AI tool",
-            text: "Copy the finished prompt, or open it directly in ChatGPT or Claude with your details already filled in."
-          },
-          {
-            name: "Refine the answer",
-            text: "Treat the first answer as a draft. Ask a follow up question, add an example or change one detail and run it again."
-          },
-          {
-            name: "Save the prompts you use often",
-            text: "Bookmark a prompt to keep it in your Saved list in this browser, or copy its link to share it."
-          }
-        ]}
-      />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero: dotted grid with a sample prompt card */}
         <section className="relative isolate border-b border-zinc-200 dark:border-zinc-800">
           <div
@@ -373,7 +343,7 @@ export default function AIPromptLibraryPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* SEO Content Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-zinc-200 dark:border-zinc-800">

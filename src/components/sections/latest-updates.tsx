@@ -8,8 +8,8 @@ import type { UpdateItem } from "@/lib/home-data";
 type Item = UpdateItem & { shown: string };
 
 const kindStyles: Record<UpdateItem["kind"], string> = {
-  New: "bg-emerald-50 text-emerald-600",
-  Updated: "bg-amber-50 text-amber-600",
+  New: "bg-emerald-50 text-emerald-800",
+  Updated: "bg-amber-50 text-amber-800",
 };
 
 export default function LatestUpdates({ items }: { items: Item[] }) {
@@ -78,9 +78,9 @@ export default function LatestUpdates({ items }: { items: Item[] }) {
                       <span className="block font-sora text-[0.9375rem] font-semibold text-ink-900 transition-colors group-hover:text-brand-700 sm:truncate">
                         {item.title}
                       </span>
-                      <span className="mt-0.5 block text-xs text-ink-400">{item.meta}</span>
+                      <span className="mt-0.5 block text-xs text-ink-500 dark:text-ink-400">{item.meta}</span>
                     </span>
-                    <span className="hidden shrink-0 text-xs text-ink-400 sm:block">{item.shown}</span>
+                    <span className="hidden shrink-0 text-xs text-ink-500 dark:text-ink-400 sm:block">{item.shown}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-600" />
                   </Link>
                 </li>

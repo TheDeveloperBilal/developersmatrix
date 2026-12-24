@@ -107,7 +107,7 @@ function Lane({ label, sub, value, top, tone, strong, valueLabel }: { label: str
     <div className="grid grid-cols-[5.75rem_1fr] items-center gap-3 sm:grid-cols-[7.5rem_1fr]">
       <div className="min-w-0">
         <p className="text-[0.8125rem] font-medium text-ink-900">{label}</p>
-        <p className="hidden truncate text-[0.6875rem] text-ink-400 sm:block">{sub}</p>
+        <p className="hidden truncate text-[0.6875rem] text-ink-500 dark:text-ink-400 sm:block">{sub}</p>
       </div>
       <div className="relative h-10 rounded-lg bg-ink-50 ring-1 ring-inset ring-ink-100">
         <div
@@ -154,7 +154,7 @@ function Pipeline({ b, target }: { b: Balance; target: number }) {
       </div>
       <div className="mt-1.5 grid grid-cols-[5.75rem_1fr] gap-3 sm:grid-cols-[7.5rem_1fr]">
         <span />
-        <div className="relative h-4 text-[0.625rem] text-ink-400">
+        <div className="relative h-4 text-[0.625rem] text-ink-500 dark:text-ink-400">
           {ticks.map((t) => (
             <span key={t} className="absolute -translate-x-1/2 font-mono tabular-nums first:translate-x-0 last:-translate-x-full" style={{ left: `${(t / top) * 100}%` }}>
               {t}
@@ -243,7 +243,7 @@ export default function BottleneckCalculatorClient() {
       <div className="grid lg:grid-cols-[21rem_1fr]">
         {/* Inputs */}
         <div className="space-y-5 border-b border-ink-100 bg-[#fbfaf7] p-5 sm:p-6 lg:border-b-0 lg:border-r">
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-400">Your build</p>
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">Your build</p>
           <HardwareCombobox label="Processor" tag="CPU" tagClass="bg-sky-100 text-sky-800" items={CPU_ITEMS} value={cpuName} onChange={setCpuName} />
           <HardwareCombobox label="Graphics card" tag="GPU" tagClass="bg-brand-100 text-brand-700" items={GPU_ITEMS} value={gpuName} onChange={setGpuName} />
           <Segmented label="Resolution" options={RESOLUTIONS.map((r) => r.id)} value={res} onChange={setRes} render={(o) => resolutionLabel(o)} />
@@ -262,7 +262,7 @@ export default function BottleneckCalculatorClient() {
         <div className="min-w-0 p-5 sm:p-7">
           <div aria-live="polite">
             <span className={`inline-flex rounded-full px-2.5 py-1 text-[0.75rem] font-medium ring-1 ring-inset ${v.chipClass}`}>{v.chip}</span>
-            <h3 className="mt-3 font-sora text-2xl font-semibold tracking-tight text-ink-950 sm:text-[1.65rem]">{v.title}</h3>
+            <h2 className="mt-3 font-sora text-2xl font-semibold tracking-tight text-ink-950 sm:text-[1.65rem]">{v.title}</h2>
             <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-600">{v.body}</p>
             <p className="sr-only">
               Processor {round(b.cpuFps)} frames a second, graphics card {round(b.gpuFps)}, together about {round(b.expected)} at {resLabel}.
@@ -285,7 +285,7 @@ export default function BottleneckCalculatorClient() {
                     x.res === res ? "border-ink-900 bg-ink-950 text-white" : "border-ink-200 bg-white text-ink-900 hover:border-ink-400"
                   }`}
                 >
-                  <span className={`block text-[0.6875rem] ${x.res === res ? "text-ink-300" : "text-ink-400"}`}>{resolutionLabel(x.res)}</span>
+                  <span className={`block text-[0.6875rem] ${x.res === res ? "text-ink-300" : "text-ink-500 dark:text-ink-400"}`}>{resolutionLabel(x.res)}</span>
                   <span className="block font-mono text-lg font-semibold tabular-nums">{round(x.expected)} fps</span>
                   <span className={`block text-[0.6875rem] ${x.res === res ? "text-ink-300" : "text-ink-500"}`}>
                     {x.band === "matched" ? "Balanced" : x.limit === "cpu" ? `CPU limit ${pct(x.gap)}` : "GPU bound"}
@@ -297,7 +297,7 @@ export default function BottleneckCalculatorClient() {
 
           {/* Advice */}
           <div className="mt-6 rounded-2xl border border-ink-100 bg-ink-50/60 p-4 sm:p-5">
-            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-400">What would help</p>
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">What would help</p>
             <ul className="mt-2.5 space-y-2.5 text-[0.875rem] leading-relaxed text-ink-700">
               {help.cpuMatch.length > 0 && (
                 <li>
@@ -317,7 +317,7 @@ export default function BottleneckCalculatorClient() {
             </ul>
           </div>
 
-          <p className="mt-4 text-[0.75rem] leading-relaxed text-ink-400">
+          <p className="mt-4 text-[0.75rem] leading-relaxed text-ink-500 dark:text-ink-400">
             Averages for 11 demanding games at Ultra settings, without ray tracing or upscaling. Processor figure: {sourceLine(cpu)}. Graphics card figure: {sourceLine(gpu)}.{gpu.note ? ` ${gpu.note}` : ""}{" "}
             <a href="#how-it-works" className="underline decoration-ink-300 underline-offset-2 hover:text-ink-700">How this works</a>
           </p>

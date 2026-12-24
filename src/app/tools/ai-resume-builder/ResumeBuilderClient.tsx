@@ -186,8 +186,8 @@ function ScoreDial({ score, size = 44 }: { score: number; size?: number }) {
 function SectionHeader({ n, title, desc }: { n: number; title: string; desc: string }) {
   return (
     <div className="mb-5">
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">Step {n} of 6</p>
-      <h3 className="mt-1 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">{title}</h3>
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">Step {n} of 6</p>
+      <h2 className="mt-1 text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">{title}</h2>
       <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{desc}</p>
     </div>
   );
@@ -824,7 +824,7 @@ export default function ResumeBuilderClient() {
                     <ScoreDial score={check.score} size={72} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Resume check</h3>
+                    <h2 className="text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Resume check</h2>
                     <p className="text-sm text-stone-600 dark:text-stone-400">
                       {pages} page{pages > 1 ? 's' : ''}, {check.bulletCount} bullet{check.bulletCount === 1 ? '' : 's'}, {check.wordCount} words. Checks are rules a recruiter or tracking system would trip over.
                     </p>
@@ -853,7 +853,7 @@ export default function ResumeBuilderClient() {
                                 <span className="min-w-0">
                                   <span className="block text-sm font-medium text-stone-900 dark:text-stone-100">{f.title}</span>
                                   <span className="block text-xs leading-relaxed text-stone-600 dark:text-stone-400">{f.detail}</span>
-                                  {f.quote && <span className="mt-1 block truncate font-mono text-[11px] text-stone-400">{f.quote}</span>}
+                                  {f.quote && <span className="mt-1 block truncate font-mono text-[11px] text-stone-500 dark:text-stone-400">{f.quote}</span>}
                                 </span>
                               </button>
                             </li>
@@ -873,7 +873,7 @@ export default function ResumeBuilderClient() {
             {section === 'match' && (
               <div>
                 <div className="mb-5">
-                  <h3 className="text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Match a job</h3>
+                  <h2 className="text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">Match a job</h2>
                   <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">Paste a job posting to see which of its skills your resume already shows, and which it does not mention.</p>
                 </div>
                 <Field id="rb-posting" text="Job posting">
@@ -977,7 +977,7 @@ export default function ResumeBuilderClient() {
                   <RotateCcw className="h-3 w-3" aria-hidden="true" /> Start over
                 </button>
               )}
-              <span className="ml-auto text-stone-400 lg:hidden">{savedAt ? 'Saved on this device' : ''}</span>
+              <span className="ml-auto text-stone-500 dark:text-stone-400 lg:hidden">{savedAt ? 'Saved on this device' : ''}</span>
             </div>
           </div>
         </section>

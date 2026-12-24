@@ -46,7 +46,7 @@ export default function FrameTrace() {
       </div>
       {/* A frame budget line, like the 60 fps guide in an overlay */}
       <div className="absolute inset-x-0 top-1/3 border-t border-dashed border-ink-300/70" />
-      <div className="absolute -top-6 right-4 flex items-center gap-3 font-mono text-[0.625rem] uppercase tracking-wider text-ink-400 sm:right-6 lg:right-8">
+      <div className="absolute -top-6 right-4 flex items-center gap-3 font-mono text-[0.625rem] uppercase tracking-wider text-ink-500 dark:text-ink-400 sm:right-6 lg:right-8">
         <span>Frame time</span>
         <span className="flex items-center gap-1">
           <span className="h-2 w-0.5 rounded-sm bg-brand-400" /> GPU

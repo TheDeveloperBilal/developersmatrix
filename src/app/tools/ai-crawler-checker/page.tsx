@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { BreadcrumbSchema, FAQSchema, HowToSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
+import { BreadcrumbSchema, FAQSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import { AI_BOTS, BOTS_CHECKED, PURPOSES } from "@/lib/ai-crawlers/bots";
 import AiCrawlerCheckerClient from "./AiCrawlerCheckerClient";
 
@@ -92,17 +92,8 @@ export default function AiCrawlerCheckerPage() {
         ]}
       />
       <FAQSchema faqs={toolFaqs} />
-      <HowToSchema
-        name="How to check if your site blocks AI crawlers"
-        description="Check which AI crawlers your robots.txt allows and blocks."
-        url={URL}
-        totalTime="PT1M"
-        estimatedCost={{ currency: "USD", value: "0" }}
-        tool={["Web browser", "Developers Matrix AI Crawler Checker"]}
-        step={steps}
-      />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-ink-200 bg-white">
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_right,rgba(20,26,38,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,26,38,0.045)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
@@ -243,7 +234,7 @@ Disallow: /`}</pre>
                     <details key={faq.question} className="group rounded-2xl border border-ink-200 bg-white">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-ink-900">
                         {faq.question}
-                        <span aria-hidden="true" className="text-ink-400 transition-transform group-open:rotate-45">+</span>
+                        <span aria-hidden="true" className="text-ink-500 dark:text-ink-400 transition-transform group-open:rotate-45">+</span>
                       </summary>
                       <div className="border-t border-ink-100 px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-600">{faq.answer}</div>
                     </details>
@@ -288,7 +279,7 @@ Disallow: /`}</pre>
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

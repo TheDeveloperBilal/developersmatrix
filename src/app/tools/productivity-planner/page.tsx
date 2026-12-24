@@ -3,7 +3,7 @@ import Link from "next/link";
 import { generatePageMetadata, toolMetadata } from '@/lib/seo/metadata';
 import { siteConfig } from "@/data/config";
 import { InContentAd, SidebarAd } from "@/components/ads/AdBanner";
-import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema, HowToSchema } from "@/components/seo/SchemaMarkup";
+import { FAQSchema, BreadcrumbSchema, SoftwareApplicationSchema } from "@/components/seo/SchemaMarkup";
 import ProductivityPlannerClient from "./ProductivityPlannerClient";
 
 export const metadata: Metadata = generatePageMetadata(toolMetadata['productivity-planner']);
@@ -54,20 +54,6 @@ export default function ProductivityPlannerPage() {
         url={`${siteConfig.url}/tools/productivity-planner`}
         offers={{ price: "0", priceCurrency: "USD" }}
       />
-      <HowToSchema
-        name="How to Plan Your Day with Time Blocks"
-        description="Turn a task list into a realistic timeline in about five minutes."
-        url={`${siteConfig.url}/tools/productivity-planner`}
-        totalTime="PT5M"
-        estimatedCost={{ currency: 'USD', value: '0' }}
-        step={[
-          { name: "Set your working hours", text: "Enter when your day starts and ends, and how much breathing room you want after each task." },
-          { name: "Add tasks with estimates", text: "Add each task with how long you think it will take and whether it is a Must, Should or Could." },
-          { name: "Pin fixed meetings", text: "Give meetings and appointments a fixed start time so other tasks fit around them." },
-          { name: "Star your Top 3", text: "Pick up to three tasks that would make today a good day. They go first." },
-          { name: "Fix an overbooked day", text: "If the plan runs past the end of the day, move tasks to tomorrow or cut estimates before you start." }
-        ]}
-      />
       <BreadcrumbSchema
         items={[
           { name: "Home", url: siteConfig.url },
@@ -77,7 +63,7 @@ export default function ProductivityPlannerPage() {
       />
       <FAQSchema faqs={faqs} />
 
-      <main className="pt-16">
+      <div className="pt-16">
         {/* Hero */}
         <section className="border-b border-slate-200 bg-gradient-to-b from-indigo-50/70 to-white dark:border-slate-800 dark:from-slate-950 dark:to-slate-950">
           <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-10 lg:pt-12">
@@ -259,7 +245,7 @@ export default function ProductivityPlannerPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -106,7 +106,7 @@ export default function ArticlesCarousel({ articles }: { articles: Article[] }) 
               }`}
             >
               {t}{" "}
-              <span className={`ml-1 text-xs ${tab === t ? "text-white/70" : "text-ink-400"}`}>{countFor(t)}</span>
+              <span className={`ml-1 text-xs ${tab === t ? "text-white/90" : "text-ink-500 dark:text-ink-400"}`}>{countFor(t)}</span>
             </button>
           ))}
         </div>
@@ -133,7 +133,7 @@ export default function ArticlesCarousel({ articles }: { articles: Article[] }) 
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="flex items-center gap-2.5 text-xs text-ink-400">
+                <p className="flex items-center gap-2.5 text-xs text-ink-500 dark:text-ink-400">
                   <span className={`chip ${article.categoryStyle}`}>{article.category}</span>
                   <span className="flex items-center gap-1">
                     <Clock className="h-3 w-3" />
@@ -146,7 +146,7 @@ export default function ArticlesCarousel({ articles }: { articles: Article[] }) 
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-500">
                   {article.description}
                 </p>
-                <p className="mt-4 pt-3.5 text-xs font-medium text-ink-400">
+                <p className="mt-4 pt-3.5 text-xs font-medium text-ink-500 dark:text-ink-400">
                   {article.updated}
                 </p>
               </div>
