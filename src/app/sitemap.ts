@@ -54,8 +54,10 @@ const PAGE_DATES: Record<string, string> = {
 // 24 Dec 2026: every game page lists the graphics cards that pass, has the checker
 // built in, and lost the questions that were the same on every page.
 const GAME_PAGES_DATE = '2026-12-24';
-// Game pages changed on their own after that date.
-const GAME_DATES: Record<string, string> = {};
+// Game pages with their own date, because they were not part of that change.
+const GAME_DATES: Record<string, string> = {
+  'gta-6': '2026-12-18',
+};
 
 // Used only if a page is added without a date above, so it never gets a fake "today".
 const FALLBACK_DATE = '2026-07-24';
@@ -137,7 +139,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // content of their own are indexable (see isGameIndexable, Round 54).
   const gamePages: MetadataRoute.Sitemap = gamesDatabase.filter(isGameIndexable).map((game) => ({
     url: `${baseUrl}/tools/can-you-run-it/${game.id}`,
-    lastModified: new Date([GAME_DATES[game.id], GAME_PAGES_DATE].filter(Boolean).sort().pop() as string),
+    lastModified: new Date(GAME_DATES[game.id] ?? GAME_PAGES_DATE),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
