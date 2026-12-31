@@ -15,8 +15,8 @@ import { gamesDatabase, isGameIndexable } from '@/data/games-database';
 // lastmod changes after a production deploy.
 // ---------------------------------------------------------------------------
 const PAGE_DATES: Record<string, string> = {
-  // 31 Dec 2026: GTA 6 card and the report summaries rewritten, three new entries in the update log.
-  '/': '2026-12-31',
+  // 1 Jan 2027: rebuilt around the game checker, with the minimum specs of every game on the page.
+  '/': '2027-01-01',
   '/about': '2026-10-09',
   '/connect': '2026-12-24',
   '/contact': '2026-10-13',
