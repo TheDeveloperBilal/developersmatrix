@@ -345,7 +345,7 @@ export interface LogEntry {
 export const CHANGE_LOG: LogEntry[] = [
   {
     date: '2026-12-31',
-    text: 'We started the tracker and read all 34 Steam listings on the same day.',
+    text: 'We started the tracker, read all 34 Steam listings and counted the Windows 10 reviews.',
   },
   {
     date: '2026-12-29', game: 'Warhammer 40,000: Dark Heresy',
@@ -402,3 +402,33 @@ export function trackerCsv(): string {
   ]);
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\n') + '\n';
 }
+
+/* ------------------------------------------------------------------ */
+/* Released games that list Windows 11 as the minimum, and what Steam's */
+/* own review data says about people who own them on Windows 10.        */
+/* Totals from scripts/steam-windows-10-reviews.ts. Never add names,    */
+/* ids or quotes of reviewers. When a tracked game comes out, check     */
+/* that its Windows line has not changed, then run the script for it.   */
+/* ------------------------------------------------------------------ */
+
+export const REVIEWS_COUNTED_ON = '2026-12-31';
+
+export type ReviewCount = {
+  steamId: number;
+  name: string;
+  /** Reviews whose attached PC ran Windows 10, and how many recommend the game. */
+  reviews10: number;
+  liked10: number;
+  /** Of those, written after two hours of play or more. */
+  over2h: number;
+  reviews11: number;
+  liked11: number;
+  allReviews: number;
+};
+
+export const WINDOWS_10_REVIEWS: ReviewCount[] = [
+  { steamId: 3764200, name: 'Resident Evil Requiem', reviews10: 2663, liked10: 2506, over2h: 2581, reviews11: 22649, liked11: 21847, allReviews: 211821 },
+  { steamId: 3357650, name: 'Pragmata', reviews10: 2076, liked10: 1998, over2h: 1975, reviews11: 17723, liked11: 17245, allReviews: 62904 },
+  { steamId: 2852190, name: 'Monster Hunter Stories 3', reviews10: 301, liked10: 232, over2h: 280, reviews11: 2048, liked11: 1522, allReviews: 9980 },
+  { steamId: 3681010, name: 'Nioh 3', reviews10: 217, liked10: 118, over2h: 210, reviews11: 1555, liked11: 1145, allReviews: 21168 },
+];

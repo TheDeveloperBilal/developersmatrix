@@ -51,6 +51,7 @@ export const metadata: Metadata = {
 const pcGameLinks = [
   { href: "/tools/fps-calculator", title: "FPS Calculator", text: "Your average frame rate at 1080p, 1440p and 4K" },
   { href: "/tools/bottleneck-calculator", title: "Bottleneck Calculator", text: "Which part to upgrade first" },
+  { href: "/windows-11-games", title: "2027 Windows 11 games", text: "Which new releases need it, and what else they ask for" },
   { href: "/gta-6", title: "GTA 6 on PC", text: "What Rockstar has said, and what it has not" },
 ];
 
@@ -168,7 +169,7 @@ export default function HomePage() {
             <GameChecker games={homeGames} />
           </div>
 
-          <ul className="mt-6 grid gap-x-8 sm:grid-cols-3">
+          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {pcGameLinks.map((l) => (
               <li key={l.href} className="border-t border-slate-900/15">
                 <Link href={l.href} className="group flex items-start justify-between gap-4 py-4">

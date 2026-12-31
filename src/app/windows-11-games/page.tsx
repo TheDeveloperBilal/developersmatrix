@@ -6,8 +6,8 @@ import { ArticleSchema, BreadcrumbSchema, DatasetSchema } from '@/components/seo
 import { siteAuthor } from '@/data/authors';
 import { siteConfig } from '@/data/config';
 import {
-  CHANGE_LOG, CSV_PATH, LAST_CHECKED, PAGE_PATH, STEAM_SURVEY, UPDATED_ON,
-  pickCount, trackedGames, trackerCounts, type TrackedGame,
+  CHANGE_LOG, CSV_PATH, LAST_CHECKED, PAGE_PATH, REVIEWS_COUNTED_ON, STEAM_SURVEY, UPDATED_ON, WINDOWS_10_REVIEWS,
+  pickCount, steamUrl, trackedGames, trackerCounts, type ReviewCount, type TrackedGame,
 } from '@/data/windows-11-games';
 import TrackerClient from './TrackerClient';
 
@@ -22,6 +22,14 @@ const wishlistNamed = wishlist.filter((g) => g.windows !== 'unpublished').length
 const wishlist11 = wishlist.filter((g) => g.windows === '11').length;
 const biggest = [...trackedGames].filter((g) => g.storageGb !== null).sort((a, b) => b.storageGb! - a.storageGb!)[0];
 
+const count = (n: number) => n.toLocaleString('en-US');
+const inWords = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? count(n);
+const percent = (part: number, whole: number) => Math.round((part / whole) * 100);
+const sum = (of: (g: ReviewCount) => number) => WINDOWS_10_REVIEWS.reduce((n, g) => n + of(g), 0);
+/** Share of each game's reviews that name Windows 10 or 11. */
+const attached = WINDOWS_10_REVIEWS.map((g) => percent(g.reviews10 + g.reviews11, g.allReviews));
+const nioh = WINDOWS_10_REVIEWS.find((g) => g.name === 'Nioh 3')!;
+
 const day = (iso: string, year = true) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...(year && { year: 'numeric' }), timeZone: 'UTC' });
 const listOf = (items: ReactNode[]) =>
@@ -30,7 +38,7 @@ const listOf = (items: ReactNode[]) =>
   ));
 
 const TITLE = '2027 PC Games That Need Windows 11: Full List';
-const DESCRIPTION = `${eleven} of ${named} tracked 2027 PC games with a published Windows version need Windows 11. Each one by date, storage and memory, with its source.`;
+const DESCRIPTION = `${eleven} of the ${named} tracked 2027 PC games with a listed Windows version need Windows 11. Plus what ${count(sum((g) => g.reviews10))} Steam reviews from Windows 10 PCs show.`;
 const URL = `${siteConfig.url}${PAGE_PATH}`;
 const PUBLISHED_ON = '2026-12-31';
 
@@ -51,6 +59,7 @@ const SOURCES = {
   witcherPress: 'https://gamerant.com/the-witcher-3-pc-windows-10-11-support-2027/',
   pragmata: 'https://steamcommunity.com/app/3357650/discussions/0/686365984769044789/',
   requiem: 'https://steamcommunity.com/app/3764200/discussions/0/797842431111336572/',
+  reviewApi: 'https://partner.steamgames.com/doc/webapi/IUserReviewsService',
   refunds: 'https://store.steampowered.com/steam_refunds',
   esu: 'https://www.microsoft.com/en-us/windows/extended-security-updates',
   win11: 'https://www.microsoft.com/en-us/windows/windows-11-specifications',
@@ -75,32 +84,6 @@ function Src({ href, children }: { href: string; children: ReactNode }) {
 function GameLink({ game }: { game: TrackedGame }) {
   return <a href={`#${game.id}`} className={link}>{game.name}</a>;
 }
-
-/* What happened when people tried a Windows 11 game on Windows 10. Other people's
-   reports, each named and linked. Never add a row without a page behind it. */
-const REPORTS = [
-  {
-    game: 'Pragmata, the demo',
-    store: 'Windows 11',
-    seen: 'Five players said it ran on Windows 10, one of them on 22H2. Two said it closed or would not start.',
-    who: 'Players on the Steam forum, December 2025',
-    href: SOURCES.pragmata,
-  },
-  {
-    game: 'Resident Evil Requiem',
-    store: 'Windows 11',
-    seen: 'Three players had it running on Windows 10, one for nearly 50 hours. Another of them began to crash after a later update.',
-    who: 'Players on the Steam forum, April 2026',
-    href: SOURCES.requiem,
-  },
-  {
-    game: 'The Witcher 3 Remastered',
-    store: 'Windows 11',
-    seen: 'Still starts on Windows 10 for now, but a future update could end that.',
-    who: 'GameRant, October 4, 2026',
-    href: SOURCES.witcherPress,
-  },
-];
 
 /* Games already out that check Secure Boot or TPM. Publisher pages only. */
 const LOCKED = [
@@ -167,13 +150,16 @@ export default function Windows11GamesPage() {
         </div>
 
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pt-16 lg:px-8">
-          <header className="grid gap-x-12 gap-y-6 lg:grid-cols-[1.05fr_1fr] lg:items-end">
+          <header className="grid gap-x-12 gap-y-6 lg:grid-cols-[1.05fr_1fr]">
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
               2027 PC Games That Need Windows 11
             </h1>
             <div>
               <p className="text-lg leading-relaxed text-slate-700">
                 We track {total} PC games due in 2027. {named} of them name a Windows version so far, and {eleven} of those ask for Windows 11. The other {ten} still accept Windows 10.
+              </p>
+              <p className="mt-3 leading-relaxed text-slate-700">
+                Released games with a Windows 11 minimum often start on Windows 10 anyway. <a href="#refuse" className={link}>See what {count(sum((g) => g.reviews10))} Steam reviews show</a>.
               </p>
               <p className="mt-4 text-sm text-slate-600">
                 Kept by <Link href="/about" className={link}>{siteAuthor.name}</Link>. Every listing last read on {day(LAST_CHECKED)}.
@@ -200,32 +186,47 @@ export default function Windows11GamesPage() {
             </div>
             <div className="min-w-0">
               <p className="max-w-2xl text-lg leading-relaxed text-slate-800">
-                Often it will start, but nobody promises it. The Windows line tells you what the publisher tests and supports. It does not tell you what happens when you press Play.
-              </p>
-              <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">
-                CD Projekt Red is the clearest about it. Its support page says it <Src href={SOURCES.cdpr}>no longer tests its games on Windows 10</Src>, because Microsoft&rsquo;s regular updates and graphics driver support are ending there. We have not run any of these games ourselves. This is what other people reported for three games that list Windows 11 today:
+                Usually it starts, but nobody promises it. We counted the Steam reviews of {inWords(WINDOWS_10_REVIEWS.length)} released games that list Windows 11 as the minimum. {count(sum((g) => g.reviews10))} came from Windows 10 PCs, and {count(sum((g) => g.over2h))} of those were written after two hours of play or more.
               </p>
               <table className="table-stack table-stack--block mt-6 w-full border-y border-slate-900/10 text-left text-[0.9375rem]">
+                <caption className="sr-only">Steam reviews from Windows 10 PCs for released games that list Windows 11 as the minimum</caption>
                 <thead>
-                  <tr className="text-xs text-slate-500">
+                  <tr className="align-bottom text-xs text-slate-500">
                     <th scope="col" className="py-3 pr-6 font-medium">Game</th>
-                    <th scope="col" className="py-3 pr-6 font-medium">What people saw on Windows 10</th>
-                    <th scope="col" className="py-3 font-medium">Who said it</th>
+                    <th scope="col" className="py-3 pr-6 font-medium">Reviews from Windows 10</th>
+                    <th scope="col" className="py-3 pr-6 font-medium">Played two hours or more</th>
+                    <th scope="col" className="py-3 pr-6 font-medium">Recommend it on Windows 10</th>
+                    <th scope="col" className="py-3 font-medium">Recommend it on Windows 11</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-900/10 border-t border-slate-900/10">
-                  {REPORTS.map((r) => (
-                    <tr key={r.game} className="align-top">
-                      <th scope="row" className="py-4 pr-6 font-semibold text-slate-900 sm:w-[11rem]">{r.game}</th>
-                      <td data-label="What people saw on Windows 10" className="py-4 pr-6 text-slate-700">{r.seen}</td>
-                      <td data-label="Who said it" className="py-4 text-slate-700 sm:w-[12rem]"><Src href={r.href}>{r.who}</Src></td>
+                <tbody className="divide-y divide-slate-900/10 border-t border-slate-900/10 tabular-nums">
+                  {WINDOWS_10_REVIEWS.map((g) => (
+                    <tr key={g.steamId}>
+                      <th scope="row" className="py-4 pr-6 font-semibold text-slate-900"><Src href={steamUrl(g.steamId)}>{g.name}</Src></th>
+                      <td data-label="Reviews from Windows 10" className="py-4 pr-6 text-slate-900">{count(g.reviews10)}</td>
+                      <td data-label="Played two hours or more" className="py-4 pr-6 text-slate-700">{count(g.over2h)} ({percent(g.over2h, g.reviews10)}%)</td>
+                      <td data-label="Recommend it on Windows 10" className="py-4 pr-6 text-slate-700">{percent(g.liked10, g.reviews10)}%</td>
+                      <td data-label="Recommend it on Windows 11" className="py-4 text-slate-700">{percent(g.liked11, g.reviews11)}%</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-                A handful of forum posts is a hint and no more. A patch can change the answer, and support will not help you if it does.
+                Counted on {day(REVIEWS_COUNTED_ON)} with <Src href={SOURCES.reviewApi}>Steam&rsquo;s own review data</Src>, all languages. Attaching a PC to a review is optional, and only {Math.min(...attached)}% to {Math.max(...attached)}% of these games&rsquo; reviews name Windows 10 or 11. Someone whose game never opened may have taken the refund and written nothing. Steam provides the data as is, with no warranty, and Valve has no part in this page.
               </p>
+
+              <h3 className="mt-10 text-lg font-semibold text-slate-900">Starting is not the same as running well</h3>
+              <div className="mt-2 max-w-2xl space-y-4 leading-relaxed text-slate-700">
+                <p>
+                  Nioh 3 is the warning in that table, with {percent(nioh.liked10, nioh.reviews10)}% recommending it on Windows 10 against {percent(nioh.liked11, nioh.reviews11)}% on Windows 11. PCs that stayed on Windows 10 may have older parts too, so we cannot say Windows is the reason. On the Steam forum, one player who had <Src href={SOURCES.requiem}>Resident Evil Requiem running on Windows 10</Src> began to crash after a later update, and two of seven people could not get the <Src href={SOURCES.pragmata}>Pragmata demo</Src> to work.
+                </p>
+                <p>
+                  An update can also shut the door. CD Projekt Red <Src href={SOURCES.cdpr}>no longer tests its games on Windows 10</Src>, and GameRant warns that <Src href={SOURCES.witcherPress}>a future update to The Witcher 3</Src> could stop it from starting there. If that happens, do not expect support to help.
+                </p>
+                <p>
+                  We have not run any of these games ourselves. Games from the list above join the table after they come out.
+                </p>
+              </div>
             </div>
           </section>
 
