@@ -43,9 +43,14 @@ const toolFaqs = [
       "Usually up to a day. Google says it generally caches robots.txt for up to 24 hours, and Meta says the same for its crawlers. Content a bot already collected before the change is not removed.",
   },
   {
+    question: "Can a Cloudflare setting hide my site from Google?",
+    answer:
+      "Yes. Since September 15, 2026, choosing Block for AI training in Cloudflare also stops Googlebot, Bingbot and Applebot from reaching your site, search included, because Cloudflare counts them as crawlers that do both jobs. The Disallow AI Training option asks them not to train on your pages and still lets them in for search. If you want visitors from Google or Bing, check that setting, because this tool can only read robots.txt.",
+  },
+  {
     question: "What is a Content-Signal line in robots.txt?",
     answer:
-      "It is part of Cloudflare's Content Signals Policy. A line such as Content-Signal: search=yes, ai-train=no states whether content may be used for search, for AI answers (ai-input) and for AI training. Cloudflare adds search=yes, ai-train=no to sites that use its managed robots.txt. The signals state a preference; they do not block anything on their own.",
+      "It is part of Cloudflare's Content Signals Policy. A line such as Content-Signal: search=yes, ai-train=no states whether content may be used for search, for AI answers (ai-input) and for AI training. Many sites got the line from Cloudflare's managed robots.txt, which Cloudflare is now retiring in favour of a feature called Bot Preference Sync. The signals state a preference; they do not block anything on their own.",
   },
   {
     question: "Do I need an llms.txt file?",
@@ -217,7 +222,8 @@ Disallow: /`}</pre>
               <section className="mb-12">
                 <h2 className="mb-5 font-sora text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">What robots.txt Cannot Do</h2>
                 <ul className="space-y-3 leading-relaxed text-ink-700">
-                  <li><strong className="text-ink-900">It does not block anything by force.</strong> It asks politely. Firewalls and CDN bot settings, such as Cloudflare&apos;s, can block AI crawlers even when robots.txt allows them, and this checker cannot see those from outside.</li>
+                  <li><strong className="text-ink-900">It does not block anything by force.</strong> It asks politely. Firewalls and CDN bot settings, such as Cloudflare&apos;s, can block AI crawlers even when robots.txt allows them, and this checker cannot see those from outside. Since September 15, 2026, Cloudflare&apos;s Block option for AI training{" "}
+                    <a href="https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers" target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 underline underline-offset-2">also stops Googlebot, Bingbot and Applebot</a>, so your pages can drop out of normal search too.</li>
                   <li><strong className="text-ink-900">It does not remove what was already collected.</strong> A new Disallow only affects future crawling.</li>
                   <li><strong className="text-ink-900">Some fetchers may skip it.</strong> OpenAI, Perplexity and Meta say their fetchers that act for a person may not follow robots.txt.</li>
                 </ul>

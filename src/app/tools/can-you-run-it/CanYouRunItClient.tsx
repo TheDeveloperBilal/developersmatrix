@@ -325,7 +325,8 @@ export default function CanYouRunItClient() {
       .filter((g) => {
         if (q && !g.name.toLowerCase().includes(q) && !(g.searchName || '').toLowerCase().includes(q) && !g.genre.some((x) => x.toLowerCase().includes(q))) return false;
         if (filter === 'popular') return (g.popularity ?? 0) >= 90;
-        if (filter === 'new') return /2025|2026/.test(g.releaseDate);
+        // This year's and last year's releases, so the filter needs no yearly edit.
+        if (filter === 'new') return Number(g.releaseDate.match(/\d{4}/)?.[0] ?? 0) >= new Date().getFullYear() - 1;
         return true;
       })
       .sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0));
@@ -470,7 +471,7 @@ export default function CanYouRunItClient() {
                     : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200',
                 ].join(' ')}
               >
-                {f === 'all' ? 'All' : f === 'popular' ? 'Popular' : 'Since 2025'}
+                {f === 'all' ? 'All' : f === 'popular' ? 'Popular' : 'Recent'}
               </button>
             ))}
           </div>

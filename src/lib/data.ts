@@ -181,7 +181,7 @@ export const categories: Category[] = [
 
 export const tickerItems = [
   { tag: "TOOL", label: "Website Audit", href: "/tools/website-audit" },
-  { tag: "TREND", label: "AI Agents in 2026", href: "/trends" },
+  { tag: "TREND", label: "AI Agents for 2027", href: "/trends" },
   { tag: "TOOL", label: "Resume Builder", href: "/tools/ai-resume-builder" },
   { tag: "GUIDE", label: "Technical Interview Prep", href: "/blog/technical-interview-prep-2026" },
   { tag: "TOOL", label: "Interview Simulator", href: "/tools/ai-interview-simulator" },

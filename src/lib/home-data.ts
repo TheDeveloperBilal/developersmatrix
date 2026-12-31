@@ -193,7 +193,7 @@ export type TrendCard = {
 export const featuredTrendPicks: { slug: string; summary: string; related?: { label: string; href: string } }[] = [
   {
     slug: "ai-side-hustles-make-money-2026",
-    summary: "AI side hustles that pay in 2026, what each one involves and how to start without big upfront costs.",
+    summary: "15 AI side hustles for 2027, how each one gets paid, and what surveys say about real income.",
     related: { label: "AI Prompt Library", href: "/tools/ai-prompt-library" },
   },
   {
@@ -202,17 +202,17 @@ export const featuredTrendPicks: { slug: string; summary: string; related?: { la
   },
   {
     slug: "ai-coding-assistants-comparison-2026",
-    summary: "GitHub Copilot, Cursor, Claude and ChatGPT compared for everyday development work.",
+    summary: "GitHub Copilot, Claude Code, Codex and Cursor compared on price, limits and who owns them now.",
     related: { label: "AI Prompt Library", href: "/tools/ai-prompt-library" },
   },
   {
     slug: "chatgpt-advanced-prompts-2026",
-    summary: "Prompt patterns that get more useful answers from ChatGPT, with examples you can adapt.",
+    summary: "What still works with newer ChatGPT models, what to stop doing, and a template you can adapt.",
     related: { label: "AI Prompt Library", href: "/tools/ai-prompt-library" },
   },
   {
     slug: "ai-cybersecurity-threats-protection-2026",
-    summary: "The AI driven threats people and businesses face in 2026 and the steps that protect accounts and websites.",
+    summary: "The AI attacks people and small businesses face going into 2027, and the steps that protect accounts and websites.",
     related: { label: "Website Audit", href: "/tools/website-audit" },
   },
 ];
@@ -270,7 +270,7 @@ export const goals: Goal[] = [
       { name: "Salary Estimator", href: "/tools/salary-estimator", icon: TOOL_ICONS["salary-estimator"], note: "Check a salary range" },
     ],
     content: [
-      { label: "Technical interview prep 2026", href: "/blog/technical-interview-prep-2026", type: "Guide" },
+      { label: "Technical interview prep", href: "/blog/technical-interview-prep-2026", type: "Guide" },
       { label: "How to write a cover letter", href: "/blog/how-to-write-cover-letter-2026", type: "Guide" },
     ],
   },
@@ -299,7 +299,7 @@ export const goals: Goal[] = [
     ],
     content: [
       { label: "AI automation business ideas", href: "/blog/ai-automation-business-ideas-2026", type: "Guide" },
-      { label: "AI side hustles in 2026", href: "/trends/ai-side-hustles-make-money-2026", type: "Trend" },
+      { label: "AI side hustles for 2027", href: "/trends/ai-side-hustles-make-money-2026", type: "Trend" },
     ],
   },
   {
@@ -358,6 +358,9 @@ export type UpdateItem = {
 
 // A real, dated log of changes. Newest guides are added from the blog on the server.
 export const toolUpdates: UpdateItem[] = [
+  { kind: "Updated", title: "GTA 6 hub: PC version, online mode and the latest patch, with every source linked", meta: "Guide · Gaming", href: "/gta-6", date: "2026-12-31" },
+  { kind: "Updated", title: "Can You Run It: Windows specs compared with the publishers again, plus Mac and Linux specs for several games", meta: "Tool · Gaming", href: "/tools/can-you-run-it", date: "2026-12-31" },
+  { kind: "Updated", title: "Five trend reports rechecked and updated for 2027", meta: "Trend · Reports", href: "/trends", date: "2026-12-31" },
   { kind: "Updated", title: "Can You Run It: 36 game pages now show which graphics cards meet the spec", meta: "Tool · Gaming", href: "/tools/can-you-run-it", date: "2026-12-24" },
   { kind: "Updated", title: "Resume, Cover Letter and Interview pages rebuilt around worked examples", meta: "Tool · Career", href: "/tools/ai-resume-builder", date: "2026-12-24" },
   { kind: "Updated", title: "GTA 6 hub: Take-Two launch sales, Rockstar patch notes and the PC takedown notices", meta: "Guide · Gaming", href: "/gta-6", date: "2026-12-18" },

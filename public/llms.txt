@@ -16,7 +16,7 @@ This file is a short list of our main pages for anyone, or any program, that pre
 
 - [Website Audit](https://developersmatrix.com/tools/website-audit): over 70 checks across SEO, speed, security, content, accessibility and mobile, with a list of what to fix first.
 - [AI Crawler Checker](https://developersmatrix.com/tools/ai-crawler-checker): shows which AI crawlers a site's robots.txt allows or blocks, and the rule that decides it.
-- [Small Business Website Statistics 2026](https://developersmatrix.com/blog/small-business-website-statistics-2026): original data from 255 audited sites.
+- [Small Business Website Statistics 2026](https://developersmatrix.com/blog/small-business-website-statistics-2026): original data from 255 addresses checked and 167 sites audited.
 - [Website Audit Checklist](https://developersmatrix.com/blog/website-audit-checklist-2026): 47 checks in order of importance.
 - [Website Code Audit](https://developersmatrix.com/blog/website-code-audit-guide): 10 checks with the commands to run.
 - [ChatGPT vs Google AI Overviews](https://developersmatrix.com/blog/chatgpt-vs-google-ai-overview-seo-2026): what the traffic studies say about where to spend SEO time.
@@ -28,8 +28,8 @@ This file is a short list of our main pages for anyone, or any program, that pre
 - [Interview Simulator](https://developersmatrix.com/tools/ai-interview-simulator): 101 questions with a score and a model answer.
 - [Salary Estimator](https://developersmatrix.com/tools/salary-estimator): official US pay data by job and city.
 - [ATS Resume Format for Software Engineers](https://developersmatrix.com/blog/ats-resume-guide-2026)
-- [How to Write a Cover Letter in 2026](https://developersmatrix.com/blog/how-to-write-cover-letter-2026)
-- [How to Prepare for Tech Interviews in 2026](https://developersmatrix.com/blog/technical-interview-prep-2026)
+- [How to Write a Cover Letter in 2027](https://developersmatrix.com/blog/how-to-write-cover-letter-2026)
+- [How to Prepare for a Technical Interview in 2027](https://developersmatrix.com/blog/technical-interview-prep-2026)
 
 ## More
 

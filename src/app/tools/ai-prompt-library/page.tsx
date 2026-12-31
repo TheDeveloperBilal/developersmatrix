@@ -147,7 +147,7 @@ export default function AIPromptLibraryPage() {
 
               <section className="mb-12">
                 <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white mb-6">
-                  Why Prompt Quality Determines Your AI Results in 2026
+                  Why Prompt Quality Determines Your AI Results
                 </h2>
                 <div className="prose dark:prose-invert max-w-none text-zinc-700 dark:text-zinc-300 space-y-4">
                   <p className="text-lg leading-relaxed">
@@ -327,8 +327,8 @@ export default function AIPromptLibraryPage() {
                   <h3 className="font-semibold text-zinc-900 dark:text-white mb-4">Related Resources</h3>
                   <ul className="space-y-3 text-sm">
                     {[
-                      ["/trends/chatgpt-advanced-prompts-2026", "ChatGPT Advanced Prompts 2026"],
-                      ["/blog/ai-tools-developers-2026", "AI Tools for Developers 2026"],
+                      ["/trends/chatgpt-advanced-prompts-2026", "Advanced ChatGPT Prompts"],
+                      ["/blog/ai-tools-developers-2026", "AI Tools for Developers 2027"],
                       ["/trends/ai-coding-assistants-comparison-2026", "AI Coding Assistants Compared"],
                       ["/tools/startup-idea-generator", "Startup Idea Generator"],
                       ["/tools/ai-content-detector", "AI Content Detector"],

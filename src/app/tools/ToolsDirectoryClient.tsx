@@ -129,7 +129,7 @@ export default function ToolsDirectoryClient({
               Free tool directory
             </p>
             <h1 className="mt-3 font-sora text-4xl font-bold tracking-tight text-ink-950 dark:text-white sm:text-6xl">
-              AI Powered <span className="text-brand-700 dark:text-brand-300">Tools</span>
+              Free Online <span className="text-brand-700 dark:text-brand-300">Tools</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600 dark:text-ink-300">
               Free tools for your career, your website, your money and your day. Most run entirely in your browser, and none of them asks you to sign up.

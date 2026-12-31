@@ -364,7 +364,7 @@ export default function AiCrawlerCheckerClient() {
 
             {check.cdn === "Cloudflare" && (
               <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[0.8125rem] leading-relaxed text-amber-900">
-                This site runs through Cloudflare, which can block AI crawlers at its firewall even when robots.txt lets them in. If AI search traffic matters to you, check the bot settings in your Cloudflare dashboard. We can only see robots.txt from outside.
+                This site runs through Cloudflare, which can block crawlers at its firewall even when robots.txt lets them in. Check the AI bot settings in your Cloudflare dashboard. Since September 15, 2026, choosing Block for AI training also stops Googlebot, Bingbot and Applebot, search included. Disallow AI Training still lets them in for search. We can only see robots.txt from outside.
               </p>
             )}
             {check.robots.truncated && (

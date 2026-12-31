@@ -3,12 +3,6 @@
 // form, the order email and the customer's receipt all read from this block,
 // so changing a number here changes it everywhere.
 //
-// How these were set:
-//   Sept 2026: $199 / $499 / $249 a month, priced against the market.
-//   Oct 2026: lowered by the owner to $9.99 / $49 / $15 a month so the first
-//   clients can try the service while the site has no reviews or case studies.
-//   Revisit once there are published results to point at.
-//
 // Payment is taken by PayPal link, sent by email after the scope is confirmed.
 // There is no payment form on the site.
 // ---------------------------------------------------------------------------

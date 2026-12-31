@@ -135,14 +135,14 @@ export default function FeaturedGrid() {
                   </span>
                 </div>
                 <h3 className="mt-4 font-sora text-xl font-bold leading-snug tracking-tight text-ink-950 transition-colors group-hover:text-brand-700">
-                  GTA 6 is out: reviews, performance and what about PC?
+                  GTA 6: is it on PC, is it online, and what is the latest patch?
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-500">
-                  GTA 6 came out on November 19, 2026 on PS5 and Xbox Series X|S, with a 99 on Metacritic and $3.79 billion in day one sales by Take-Two&rsquo;s estimate. Rockstar still has not announced a PC version or PC specs.
+                  GTA 6 is out on PS5 and Xbox Series X|S and won Game of the Year in December. Rockstar has not announced a PC version or an online mode. The latest patch is from December 8, 2026.
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-xs font-medium text-ink-500 dark:text-ink-400">Hub updated Dec 18, 2026</span>
+                <span className="text-xs font-medium text-ink-500 dark:text-ink-400">Hub updated Dec 31, 2026</span>
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
                   Open the hub <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>

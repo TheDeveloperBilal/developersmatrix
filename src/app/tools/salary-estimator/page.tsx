@@ -89,7 +89,7 @@ export default function SalaryEstimatorPage() {
               <span className="text-zinc-700 dark:text-zinc-300">Salary Estimator</span>
             </nav>
             <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
-              Free Salary Estimator 2026
+              Free Salary Estimator
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
               See what {JOB_COUNT} tech, data, design, marketing and business jobs really pay in any US state or metro area. Every number comes from the official U.S. Bureau of Labor Statistics wage survey, not from guesses or job ads.
@@ -331,7 +331,7 @@ export default function SalaryEstimatorPage() {
                   <h3 className="mb-4 font-semibold text-zinc-900 dark:text-white">Related Resources</h3>
                   <ul className="space-y-3 text-sm">
                     {[
-                      ["/blog/technical-interview-prep-2026", "Technical Interview Prep 2026"],
+                      ["/blog/technical-interview-prep-2026", "Technical Interview Prep"],
                       ["/blog/how-to-write-cover-letter-2026", "How to Write a Cover Letter"],
                       ["/tools/ai-interview-simulator", "Interview Simulator"],
                       ["/tools/ai-resume-builder", "AI Resume Builder"],

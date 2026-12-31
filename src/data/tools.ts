@@ -7,7 +7,7 @@ const resumeBuilderFaqs: FAQ[] = [
   },
   {
     question: "Is this resume builder suitable for all industries?",
-    answer: "It works for any role, and it is tuned for tech: the skills matching knows around 150 tech, product, data and marketing skills, and the check rules (a verb first, a result with a number, one idea per line) apply to every industry."
+    answer: "It works for any role, and it is tuned for tech: the skills matching knows more than 200 tech, product, data and marketing skills, and the check rules (a verb first, a result with a number, one idea per line) apply to every industry."
   },
   {
     question: "Can I customize the generated resume?",

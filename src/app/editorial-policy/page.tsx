@@ -13,6 +13,17 @@ export const metadata: Metadata = generatePageMetadata({
 
 // Real corrections only, newest first. Add one whenever a published fact is fixed.
 const corrections = [
+  ["December 2026", "AI automation agency pricing guide: removed every price range we could not trace to a source, including hourly rates, retainers and agency income. It now lists prices that named agencies and marketplaces publish."],
+  ["December 2026", "AI automation business ideas guide: removed prices, profit projections and market figures that had no source we could check."],
+  ["December 2026", "Small business website study: the title said we audited 255 sites. We checked 255 addresses and audited the 167 working sites, and the title now says so. No number in the study changed. We also added a line saying that we sell website audits."],
+  ["December 2026", "Website audit checklist: corrected advice on redirects, deleted pages, paging tags and schema markup against Google's documentation, and removed file size and speed savings we could not source."],
+  ["December 2026", "Website Audit page: replaced out of date Ahrefs and Semrush prices, and an unsourced price range for agency audits, with figures from their pricing pages and a published survey."],
+  ["December 2026", "AI coding assistants comparison: corrected the prices of the larger Claude and ChatGPT plans."],
+  ["December 2026", "AI agent examples article: removed ChatGPT agent, which OpenAI has withdrawn, and added a documented example from Danfoss."],
+  ["December 2026", "TikTok algorithm report: we had said the US version was still to be retrained. TikTok told US lawmakers on 15 December 2026 that it has already been rebuilt."],
+  ["December 2026", "GTA 6 pages and Can You Run It: Red Dead Redemption 2 reached PC just over twelve months after consoles. We had said thirteen."],
+  ["December 2026", "AI cybersecurity threat report: one in five organizations reported a security incident involving an AI system. We had called these breaches."],
+  ["December 2026", "Tools page: changed the headline from AI Powered Tools to Free Online Tools, because no AI model runs behind them."],
   ["December 2026", "AI side hustles report: removed claims about who earns the most and how long it takes to go full time, because we had no source for them."],
   ["December 2026", "AI tools for developers article: rewritten. The old version quoted a survey and future satisfaction scores that we could not trace to any source. The new one uses published surveys and prices we checked on 24 December 2026."],
   ["December 2026", "Resume Builder, Cover Letter Generator and Interview Simulator pages: removed claims that they were the best of their kind, that hiring software rejects most resumes, and that practice sessions improve results by a set amount. The pages now say plainly that these tools follow fixed rules and use no AI model."],

@@ -15,8 +15,8 @@ import { gamesDatabase, isGameIndexable } from '@/data/games-database';
 // lastmod changes after a production deploy.
 // ---------------------------------------------------------------------------
 const PAGE_DATES: Record<string, string> = {
-  // 24 Dec 2026: new headline, intro and first question.
-  '/': '2026-12-24',
+  // 31 Dec 2026: GTA 6 card and the report summaries rewritten, three new entries in the update log.
+  '/': '2026-12-31',
   '/about': '2026-10-09',
   '/connect': '2026-12-24',
   '/contact': '2026-10-13',
@@ -24,15 +24,18 @@ const PAGE_DATES: Record<string, string> = {
   '/cookies': '2026-12-24',
   '/privacy': '2026-12-24',
   '/terms': '2026-12-24',
-  // 18 Dec 2026: launch sales, patch notes and the PC takedown notices added.
-  '/gta-6': '2026-12-18',
-  '/trends': '2026-12-11',
+  // 31 Dec 2026: rebuilt around PC, online and the latest patch.
+  '/gta-6': '2026-12-31',
+  // 31 Dec 2026: all five listed reports have new titles and summaries.
+  '/trends': '2026-12-31',
   '/tools': '2026-12-01',
   '/services/website-audit': '2026-11-23',
-  '/editorial-policy': '2026-12-24',
+  // 31 Dec 2026: new entries in the corrections list.
+  '/editorial-policy': '2026-12-31',
   '/how-we-test-tools': '2026-12-01',
 
-  '/tools/website-audit': '2026-12-01',
+  // 31 Dec 2026: tool prices checked again, January 2027 core update and AI search settings added.
+  '/tools/website-audit': '2026-12-31',
   '/tools/ai-content-detector': '2026-12-01',
   '/tools/ai-resume-builder': '2026-12-24',
   '/tools/ai-cover-letter-generator': '2026-12-24',
@@ -44,19 +47,37 @@ const PAGE_DATES: Record<string, string> = {
   '/tools/startup-idea-generator': '2026-12-01',
   '/tools/ai-email-assistant': '2026-12-01',
   '/tools/ai-prompt-library': '2026-12-01',
-  '/tools/can-you-run-it': '2026-12-24',
+  // 31 Dec 2026: new sections on current game specs and upgrading in early 2027.
+  '/tools/can-you-run-it': '2026-12-31',
   '/tools/bottleneck-calculator': '2026-12-01',
   '/tools/fps-calculator': '2026-12-01',
-  '/tools/ai-crawler-checker': '2026-12-01',
+  // 31 Dec 2026: Cloudflare's new block setting and what it does to Googlebot.
+  '/tools/ai-crawler-checker': '2026-12-31',
 };
 
 // Every /tools/can-you-run-it/[game] page shares one template and one data file.
 // 24 Dec 2026: every game page lists the graphics cards that pass, has the checker
 // built in, and lost the questions that were the same on every page.
 const GAME_PAGES_DATE = '2026-12-24';
-// Game pages with their own date, because they were not part of that change.
+// Game pages whose own facts changed after that. A new "checked" date alone does not count.
 const GAME_DATES: Record<string, string> = {
-  'gta-6': '2026-12-18',
+  'gta-6': '2026-12-31',
+  // Storage went up on Steam.
+  'path-of-exile-2': '2026-12-31',
+  'crimson-desert': '2026-12-31',
+  // Storage figure published for the first time.
+  'phantom-blade-zero': '2026-12-31',
+  // Mac or Linux specs added.
+  'football-manager-27': '2026-12-31',
+  'cyberpunk-2077': '2026-12-31',
+  'baldurs-gate-3': '2026-12-31',
+  'hollow-knight-silksong': '2026-12-31',
+  'counter-strike-2': '2026-12-31',
+  'fortnite': '2026-12-31',
+  // Anti cheat rules and the PS5 date.
+  'valorant': '2026-12-31',
+  'apex-legends': '2026-12-31',
+  'forza-horizon-6': '2026-12-31',
 };
 
 // Used only if a page is added without a date above, so it never gets a fake "today".
