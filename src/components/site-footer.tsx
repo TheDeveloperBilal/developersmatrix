@@ -22,6 +22,7 @@ const columns = [
       { name: "Can You Run It?", href: "/tools/can-you-run-it" },
       { name: "FPS Calculator", href: "/tools/fps-calculator" },
       { name: "Bottleneck Calculator", href: "/tools/bottleneck-calculator" },
+      { name: "2027 Windows 11 Games", href: "/windows-11-games" },
       { name: "GTA 6 hub", href: "/gta-6" },
     ],
   },

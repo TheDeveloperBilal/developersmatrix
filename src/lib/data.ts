@@ -1,4 +1,5 @@
 import {
+  AppWindow,
   Briefcase,
   Bot,
   Globe,
@@ -41,6 +42,14 @@ export const featuredTools: Tool[] = [
     description:
       "Find out whether your processor or your graphics card is holding the other one back.",
     icon: TOOL_ICONS["bottleneck-calculator"],
+  },
+  {
+    name: "2027 Windows 11 Games",
+    href: "/windows-11-games",
+    description:
+      "See which new PC games need Windows 11 and what else could stop your PC.",
+    icon: AppWindow,
+    badge: "NEW",
   },
   {
     name: "Website Audit",
