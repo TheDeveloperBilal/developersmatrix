@@ -2,7 +2,7 @@ import { SiteConfig } from '@/types';
 
 export const siteConfig: SiteConfig = {
   name: 'Developers Matrix',
-  description: 'Free tools, trend reports and practical guides for developers, creators and professionals building better careers and businesses. No signup needed.',
+  description: 'Free PC game checker that compares your parts with the specs each publisher lists, plus website audits and other free tools. No signup needed.',
   url: 'https://developersmatrix.com',
   ogImage: 'https://developersmatrix.com/og-image.png',
   links: {

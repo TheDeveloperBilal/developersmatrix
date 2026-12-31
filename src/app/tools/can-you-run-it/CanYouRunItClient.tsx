@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   ChevronDown,
   Cpu,
   HardDrive,
@@ -13,13 +12,12 @@ import {
   MonitorPlay,
   Search,
   TriangleAlert,
-  X,
 } from 'lucide-react';
 import { gamesDatabase, type Game } from '@/data/games-database';
-import { CPUS, GPUS, matchHardware, suggestHardware, type HardwareItem, type HardwareKind } from '@/lib/hardware/catalogue';
+import { HardwarePicker } from '@/components/tools/hardware-picker';
+import { CPUS, GPUS, matchHardware } from '@/lib/hardware/catalogue';
+import type { Status } from '@/lib/hardware/check';
 import { FPS_GAME_IDS } from '@/lib/hardware/game-ids';
-
-type Status = 'excellent' | 'good' | 'pass' | 'fail';
 
 interface CheckResult {
   game: { id: string; name: string };
@@ -100,159 +98,6 @@ function monogram(name: string) {
 function yearOf(date: string) {
   const m = date.match(/\d{4}/);
   return m ? m[0] : date;
-}
-
-/* ------------------------------------------------------------------ */
-/* Hardware picker: a combobox limited to the hardware catalogue, so   */
-/* the checker can only ever score parts it actually knows.            */
-/* ------------------------------------------------------------------ */
-
-function HardwarePicker({
-  kind,
-  label,
-  icon,
-  value,
-  onChange,
-  serverError,
-}: {
-  kind: HardwareKind;
-  label: string;
-  icon: React.ReactNode;
-  value: string;
-  onChange: (value: string) => void;
-  serverError?: string;
-}) {
-  const id = useId();
-  const listId = `${id}-list`;
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
-  const [touched, setTouched] = useState(false);
-
-  const matched = useMemo(() => matchHardware(value, kind), [value, kind]);
-  // Six suggestions fit without the list needing its own scrollbar.
-  const options = useMemo(() => suggestHardware(value, kind, 6), [value, kind]);
-  const showList = open && value.trim().length > 0 && options.length > 0 && matched?.name !== value;
-  const invalid = touched && value.trim().length > 0 && !matched;
-
-  const choose = (item: HardwareItem) => {
-    onChange(item.name);
-    setOpen(false);
-    setTouched(true);
-  };
-
-  return (
-    <div className="relative">
-      <label htmlFor={id} className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200">
-        <span className="text-slate-400 dark:text-slate-500" aria-hidden="true">{icon}</span>
-        {label}
-      </label>
-      <div
-        className={[
-          'flex items-center rounded-xl border bg-white/80 px-3.5 transition-colors dark:bg-slate-950/40',
-          invalid || serverError
-            ? 'border-rose-400/70 ring-4 ring-rose-500/10'
-            : matched
-            ? 'border-emerald-500/40'
-            : 'border-slate-900/10 focus-within:border-slate-900/30 focus-within:ring-4 focus-within:ring-slate-900/5 dark:border-white/10 dark:focus-within:border-white/25 dark:focus-within:ring-white/5',
-        ].join(' ')}
-      >
-        <input
-          id={id}
-          role="combobox"
-          aria-expanded={showList}
-          aria-controls={listId}
-          aria-autocomplete="list"
-          aria-invalid={invalid || !!serverError}
-          autoComplete="off"
-          spellCheck={false}
-          placeholder={kind === 'cpu' ? 'Start typing, e.g. Ryzen 5 5600X' : 'Start typing, e.g. RTX 3060'}
-          value={value}
-          onChange={(e) => {
-            onChange(e.target.value);
-            setOpen(true);
-            setActive(0);
-          }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => {
-            setTouched(true);
-            // Delay so a click on an option registers before the list closes.
-            setTimeout(() => setOpen(false), 120);
-          }}
-          onKeyDown={(e) => {
-            if (!showList) return;
-            if (e.key === 'ArrowDown') {
-              e.preventDefault();
-              setActive((a) => Math.min(a + 1, options.length - 1));
-            } else if (e.key === 'ArrowUp') {
-              e.preventDefault();
-              setActive((a) => Math.max(a - 1, 0));
-            } else if (e.key === 'Enter') {
-              e.preventDefault();
-              choose(options[active]);
-            } else if (e.key === 'Escape') {
-              setOpen(false);
-            }
-          }}
-          className="h-12 w-full bg-transparent font-mono text-[13.5px] text-slate-900 outline-none placeholder:font-sans placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500"
-        />
-        {matched && (
-          <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label="Recognised" />
-        )}
-        {value && !matched && (
-          <button
-            type="button"
-            onClick={() => onChange('')}
-            className="rounded-md p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-            aria-label={`Clear ${label}`}
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
-      </div>
-
-      {showList && (
-        <ul
-          id={listId}
-          role="listbox"
-          className="absolute z-30 mt-2 w-full rounded-2xl border border-slate-900/10 bg-white/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
-        >
-          {options.map((item, i) => (
-            <li
-              key={item.name}
-              role="option"
-              aria-selected={i === active}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => choose(item)}
-              onMouseEnter={() => setActive(i)}
-              className={[
-                'flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm',
-                i === active ? 'bg-slate-900/[0.05] dark:bg-white/[0.06]' : '',
-              ].join(' ')}
-            >
-              <span className="font-mono text-[13px] text-slate-900 dark:text-slate-100">{item.name}</span>
-              {item.integrated && (
-                <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">Integrated</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <p className="mt-1.5 min-h-[1.25rem] text-xs" aria-live="polite">
-        {serverError ? (
-          <span className="text-rose-600 dark:text-rose-400">{serverError}</span>
-        ) : invalid ? (
-          <span className="text-rose-600 dark:text-rose-400">
-            Not recognised. Pick your exact model from the list.
-          </span>
-        ) : matched && matched.name !== value ? (
-          <span className="text-slate-500 dark:text-slate-400">
-            Matched to <span className="font-mono text-slate-700 dark:text-slate-300">{matched.name}</span>
-          </span>
-        ) : null}
-      </p>
-    </div>
-  );
 }
 
 /* ------------------------------------------------------------------ */
