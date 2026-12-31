@@ -203,6 +203,7 @@ export default function CanYouRunItPage() {
                   <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-3">Related resources</h3>
                   <div className="flex flex-wrap gap-2 text-sm">
                     {[
+                      ["/windows-11-games", "2027 games that need Windows 11"],
                       ["/tools/fps-calculator", "FPS Calculator"],
                       ["/tools/bottleneck-calculator", "Bottleneck Calculator"],
                       ["/tools/can-you-run-it/gta-6", "GTA 6 PC requirements"],
@@ -249,6 +250,9 @@ export default function CanYouRunItPage() {
                   </p>
                   <p>
                     Storage is the requirement people skip. Games stream textures and world data off the drive while you play, so a mechanical hard disk can cause stuttering and texture pop in even when every other component is comfortably above spec. If you are running a hard drive, replace it first, because it is usually the change you feel most.
+                  </p>
+                  <p>
+                    Windows is the line this checker does not score. Several big 2027 releases list Windows 11 as the minimum, so if you are still on Windows 10, look at <a href="/windows-11-games" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">which 2027 PC games need Windows 11</a> before you buy.
                   </p>
                   <p>
                     The score tells you whether a game will run. To see how well, the <a href="/tools/fps-calculator" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">FPS Calculator</a> estimates your average frame rate and 1% low at 1080p, 1440p and 4K for your exact processor and graphics card. It is built on Tom&rsquo;s Hardware benchmark results, with separate figures for ten popular games such as Fortnite, Cyberpunk 2077 and GTA 5 Enhanced.

@@ -4,6 +4,7 @@ import { tools } from '@/data/tools';
 import { getIndexableTrends } from '@/data/trends-data';
 import { siteConfig } from '@/data/config';
 import { gamesDatabase, isGameIndexable } from '@/data/games-database';
+import { PAGE_PATH as WINDOWS_11_GAMES, UPDATED_ON as WINDOWS_11_GAMES_DATE } from '@/data/windows-11-games';
 
 // ---------------------------------------------------------------------------
 // Last meaningful content update for every page that has no date of its own.
@@ -120,6 +121,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/contact`, lastModified: dateFor('/contact'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/cookies`, lastModified: dateFor('/cookies'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/gta-6`, lastModified: dateFor('/gta-6'), changeFrequency: 'daily', priority: 0.9 },
+    // Its date lives with its data, so a changed listing moves page, schema and sitemap together.
+    { url: `${baseUrl}${WINDOWS_11_GAMES}`, lastModified: new Date(WINDOWS_11_GAMES_DATE), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/trends`, lastModified: dateFor('/trends'), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/tools`, lastModified: dateFor('/tools'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/privacy`, lastModified: dateFor('/privacy'), changeFrequency: 'yearly', priority: 0.3 },

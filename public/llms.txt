@@ -7,6 +7,7 @@ This file is a short list of our main pages for anyone, or any program, that pre
 ## PC gaming
 
 - [Can You Run It](https://developersmatrix.com/tools/can-you-run-it): compares a PC with the minimum and recommended specs each publisher released. Every game page links to its official source and lists which graphics cards pass.
+- [2027 PC Games That Need Windows 11](https://developersmatrix.com/windows-11-games): every tracked 2027 PC game with the Windows version, storage and memory on its Steam page, a dated change log and a CSV.
 - [FPS Calculator](https://developersmatrix.com/tools/fps-calculator): estimates average frame rate at 1080p, 1440p and 4K from Tom's Hardware benchmark results.
 - [Bottleneck Calculator](https://developersmatrix.com/tools/bottleneck-calculator): shows whether a processor holds back a graphics card at each resolution.
 - [GTA 6 PC requirements](https://developersmatrix.com/tools/can-you-run-it/gta-6): what Rockstar has and has not published.
