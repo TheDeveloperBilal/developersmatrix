@@ -26,7 +26,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} - Free AI Tools & Career Hub`,
+    default: `${siteConfig.name}: PC Game Checker and Free Tools`,
     template: `%s | ${siteConfig.name}`
   },
   description: siteConfig.description,

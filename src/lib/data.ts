@@ -17,71 +17,41 @@ export type Tool = {
   badge?: "POPULAR" | "NEW";
 };
 
+// PC game tools first, because games are what the site is about. A new game
+// page joins this list.
 export const featuredTools: Tool[] = [
+  {
+    name: "Can You Run It",
+    href: "/tools/can-you-run-it",
+    description:
+      "Check your PC against the specs each publisher lists, and see which graphics cards pass.",
+    icon: TOOL_ICONS["can-you-run-it"],
+    badge: "POPULAR",
+  },
+  {
+    name: "FPS Calculator",
+    href: "/tools/fps-calculator",
+    description:
+      "See how many frames per second your processor and graphics card should get at 1080p, 1440p and 4K.",
+    icon: TOOL_ICONS["fps-calculator"],
+  },
+  {
+    name: "Bottleneck Calculator",
+    href: "/tools/bottleneck-calculator",
+    description:
+      "Find out whether your processor or your graphics card is holding the other one back.",
+    icon: TOOL_ICONS["bottleneck-calculator"],
+  },
   {
     name: "Website Audit",
     href: "/tools/website-audit",
     description:
       "Run a full health check on any website. SEO, speed, security, mobile UX and content quality scored in seconds.",
     icon: TOOL_ICONS["website-audit"],
-    badge: "POPULAR",
-  },
-  {
-    name: "AI Resume Builder",
-    href: "/tools/ai-resume-builder",
-    description:
-      "Create an ATS friendly resume in minutes. Built for developers, designers and every modern role.",
-    icon: TOOL_ICONS["ai-resume-builder"],
-    badge: "POPULAR",
-  },
-  {
-    name: "AI Content Detector",
-    href: "/tools/ai-content-detector",
-    description:
-      "Check whether text reads as human or machine written, with a detailed breakdown you can act on.",
-    icon: TOOL_ICONS["ai-content-detector"],
-    badge: "NEW",
-  },
-  {
-    name: "Interview Simulator",
-    href: "/tools/ai-interview-simulator",
-    description:
-      "Practice behavioral, technical and system design questions with instant scored feedback.",
-    icon: TOOL_ICONS["ai-interview-simulator"],
   },
 ];
 
 export const moreTools: Tool[] = [
-  {
-    name: "Cover Letter Generator",
-    href: "/tools/ai-cover-letter-generator",
-    description: "Matched to the exact job posting.",
-    icon: TOOL_ICONS["ai-cover-letter-generator"],
-  },
-  {
-    name: "Budget Planner",
-    href: "/tools/budget-planner",
-    description: "Monthly budget with savings goals.",
-    icon: TOOL_ICONS["budget-planner"],
-  },
-  {
-    name: "Can You Run It",
-    href: "/tools/can-you-run-it",
-    description: "Check PC game requirements.",
-    icon: TOOL_ICONS["can-you-run-it"],
-  },
-  {
-    name: "Bottleneck Calculator",
-    href: "/tools/bottleneck-calculator",
-    description: "See if your CPU holds back your GPU.",
-    icon: TOOL_ICONS["bottleneck-calculator"],
-  },
-  {
-    name: "FPS Calculator",
-    href: "/tools/fps-calculator",
-    description: "See how many FPS your PC will get.",
-    icon: TOOL_ICONS["fps-calculator"],
-  },
   {
     name: "AI Crawler Checker",
     href: "/tools/ai-crawler-checker",
@@ -89,16 +59,52 @@ export const moreTools: Tool[] = [
     icon: TOOL_ICONS["ai-crawler-checker"],
   },
   {
-    name: "Startup Idea Generator",
-    href: "/tools/startup-idea-generator",
-    description: "Business ideas matched to your skills.",
-    icon: TOOL_ICONS["startup-idea-generator"],
+    name: "AI Content Detector",
+    href: "/tools/ai-content-detector",
+    description: "Check if text reads as human or machine written.",
+    icon: TOOL_ICONS["ai-content-detector"],
+  },
+  {
+    name: "AI Resume Builder",
+    href: "/tools/ai-resume-builder",
+    description: "A resume with a check on every line.",
+    icon: TOOL_ICONS["ai-resume-builder"],
+  },
+  {
+    name: "Interview Simulator",
+    href: "/tools/ai-interview-simulator",
+    description: "Practice questions with instant feedback.",
+    icon: TOOL_ICONS["ai-interview-simulator"],
+  },
+  {
+    name: "Cover Letter Generator",
+    href: "/tools/ai-cover-letter-generator",
+    description: "Matched to the exact job posting.",
+    icon: TOOL_ICONS["ai-cover-letter-generator"],
+  },
+  {
+    name: "Salary Estimator",
+    href: "/tools/salary-estimator",
+    description: "Official pay ranges by job and location.",
+    icon: TOOL_ICONS["salary-estimator"],
   },
   {
     name: "AI Prompt Library",
     href: "/tools/ai-prompt-library",
     description: "64 ready to use AI prompts.",
     icon: TOOL_ICONS["ai-prompt-library"],
+  },
+  {
+    name: "AI Email Assistant",
+    href: "/tools/ai-email-assistant",
+    description: "Email templates and a draft checker.",
+    icon: TOOL_ICONS["ai-email-assistant"],
+  },
+  {
+    name: "Budget Planner",
+    href: "/tools/budget-planner",
+    description: "Monthly budget with savings goals.",
+    icon: TOOL_ICONS["budget-planner"],
   },
   {
     name: "Habit Tracker",
@@ -113,16 +119,10 @@ export const moreTools: Tool[] = [
     icon: TOOL_ICONS["productivity-planner"],
   },
   {
-    name: "Salary Estimator",
-    href: "/tools/salary-estimator",
-    description: "Official pay ranges by job and location.",
-    icon: TOOL_ICONS["salary-estimator"],
-  },
-  {
-    name: "AI Email Assistant",
-    href: "/tools/ai-email-assistant",
-    description: "Email templates and a draft checker.",
-    icon: TOOL_ICONS["ai-email-assistant"],
+    name: "Startup Idea Generator",
+    href: "/tools/startup-idea-generator",
+    description: "Business ideas matched to your skills.",
+    icon: TOOL_ICONS["startup-idea-generator"],
   },
 ];
 

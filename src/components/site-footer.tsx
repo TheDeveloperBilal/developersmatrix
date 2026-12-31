@@ -13,34 +13,49 @@ function PinterestIcon({ className }: { className?: string }) {
   );
 }
 
+// Every tool is listed here because the header menu only loads its links once
+// someone opens it, so this is where search engines find them on each page.
 const columns = [
   {
-    title: "Tools",
+    title: "PC games",
     links: [
-      { name: "Website Audit", href: "/tools/website-audit" },
-      { name: "AI Crawler Checker", href: "/tools/ai-crawler-checker" },
       { name: "Can You Run It?", href: "/tools/can-you-run-it" },
-      { name: "Bottleneck Calculator", href: "/tools/bottleneck-calculator" },
       { name: "FPS Calculator", href: "/tools/fps-calculator" },
-      { name: "AI Resume Builder", href: "/tools/ai-resume-builder" },
-      { name: "Cover Letter Generator", href: "/tools/ai-cover-letter-generator" },
-      { name: "Interview Simulator", href: "/tools/ai-interview-simulator" },
-      { name: "Budget Planner", href: "/tools/budget-planner" },
-      { name: `All ${TOOLS_LABEL} tools`, href: "/tools" },
+      { name: "Bottleneck Calculator", href: "/tools/bottleneck-calculator" },
+      { name: "GTA 6 hub", href: "/gta-6" },
     ],
   },
   {
-    title: "Content",
+    title: "Websites",
     links: [
-      { name: "Trend Radar", href: "/trends" },
-      { name: "Blog", href: "/blog" },
-      { name: "GTA 6 hub", href: "/gta-6" },
+      { name: "Free Website Audit", href: "/tools/website-audit" },
+      { name: "Audit service and prices", href: "/services/website-audit" },
+      { name: "AI Crawler Checker", href: "/tools/ai-crawler-checker" },
+      { name: "AI Content Detector", href: "/tools/ai-content-detector" },
+    ],
+  },
+  {
+    title: "Other tools",
+    links: [
+      { name: "AI Resume Builder", href: "/tools/ai-resume-builder" },
+      { name: "Cover Letter Generator", href: "/tools/ai-cover-letter-generator" },
+      { name: "Interview Simulator", href: "/tools/ai-interview-simulator" },
+      { name: "Salary Estimator", href: "/tools/salary-estimator" },
+      { name: "AI Prompt Library", href: "/tools/ai-prompt-library" },
+      { name: "AI Email Assistant", href: "/tools/ai-email-assistant" },
+      { name: "Budget Planner", href: "/tools/budget-planner" },
+      { name: "Habit Tracker", href: "/tools/habit-tracker" },
+      { name: "Productivity Planner", href: "/tools/productivity-planner" },
+      { name: "Startup Idea Generator", href: "/tools/startup-idea-generator" },
+      { name: `All ${TOOLS_LABEL} tools`, href: "/tools" },
     ],
   },
   {
     title: "Company",
     links: [
       { name: "About", href: "/about" },
+      { name: "Blog", href: "/blog" },
+      { name: "Trend Radar", href: "/trends" },
       { name: "Editorial Policy", href: "/editorial-policy" },
       { name: "How We Test Tools", href: "/how-we-test-tools" },
       { name: "Connect", href: "/connect" },
@@ -71,8 +86,8 @@ export default function SiteFooter() {
       <div aria-hidden="true" className="absolute -right-56 -bottom-16 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(91,33,182,0.3),transparent)]" />
 
       <div className="shell relative py-14 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] lg:gap-x-10">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Developers Matrix home">
               <Image
                 src="/logo.webp"
@@ -84,8 +99,8 @@ export default function SiteFooter() {
               />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
-              Free AI tools, detailed trend reports and practical guides for developers, creators and
-              professionals building better careers and businesses.
+              Check if a game will run on your PC, with specs taken from the publisher. We audit
+              websites too, and keep a set of free tools that need no account.
             </p>
             <p className="mt-4 text-sm text-white/55">
               Email{" "}

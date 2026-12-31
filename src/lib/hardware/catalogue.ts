@@ -419,5 +419,8 @@ export function suggestHardware(query: string, kind: HardwareKind, limit = 8): H
     if (key.startsWith(q) || bare.startsWith(q)) starts.push(item);
     else if (key.includes(q)) contains.push(item);
   }
-  return [...starts, ...contains].slice(0, limit);
+  // Shortest name first, so "rtx 3060" and Enter picks the RTX 3060 and not the
+  // RTX 3060 Ti above it. Names of equal length keep the catalogue's order.
+  const short = (items: HardwareItem[]) => items.sort((a, b) => normalizeHardware(a.name).length - normalizeHardware(b.name).length);
+  return [...short(starts), ...short(contains)].slice(0, limit);
 }

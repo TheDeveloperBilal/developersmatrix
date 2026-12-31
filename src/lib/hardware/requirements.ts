@@ -1,42 +1,11 @@
-// Reads the hardware named in a publisher's requirement text. The Can You Run It
-// checker uses it to find the part a visitor is compared with, and the game
-// pages use it to sort common parts against the published specs.
+// Sorts common graphics cards against a game's published specs, for the game
+// pages. The scoring itself lives in check.ts. This file loads the frame rate
+// table, so keep it out of anything that runs in the browser.
 
 import type { Game } from '@/data/games-database';
-import { matchAllHardware, matchHardware, type HardwareItem, type HardwareKind } from './catalogue';
+import { matchAllHardware, matchHardware, type HardwareItem } from './catalogue';
+import { requiredPart } from './check';
 import { GPU_RATES } from './frame-rates';
-
-// When a publisher describes the minimum part in words rather than naming one
-// ("4 core processor", "DirectX 11 card with 1 GB"), the requirement is always
-// low end, so it is scored as entry level rather than mid range.
-export const UNKNOWN_REQUIREMENT_SCORE = 10;
-
-/** First number in a requirement line, used for memory ("16 GB RAM"). */
-export function parseRequirement(req: string): number {
-  const match = req.match(/(\d+)/);
-  return match ? parseInt(match[1], 10) : 0;
-}
-
-// Publishers list several parts they treat as equal ("GTX 1060 / RX 580"), and
-// often the parts are not equally fast. Any of them is enough to run the game
-// in the publisher's own words, so the visitor is compared with the slowest
-// listed part. Comparing only with the first part used to fail visitors whose
-// exact processor or graphics card the publisher names.
-// One exception: an Intel Arc card on the same line is often far slower than
-// the NVIDIA and AMD cards next to it, so it only sets the bar for visitors
-// with Intel graphics.
-export function requiredPart(text: string, kind: HardwareKind, yours: HardwareItem): HardwareItem | null {
-  const listed = matchAllHardware(text, kind);
-  if (listed.length === 0) return null;
-  let pool = listed;
-  if (kind === 'gpu') {
-    const intel = listed.filter((part) => part.brand === 'Intel');
-    const others = listed.filter((part) => part.brand !== 'Intel');
-    if (yours.brand === 'Intel' && intel.length > 0) pool = intel;
-    else if (others.length > 0) pool = others;
-  }
-  return pool.reduce((lowest, part) => (part.score < lowest.score ? part : lowest));
-}
 
 // Cards that are common in PCs today, slowest first inside each brand. Game
 // pages sort these against the publisher's spec. Every name must exist in the
