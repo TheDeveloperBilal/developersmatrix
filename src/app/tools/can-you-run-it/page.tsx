@@ -23,19 +23,19 @@ const toolFaqs = [
   },
   {
     question: "How do I check if my PC will run a game before buying?",
-    answer: "Use our free Can You Run It tool above. Enter your CPU, GPU, and RAM, select the game, and get an instant verdict. The tool compares your hardware against official minimum and recommended requirements, shows estimated FPS at different settings, and names the part to upgrade first if you fall short. This saves you from buying games your PC cannot handle and wasting money on unnecessary upgrades."
+    answer: "Use our free Can You Run It tool above. Select the game, add your processor, graphics card, memory and free storage, and you get a verdict straight away. The tool compares your hardware with the official minimum and recommended requirements, gives a likely settings preset and frame rate range, and names the part to upgrade first if you fall short."
   },
   {
     question: "Is the PC Requirements Checker completely free?",
-    answer: "Yes, 100 percent free with no signup required. Check unlimited games against your hardware specs. Unlike premium system requirement tools that charge for detailed analysis, we believe gamers should have access to clear, actionable hardware compatibility information without cost barriers."
+    answer: "Yes. It is free, needs no signup, and you can check as many games as you like."
   },
   {
     question: "How accurate are the hardware requirements?",
-    answer: "Requirements come from the specs the publisher published for each game. For every title you see the minimum requirements, meaning what you need to launch the game at all, and the recommended requirements, meaning what you need for a smooth session at higher settings. The checker then estimates frame rates from your hardware, which tells you more than a plain yes or no."
+    answer: "The requirements are copied from the publisher's own listing, such as its Steam page or support site, and each game page links to it. A few publishers list a minimum only, and the page says so. The frame rate is our own estimate from how your processor and graphics card compare with those specs, so treat it as a rough guide."
   },
   {
     question: "Can I check if my laptop can run a specific game?",
-    answer: "Absolutely. The checker works for both desktop and laptop hardware. Simply enter your CPU, GPU, and RAM specifications. The tool compares them against the game's requirements and gives a clear verdict. The checker rates the desktop version of each graphics card, so on a laptop treat the result as a best case: laptop chips usually run noticeably slower than the desktop cards they share a name with."
+    answer: "Yes. Enter your laptop's processor, graphics card and memory the same way. The checker rates the desktop version of each graphics card, so on a laptop treat the result as a best case: laptop chips usually run noticeably slower than the desktop cards they share a name with."
   },
   {
     question: "What if my PC does not meet the minimum requirements?",
@@ -43,19 +43,19 @@ const toolFaqs = [
   },
   {
     question: "Does this work for console games too?",
-    answer: "The checker is designed for PC hardware. Console games have fixed hardware, so checking requirements is not applicable. Many of the listed games are also on consoles, but the requirements shown are the PC ones. GTA 6 is listed too, and because Rockstar has published no PC specs, the checker points you to GTA V Enhanced as the closest real target instead of inventing a score."
+    answer: "No, it only checks PCs. Every console of the same model has the same parts, so there is nothing to compare. Many of the listed games are also on consoles, but the requirements shown are the PC ones. GTA 6 is listed too, and because Rockstar has published no PC specs, the checker points you to GTA V Enhanced as the closest real target instead of inventing a score."
   },
   {
     question: "How often is the game database updated?",
-    answer: "The database is refreshed when publishers release new titles or revise the specs on existing ones. Every game page links to the publisher listing its figures came from and shows the date they were last checked."
+    answer: "We add big new releases and recheck older entries, because publishers do change their specs. In late 2026 the storage figure on Steam rose from 150GB to 180GB for Crimson Desert and from 100GB to 155GB for Path of Exile 2. Every game page links to the publisher listing its figures came from and shows the date they were last checked."
   },
   {
     question: "Do I need to know my exact hardware model?",
-    answer: "The more precise your input, the more accurate the check. Entering 'NVIDIA GeForce RTX 3060' gives better results than 'some NVIDIA card.' If you are unsure of your exact specs, press Windows + R, type dxdiag and press Enter: the processor and memory are on the first tab and the graphics card is on the Display tab. Start typing in the checker and pick your model from the list. Only real models are accepted, so a typo cannot produce a fake result."
+    answer: "Yes, for the processor and graphics card. If you are unsure, press Windows + R, type dxdiag and press Enter: the processor and memory are on the first tab and the graphics card is on the Display tab. Start typing in the checker and pick your model from the list. Only real models are accepted, so a typo cannot produce a fake result."
   },
   {
     question: "What is the difference between minimum and recommended requirements?",
-    answer: "Minimum requirements mean the game will run, but often at low settings with reduced resolution and inconsistent frame rates. This is for players who just want to experience the game regardless of visual quality. Recommended requirements mean you can play at medium to high settings with stable 60 FPS at 1080p. This is the target for most players who want a good experience without needing top tier hardware. The checker explains which category your hardware falls into for each game."
+    answer: "Minimum requirements mean the game will run, but often at low settings with a reduced resolution and an uneven frame rate. Recommended requirements usually aim for 60 FPS on medium or high settings, but each publisher sets its own target. Capcom rates Monster Hunter Wilds for 1080p and 60 FPS with frame generation turned on, while S-GAME rates Phantom Blade Zero for 1440p and 60 FPS with upscaling. When a publisher states its target, the game page repeats it. The checker explains which category your hardware falls into for each game."
   }
 ];
 
@@ -237,24 +237,24 @@ export default function CanYouRunItPage() {
                     Short answer
                   </p>
                   <p className="text-base leading-relaxed text-gray-800 dark:text-gray-100">
-                    Can my PC run it? Four things decide it: your graphics card, your processor, how much memory you have, and whether your storage is solid state. Enter those four above and you get a pass, partial or fail against the specs the publisher actually released, plus an estimated frame rate. Most machines that fail do so on one component, not four, and it is often memory or the drive rather than the graphics card people assume.
+                    Can my PC run it? Four things decide it: your graphics card, your processor, your memory and your storage. Enter your parts and free space above and you get a pass, partial or fail against the specs the publisher actually released, plus an estimated frame rate. One weak part is enough to fail, and it can be the processor or the memory as easily as the graphics card. The checker cannot see what kind of drive you have, so look for the SSD note on the game&rsquo;s page.
                   </p>
                 </div>
                 <div className="text-muted-foreground leading-relaxed space-y-4">
                   <p>
-                    A minimum requirement is a floor, not a target. Hitting it means the game starts and stays playable, normally at low settings and somewhere near 30 frames per second. If your hardware only just clears the minimum, drop the resolution before you touch anything else, because resolution costs more performance than almost any other setting you can change.
+                    Treat a minimum requirement as the floor. Hitting it means the game starts and stays playable, normally at low settings and somewhere near 30 frames per second. If your hardware only just clears the minimum, drop the resolution before you touch anything else, because resolution costs more performance than almost any other setting you can change.
                   </p>
                   <p>
-                    The graphics card carries the most weight in our scoring at 40 percent, the processor 30 percent, and memory and storage speed 15 percent each. A fast processor cannot rescue a card that sits below the minimum. A slow processor can hold back a strong card, but only at lower resolutions where the card is waiting on the rest of the system.
+                    The graphics card carries the most weight in our scoring at 40 percent, the processor 30 percent, and memory and free storage 15 percent each. A fast processor cannot rescue a card that sits below the minimum. A slow processor can hold back a strong card, mostly at lower resolutions where the card is waiting on the rest of the system.
                   </p>
                   <p>
-                    Storage is the requirement people skip. Games stream textures and world data off the drive while you play, so a mechanical hard disk produces stuttering and texture pop in even when every other component is comfortably above spec. If you are running a hard drive, that is the cheapest fix on the list and usually the one you feel most.
+                    Storage is the requirement people skip. Games stream textures and world data off the drive while you play, so a mechanical hard disk can cause stuttering and texture pop in even when every other component is comfortably above spec. If you are running a hard drive, replace it first, because it is usually the change you feel most.
                   </p>
                   <p>
                     The score tells you whether a game will run. To see how well, the <a href="/tools/fps-calculator" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">FPS Calculator</a> estimates your average frame rate and 1% low at 1080p, 1440p and 4K for your exact processor and graphics card. It is built on Tom&rsquo;s Hardware benchmark results, with separate figures for ten popular games such as Fortnite, Cyberpunk 2077 and GTA 5 Enhanced.
                   </p>
                   <p>
-                    On a laptop, compare the actual mobile chip rather than the desktop card with a similar name. Laptop graphics run roughly 15 to 30 percent slower than their desktop namesakes because of power and heat limits, so a laptop card that matches the recommended spec on paper often behaves closer to the minimum in practice.
+                    On a laptop, compare the actual mobile chip rather than the desktop card with a similar name. Laptop graphics usually run slower than their desktop namesakes because of power and heat limits, so a laptop card that matches the recommended spec on paper often behaves closer to the minimum in practice.
                   </p>
                 </div>
               </section>
@@ -291,13 +291,13 @@ export default function CanYouRunItPage() {
                 </div>
                 <div className="text-muted-foreground leading-relaxed space-y-4">
                   <p>
-                    We are not going to invent a spec sheet for you. What we can do is show you the numbers Rockstar has actually published for its current PC titles, and let you measure your machine against those. Grand Theft Auto V Enhanced and Red Dead Redemption 2 both have real requirements on Rockstar&rsquo;s support site, and both are in our checker.
+                    We will not make up a spec sheet. What you can do today is measure your machine against the numbers Rockstar has published for its current PC titles. Grand Theft Auto V Enhanced and Red Dead Redemption 2 both have real requirements on Rockstar&rsquo;s support site, and both are in our checker.
                   </p>
                   <p>
-                    Rockstar has brought its last two big titles to PC roughly thirteen months after console launch. Grand Theft Auto V reached consoles in September 2013 and PC in April 2015. Red Dead Redemption 2 reached consoles in October 2018 and PC in November 2019. That is a pattern worth knowing, not a promise, and Rockstar has committed to nothing.
+                    Rockstar&rsquo;s last two big titles took about nineteen months and just over twelve months to reach PC. Grand Theft Auto V reached consoles in September 2013 and PC in April 2015. Red Dead Redemption 2 reached consoles in October 2018 and PC in November 2019. Rockstar has not said that GTA 6 will follow the same pattern.
                   </p>
                   <p>
-                    If you want to prepare anyway, put the money where Rockstar has already moved the floor: 16GB of memory, an SSD with well over 200GB free (the console version alone needs up to 212GB), and a graphics card at or above the RTX 3060 class. Those three cover the gap on almost every older build.
+                    If you want to prepare anyway, start from what Rockstar recommends for GTA V Enhanced: 16GB of memory and a graphics card at or above the RTX 3060 class. Add an SSD with well over 200GB free, because the console version of GTA 6 needs up to 212GB.
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -332,7 +332,7 @@ export default function CanYouRunItPage() {
               <section>
                 <h2 id="how-the-score-works" className="text-2xl font-bold mb-4 scroll-mt-24">How the Can You Run It Score Works</h2>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Most requirement checkers stop at a yes or no. Ours scores each part of your PC against the specs the publisher released, weights each part by how much it affects frame rate and playability, and turns that into one number with the reasoning behind it. Nothing is more frustrating than downloading 80GB and finding out your PC cannot run the game, so the score is built to tell you before you buy.
+                  The checker scores each part of your PC against the specs the publisher released, gives more weight to the parts that affect frame rate most, and turns that into one number with the reasoning behind it. That way you know before you buy or start a 100GB download.
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-4 mb-8">
@@ -349,7 +349,7 @@ export default function CanYouRunItPage() {
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
                     <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-2">4</div>
                     <h3 className="font-semibold mb-2">Components Scored</h3>
-                    <p className="text-sm text-muted-foreground">Your GPU, CPU, RAM and storage speed are each scored against the game requirements, then weighted into one number.</p>
+                    <p className="text-sm text-muted-foreground">Your GPU, CPU, RAM and free storage are each scored against the game requirements, then weighted into one number.</p>
                   </div>
                 </div>
 
@@ -357,8 +357,8 @@ export default function CanYouRunItPage() {
                 <ol className="space-y-3 text-muted-foreground mb-8">
                   {[
                     ["Component comparison", "Your CPU, GPU and RAM are compared against the game's minimum and recommended requirements using our relative performance rating for each model. Only real models are accepted, so a typo cannot produce a fake result."],
-                    ["Weighted scoring", "The GPU contributes 40% of the score, the CPU 30%, RAM 15% and storage speed 15%."],
-                    ["Frame rate estimate", "You get a likely preset and a frame rate range based on how far your graphics card sits above the game's minimum. It is an estimate, not a benchmark."],
+                    ["Weighted scoring", "The GPU contributes 40% of the score, the CPU 30%, RAM 15% and free storage 15%. A PC below the minimum processor, graphics card or memory never scores 60 or more."],
+                    ["Frame rate estimate", "You get a likely preset and a frame rate range based on how your graphics card and processor compare with the game's published specs. It is an estimate and was not measured on a real PC."],
                     ["Bottleneck and upgrade", "The tool shows which component falls short and names the part the publisher lists as the minimum, so you know exactly what to aim for. Often it is one part, such as going from 8GB to 16GB of memory."],
                   ].map(([t, d], i) => (
                     <li key={t} className="flex items-start gap-3">
@@ -370,7 +370,7 @@ export default function CanYouRunItPage() {
 
                 <h3 className="text-xl font-semibold mb-3">Where the Requirements Come From</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  The database covers major PC releases across genres, from long running classics to titles that have not shipped yet. Each entry lists the minimum and recommended specs the publisher released, links to that source on the game&rsquo;s own page, and shows the date the figures were last checked. When a publisher has not released PC specs, the page says so instead of guessing.
+                  The database covers major PC releases across genres, from long running classics to the newest releases. Each entry lists the minimum and recommended specs the publisher released, links to that source on the game&rsquo;s own page, and shows the date the figures were last checked. When a publisher has not released PC specs, the page says so instead of guessing.
                 </p>
               </section>
 
@@ -378,15 +378,34 @@ export default function CanYouRunItPage() {
 
               {/* Hardware: merged from the mistakes, use cases and 2026 hardware sections */}
               <section>
-                <h2 className="text-2xl font-bold mb-4">What Hardware Matters for PC Games in 2026</h2>
+                <h2 className="text-2xl font-bold mb-4">What Hardware Matters for New PC Games</h2>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  New releases keep asking for more, but they rarely ask for everything at once. Fix the part that holds you back, in this order, and you avoid paying for upgrades you do not need. Before you buy a new graphics card, check in the <a href="/tools/bottleneck-calculator" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">bottleneck calculator</a> that your processor can keep up with it.
+                  Fix the part that holds you back first and you avoid paying for upgrades you do not need. Before you buy a new graphics card, check in the <a href="/tools/bottleneck-calculator" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">bottleneck calculator</a> that your processor can keep up with it.
+                </p>
+
+                <h3 className="text-xl font-semibold mb-4">What Recent Releases Ask For</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Twenty games in our checker had their PC release, full release or current edition in 2025 or 2026. On 31 December 2026 we counted what their publishers ask for, using the figures on our game pages.
+                </p>
+                <ul className="list-disc pl-5 space-y-2 text-muted-foreground mb-10">
+                  <li>Memory: 11 of the 20 need 16GB at minimum, and 17 recommend 16GB or more. Two recommend 32GB: Borderlands 4 and Kingdom Come: Deliverance II.</li>
+                  <li>SSD: 12 require one even at minimum.</li>
+                  <li>Free space: 9 ask for 100GB or more. The largest are Crimson Desert at 180GB, Forza Horizon 6 at 167GB and Path of Exile 2 at 155GB.</li>
+                  <li>Ray tracing: none needs ray tracing hardware at minimum. Every one still lists at least one card without it.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold mb-4">Upgrading in Early 2027</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Do not count on cheaper memory if you need more of it soon. On 29 December 2026 the market researcher <a href="https://www.trendforce.com/presscenter/news/20261229-13376.html" target="_blank" rel="noopener noreferrer" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">TrendForce</a> forecast that contract prices for PC memory and graphics card memory will still rise slightly in the first quarter of 2027, while prices for consumer SSDs should start to fall. Those are the prices manufacturers pay, so shop prices can move later or differently.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-10">
+                  You do not have to leave Windows 10 yet. Microsoft has extended its Extended Security Updates program for home users from 13 October 2026 to <a href="https://www.helpnetsecurity.com/2026/06/26/microsoft-windows-10-free-security-updates-esu-program/" target="_blank" rel="noopener noreferrer" className="font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2">12 October 2027</a>. You need version 22H2 and a Microsoft account to enroll. It is free if you sync your PC settings with Windows Backup, and otherwise costs $30 plus tax or 1,000 Microsoft Rewards points. Of the 20 games counted above, only Resident Evil Requiem needs Windows 11 at minimum, though seven others recommend it.
                 </p>
 
                 <h3 className="text-xl font-semibold mb-4">Upgrade Priority for New Releases</h3>
                 <ol className="space-y-3 mb-10">
                   {[
-                    ["Memory: 16GB", "Many big releases now list 16GB as the recommended amount, and several ask for it even at minimum. Too little memory causes constant swapping to disk and stuttering far worse than a low frame rate. 16GB of DDR4 usually costs 30 to 50 dollars."],
+                    ["Memory: 16GB", "More than half of the recent releases we counted ask for 16GB even at minimum. Too little memory causes constant swapping to disk and stuttering far worse than a low frame rate."],
                     ["Storage: an SSD with room to spare", "Open world games stream data while you play. A hard drive causes stuttering and texture pop in that no graphics card can fix, and many publishers now require an SSD."],
                     ["Graphics memory: check the recommended spec", "Cards with 8GB of video memory can run short at high texture settings in recent releases. Before buying a card, compare its memory with the recommended spec of the games you play most."],
                     ["Graphics card: aim for the recommended tier", "Upgrade the card after memory and storage are covered, and aim for the recommended spec rather than the minimum so the next few releases still run well."],
@@ -404,11 +423,11 @@ export default function CanYouRunItPage() {
                 <h3 className="text-xl font-semibold mb-4">Five Hardware Mistakes That Waste Your Money</h3>
                 <div className="space-y-4 mb-10">
                   {[
-                    { num: "1", title: "Ignoring Storage Speed", text: "Modern games stream assets in real time. A hard disk drive creates stuttering, texture pop in, and long load times. Many players blame their GPU when the real bottleneck is a slow HDD.", fix: "Each game page says when the publisher requires an SSD. If your storage is a hard drive, upgrade to an SSD first. It is usually the cheapest change on the list and the one you notice most." },
-                    { num: "2", title: "Trusting Minimum Requirements", text: "Minimum specs mean the game will launch, not that it will be enjoyable. At minimum settings you often get below 30 FPS, blurry textures and input lag.", fix: "The checker scores you against the published minimum and gives a likely preset and frame rate range. Each game page shows the recommended spec beside it, so you can see how much headroom you really have." },
-                    { num: "3", title: "Buying Before Checking", text: "Buying a game in a sale and then finding out your PC cannot handle it is a common and expensive mistake. Steam refunds help, but only if you have played less than 2 hours, which is not always enough to find performance problems.", fix: "Check requirements before every purchase, especially for big releases. Thirty seconds in the checker saves hours of downloading and the disappointment of an unplayable game." },
-                    { num: "4", title: "Neglecting Driver Updates", text: "Outdated graphics drivers can cost new releases a noticeable amount of performance. NVIDIA, AMD and Intel often ship game specific driver updates for major titles on launch day.", fix: "Update your graphics driver before judging your hardware. Sometimes a driver update is the difference between unplayable and smooth." },
-                    { num: "5", title: "Underestimating RAM", text: "8GB of RAM was enough for most games a few years ago. Many big releases now list 16GB as the recommended amount, and several ask for it even at minimum.", fix: "If you have 8GB and the game recommends 16GB, the memory upgrade is almost always the priority over a new graphics card." },
+                    { num: "1", title: "Ignoring a Slow Drive", text: "Modern games load assets while you play, so a hard disk drive can cause stuttering, late textures and long load times. It is easy to blame the graphics card for that.", fix: "Each game page says when the publisher requires an SSD. If your storage is a hard drive, upgrade to an SSD first. It is usually the change you notice most." },
+                    { num: "2", title: "Trusting Minimum Requirements", text: "Minimum specs only promise that the game will run. Many publishers aim for about 30 FPS on low settings at that level, often at a reduced resolution.", fix: "The checker scores you against the published minimum and gives a likely preset and frame rate range. Each game page shows the recommended spec beside it, so you can see how much headroom you really have." },
+                    { num: "3", title: "Buying Before Checking", text: "Buying a game in a sale and then finding out your PC cannot handle it is a common and expensive mistake. Steam refunds help, but only if you have played less than 2 hours, which is not always enough to find performance problems.", fix: "Check requirements before every purchase, especially for big releases. A minute in the checker can save you hours of downloading." },
+                    { num: "4", title: "Neglecting Driver Updates", text: "Outdated graphics drivers can cost new releases a noticeable amount of performance. NVIDIA, AMD and Intel often ship game specific driver updates for major titles on launch day.", fix: "Update your graphics driver before judging your hardware. Sometimes that alone fixes the problem." },
+                    { num: "5", title: "Underestimating RAM", text: "8GB of RAM was enough for most games a few years ago. Now 17 of the 20 recent releases we counted recommend 16GB or more.", fix: "If you have 8GB and the game recommends 16GB, the memory upgrade is almost always the priority over a new graphics card." },
                   ].map((m) => (
                     <div key={m.num} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
                       <div className="flex items-center gap-3 mb-3">
@@ -465,7 +484,7 @@ export default function CanYouRunItPage() {
               <div className="relative overflow-hidden rounded-3xl bg-slate-900 p-8 text-white text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] dark:bg-white/[0.04] dark:ring-1 dark:ring-white/10">
                 <p className="text-2xl font-bold mb-3">Know Before You Buy</p>
                 <p className="text-white/90 mb-6 max-w-xl mx-auto">
-                  Check your specs first. Free, instant, and saves you from unplayable games.
+                  Check your specs first. It is free and takes about a minute.
                 </p>
                 <a href="#can-you-run-it" className="inline-flex items-center px-6 py-3 rounded-xl bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-colors">
                   Check Your PC Now <span aria-hidden="true" className="ml-1">&rarr;</span>
@@ -502,7 +521,7 @@ export default function CanYouRunItPage() {
                 <div className="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-5 border border-purple-100 dark:border-purple-800">
                   <h3 className="font-semibold text-sm mb-2 text-purple-900 dark:text-purple-100">Pro tip</h3>
                   <p className="text-sm text-purple-800 dark:text-purple-200 leading-relaxed">
-                    A 500GB SSD costs roughly 40 to 60 dollars and removes the stuttering caused by slow hard drives. Before upgrading your GPU, check if your storage is the real bottleneck. Storage is usually the best improvement per dollar you can make.
+                    Before upgrading your GPU, check whether your storage is the real bottleneck. An SSD removes the stuttering caused by slow hard drives, and 12 of the 20 recent releases in our checker require one.
                   </p>
                 </div>
                 <SidebarAd />

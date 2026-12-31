@@ -20,7 +20,7 @@ const faqs = [
     answer: `You answer five quick questions: your skills, an industry you know, how you want to earn, how many hours you have and how much you can spend. The generator combines ${PATTERN_COUNT} hand written business models with ${INDUSTRY_COUNT} industries, which gives ${IDEA_COUNT} concrete ideas, and ranks them by how well they fit your answers. Each idea opens as a one page canvas with the problem, the customer, the smallest first version, how it makes money, costs, risks and a 7 day plan to test it. The matching runs in your browser with clear rules, not a language model. The optional pressure test opens a prompt in ChatGPT or Claude.`
   },
   {
-    question: "Are the generated ideas actually viable in 2026?",
+    question: "Are the generated ideas actually viable?",
     answer: "No tool can tell you that in advance, and we do not pretend to. That is why there are no viability scores or market sizes here: they would be guesses. Every idea is a sensible starting point built from business models that people already run, and each one comes with a 7 day test so you can find out from real customers whether it is worth your time."
   },
   {
@@ -87,7 +87,7 @@ export default function StartupIdeaPage() {
               <span className="text-stone-700 dark:text-stone-300">Startup Idea Generator</span>
             </nav>
             <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 sm:text-5xl">
-              Free AI Startup Idea Generator 2026
+              Free AI Startup Idea Generator
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-300">
               Answer five quick questions and get startup and side business ideas that fit your skills, time and budget. Each idea opens as a one page canvas with a plan to test it on real customers in seven days.

@@ -27,6 +27,9 @@ import {
   Building,
   Image as ImageIcon
 } from 'lucide-react';
+import { matchHardware, type HardwareItem, type HardwareKind } from '@/lib/hardware/catalogue';
+
+type PartStatus = 'pass' | 'fail' | 'recommended' | 'unknown';
 
 interface GTANews {
   title: string;
@@ -57,10 +60,11 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
   const [userSpecs, setUserSpecs] = useState({ cpu: '', gpu: '', ram: 16, storage: 500 });
   const [compatibilityResult, setCompatibilityResult] = useState<null | {
     canRun: boolean;
-    cpu: 'pass' | 'fail' | 'recommended';
-    gpu: 'pass' | 'fail' | 'recommended';
-    ram: 'pass' | 'fail' | 'recommended';
-    storage: 'pass' | 'fail' | 'recommended';
+    unknown: boolean;
+    cpu: PartStatus;
+    gpu: PartStatus;
+    ram: PartStatus;
+    storage: PartStatus;
     overallScore: number;
   }>(null);
   const [news, setNews] = useState<GTANews[]>([]);
@@ -100,7 +104,7 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
     platforms: ["PlayStation 5", "Xbox Series X|S"],
     pcPlatforms: ["PC: no version announced, no store listing"],
     genres: ["Action", "Adventure", "Open World"],
-    rating: "Metacritic 99",
+    rating: "Metacritic 99 at launch",
     location: "Vice City, Leonida",
     protagonists: ["Lucia Caminos", "Jason Duval"],
     preOrderDate: "June 25, 2026",
@@ -109,9 +113,9 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
       "Two leads: Lucia Caminos and Jason Duval",
       "Regions shown so far: the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park",
       "Out now on PlayStation 5 and Xbox Series X|S since November 19, 2026",
-      "Single player at launch; Rockstar has not announced an online mode",
+      "Single player only for now; Rockstar has not announced an online mode",
       "30 fps on every console, with no 60 fps mode (Digital Foundry)",
-      "Standard and Ultimate editions, with the Vintage Vice City Pack for purchases before November 20, 2026"
+      "Game of the Year at The Game Awards on December 10, 2026"
     ]
   };
 
@@ -134,84 +138,47 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
     }
   };
 
-  const gpuScores: Record<string, number> = {
-    'rtx 4090': 100, 'rtx 4080': 90, 'rtx 4070 ti': 80, 'rtx 4070': 70,
-    'rtx 4060 ti': 60, 'rtx 4060': 55, 'rtx 3090': 85, 'rtx 3080': 75,
-    'rtx 3070': 65, 'rtx 3060 ti': 60, 'rtx 3060': 50, 'rtx 2080 ti': 60,
-    'rtx 2080': 55, 'rtx 2070': 45, 'rtx 2060': 40, 'gtx 1080 ti': 50,
-    'gtx 1080': 45, 'gtx 1070': 40, 'gtx 1660 ti': 35, 'gtx 1660': 30,
-    'gtx 1060': 25, 'gtx 1050 ti': 18, 'rx 7900 xtx': 95, 'rx 7900 xt': 88,
-    'rx 7800 xt': 75, 'rx 6800 xt': 70, 'rx 6700 xt': 55, 'rx 580': 28,
-  };
-
-  const cpuScores: Record<string, number> = {
-    'i9-14900k': 100, 'i9-13900k': 95, 'i7-14700k': 90, 'i7-13700k': 85,
-    'i5-14600k': 75, 'i5-13600k': 70, 'i5-12600k': 60, 'i5-12400': 50,
-    'i7-12700k': 70, 'i7-10700k': 55, 'i5-10600k': 45, 'i5-9600k': 38,
-    'i5-8400': 32, 'ryzen 9 7950x3d': 98, 'ryzen 9 7900x': 90,
-    'ryzen 7 7800x3d': 85, 'ryzen 7 7700x': 70, 'ryzen 7 5800x': 60,
-    'ryzen 5 7600x': 55, 'ryzen 5 5600x': 48, 'ryzen 5 3600': 35,
-  };
-
-  const getGPUScore = (gpuName: string): number => {
-    const normalized = gpuName.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-    for (const [key, score] of Object.entries(gpuScores)) {
-      if (normalized.includes(key)) return score;
-    }
-    return 30;
-  };
-
-  const getCPUScore = (cpuName: string): number => {
-    const normalized = cpuName.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-    for (const [key, score] of Object.entries(cpuScores)) {
-      if (normalized.includes(key)) return score;
-    }
-    return 30;
-  };
-
   const checkCompatibility = () => {
-    const userCpuScore = getCPUScore(userSpecs.cpu);
-    const userGpuScore = getGPUScore(userSpecs.gpu);
+    const cpu = matchHardware(userSpecs.cpu, 'cpu');
+    const gpu = matchHardware(userSpecs.gpu, 'gpu');
 
-    // Minimum requirements
-    const minCpuScore = 35; // ~Ryzen 5 3600
-    const minGpuScore = 25; // ~GTX 1060
-    const minRam = 16;
+    // GTA V Enhanced, because the result text names that game. Its lowest listed parts are the
+    // FX-9590 and GTX 1630 at minimum, and the Ryzen 5 3600 and RX 6600 XT recommended.
+    const grade = (part: HardwareItem | null, kind: HardwareKind, min: string, rec: string): PartStatus => {
+      if (!part) return 'unknown';
+      if (part.score >= (matchHardware(rec, kind)?.score ?? Infinity)) return 'recommended';
+      return part.score >= (matchHardware(min, kind)?.score ?? Infinity) ? 'pass' : 'fail';
+    };
+    const cpuResult = grade(cpu, 'cpu', 'AMD FX-9590', 'AMD Ryzen 5 3600');
+    const gpuResult = grade(gpu, 'gpu', 'NVIDIA GeForce GTX 1630', 'AMD Radeon RX 6600 XT');
+    const ramResult: PartStatus = userSpecs.ram >= 16 ? 'recommended' : userSpecs.ram >= 8 ? 'pass' : 'fail';
+    const storageResult: PartStatus = userSpecs.storage >= 105 ? 'recommended' : 'fail';
 
-    // Recommended requirements
-    const recCpuScore = 55; // ~Ryzen 7 5800X
-    const recGpuScore = 70; // ~RTX 4070
-    const recRam = 32;
-
-    const cpuResult = userCpuScore >= recCpuScore ? 'recommended' : userCpuScore >= minCpuScore ? 'pass' : 'fail';
-    const gpuResult = userGpuScore >= recGpuScore ? 'recommended' : userGpuScore >= minGpuScore ? 'pass' : 'fail';
-    const ramResult = userSpecs.ram >= recRam ? 'recommended' : userSpecs.ram >= minRam ? 'pass' : 'fail';
-    const storageResult = userSpecs.storage >= 150 ? 'recommended' : userSpecs.storage >= 100 ? 'pass' : 'fail';
-
-    const canRun = cpuResult !== 'fail' && gpuResult !== 'fail' && ramResult !== 'fail';
+    const parts = [cpuResult, gpuResult, ramResult];
+    const unknown = parts.includes('unknown');
+    const canRun = !unknown && !parts.includes('fail');
     const overallScore = Math.round(
-      ((cpuResult === 'recommended' ? 100 : cpuResult === 'pass' ? 70 : 0) +
-       (gpuResult === 'recommended' ? 100 : gpuResult === 'pass' ? 70 : 0) +
-       (ramResult === 'recommended' ? 100 : ramResult === 'pass' ? 70 : 0) +
-       (storageResult === 'recommended' ? 100 : storageResult === 'pass' ? 70 : 0)) / 4
+      [...parts, storageResult].reduce((sum, r) => sum + (r === 'recommended' ? 100 : r === 'pass' ? 70 : 0), 0) / 4
     );
 
-    setCompatibilityResult({ canRun, cpu: cpuResult, gpu: gpuResult, ram: ramResult, storage: storageResult, overallScore });
+    setCompatibilityResult({ canRun, unknown, cpu: cpuResult, gpu: gpuResult, ram: ramResult, storage: storageResult, overallScore });
   };
 
-  const getStatusIcon = (status: 'pass' | 'fail' | 'recommended') => {
+  const getStatusIcon = (status: PartStatus) => {
     switch (status) {
       case 'recommended': return <Zap className="w-5 h-5 text-green-500" />;
       case 'pass': return <CheckCircle className="w-5 h-5 text-green-500" />;
       case 'fail': return <XCircle className="w-5 h-5 text-red-500" />;
+      case 'unknown': return <AlertTriangle className="w-5 h-5 text-amber-600" />;
     }
   };
 
-  const getStatusBadge = (status: 'pass' | 'fail' | 'recommended') => {
+  const getStatusBadge = (status: PartStatus) => {
     switch (status) {
       case 'recommended': return <Badge className="bg-green-500">Optimal</Badge>;
       case 'pass': return <Badge className="bg-yellow-500">Playable</Badge>;
       case 'fail': return <Badge className="bg-red-500">Below Minimum</Badge>;
+      case 'unknown': return <Badge className="bg-amber-600">Not Recognised</Badge>;
     }
   };
 
@@ -242,7 +209,7 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
                 Grand Theft Auto <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">VI</span>
               </h1>
               <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-xl mb-4 sm:mb-8">
-                Out now on consoles. Launch sales, patches, reviews, performance and the latest confirmed news, plus what PC players can check while they wait.
+                Out now on consoles, with no PC version yet. The latest patch, online status, performance and confirmed news, plus what PC players can check while they wait.
               </p>
               {/* Flex wrap, not a two column grid. The Badge component is w-fit and
                   whitespace-nowrap, so a long badge ignores a fixed grid track and runs
@@ -443,7 +410,7 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
                     No PC version announced
                   </p>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Rockstar lists PS5 and Xbox Series X|S only. It brought GTA V to PC nineteen months after consoles and Red Dead Redemption 2 thirteen months after. The same range would put a GTA 6 PC release in late 2027 or mid 2028, which is arithmetic on past releases rather than anything Rockstar has said.
+                    Rockstar lists PS5 and Xbox Series X|S only. It brought GTA V to PC about nineteen months after consoles and Red Dead Redemption 2 just over twelve months after. The same gaps would put a GTA 6 PC release between late November 2027 and June 2028, which is arithmetic on past releases. A GamesBeat report from October 2026 said early 2027, citing anonymous sources. Rockstar has confirmed neither.
                   </p>
                 </div>
               </CardContent>
@@ -526,15 +493,21 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
                   </div>
 
                   {compatibilityResult ? (
-                    <div className={`p-6 rounded-xl border ${compatibilityResult.canRun ? 'border-green-500/50 bg-green-500/5' : 'border-red-500/50 bg-red-500/5'}`}>
+                    <div className={`p-6 rounded-xl border ${compatibilityResult.canRun ? 'border-green-500/50 bg-green-500/5' : compatibilityResult.unknown ? 'border-amber-500/50 bg-amber-500/5' : 'border-red-500/50 bg-red-500/5'}`}>
                       <div className="text-center mb-6">
                         {compatibilityResult.canRun ? (
                           <>
                             <CheckCircle className="w-16 h-16 mx-auto text-green-500 mb-3" />
                             <h3 className="text-xl font-bold text-green-500">Your PC clears Rockstar's current PC baseline</h3>
                             <p className="text-muted-foreground">
-                              {compatibilityResult.overallScore >= 85 ? 'It beats the GTA V Enhanced recommended specs' : 'It meets the GTA V Enhanced minimum specs'}
+                              {compatibilityResult.cpu === 'recommended' && compatibilityResult.gpu === 'recommended' && compatibilityResult.ram === 'recommended' ? 'It meets the GTA V Enhanced recommended specs' : 'It meets the GTA V Enhanced minimum specs'}
                             </p>
+                          </>
+                        ) : compatibilityResult.unknown ? (
+                          <>
+                            <AlertTriangle className="w-16 h-16 mx-auto text-amber-600 mb-3" />
+                            <h3 className="text-xl font-bold text-amber-700 dark:text-amber-400">We do not recognise that part</h3>
+                            <p className="text-muted-foreground">Type the full model name, such as Ryzen 5 3600 or RTX 3060, and check again.</p>
                           </>
                         ) : (
                           <>
@@ -562,13 +535,13 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
                         ))}
                       </div>
 
-                      <div className="mt-6">
+                      {!compatibilityResult.unknown && <div className="mt-6">
                         <div className="flex justify-between text-sm mb-2">
                           <span>Overall Compatibility</span>
                           <span>{compatibilityResult.overallScore}%</span>
                         </div>
                         <Progress value={compatibilityResult.overallScore} className="h-3" />
-                      </div>
+                      </div>}
                     </div>
                   ) : (
                     <div className="flex items-center justify-center h-64 bg-muted/30 rounded-xl">

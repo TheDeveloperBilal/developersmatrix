@@ -294,7 +294,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                 <div className="p-2 bg-purple-100 dark:bg-purple-500/20 rounded-lg">
                   <Lightbulb className="w-5 h-5 text-purple-700 dark:text-purple-400" />
                 </div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Why This Matters in 2026</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Why This Matters</h2>
               </div>
               <div className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300"><ReactMarkdown>
                 {trend.content.whyItMatters}
@@ -429,7 +429,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
               <section>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">AI Agent Examples by Industry</h2>
                 <p className="text-slate-600 dark:text-slate-400 mb-6">
-                  See how autonomous AI agents are deployed across different sectors in 2026. Each example includes the company, use case, and measurable results.
+                  See how autonomous AI agents are deployed across different sectors. Each example includes the company, use case, and measurable results.
                 </p>
                 <div className="space-y-4">
                   {trend.content.industryExamples.map((item, index) => (
@@ -496,7 +496,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   Step-by-Step: How to Start Each Hustle
                 </h2>
                 <p className="text-slate-600 dark:text-slate-400 mb-6">
-                  Click-worthy guides for every hustle. Follow the exact steps real earners used to get their first clients.
+                  A short plan for each idea, from the first setup to the first paid job.
                 </p>
                 <div className="space-y-6">
                   {trend.content.stepByStepGuides.map((guide, idx) => (
@@ -544,7 +544,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
             {/* Industry Statistics */}
             {trend.content.statistics && trend.content.statistics.length > 0 && (
               <section>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Industry Statistics 2026</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Industry Statistics</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {trend.content.statistics.map((stat, index) => (
                     <div key={index} className="p-5 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-500/5 dark:to-blue-500/5 border border-purple-100 dark:border-purple-500/20">
@@ -679,7 +679,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                 {/* What a breach costs: IBM Cost of a Data Breach Report 2026 */}
                 <section className="p-6 rounded-2xl bg-red-50 dark:bg-red-500/5 border border-red-100 dark:border-red-500/20">
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
-                    What a Data Breach Costs in 2026
+                    What a Data Breach Costs
                   </h2>
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
                     These are the headline figures from IBM&apos;s Cost of a Data Breach Report 2026, published in July 2026. They are averages across the organizations IBM studied, so treat them as a guide to scale rather than a price for your own business.
@@ -702,9 +702,9 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       <p className="text-xs text-slate-600 dark:text-slate-400">Lower average cost for organizations using security AI and automation extensively, compared with those using none</p>
                     </div>
                     <div className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
-                      <h3 className="font-semibold text-slate-900 dark:text-white mb-2">AI-Related Breaches</h3>
+                      <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Incidents Involving AI Systems</h3>
                       <p className="text-2xl font-bold text-orange-700 dark:text-orange-400">1 in 5</p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400">Organizations reporting a breach involving AI models or applications, up from about 1 in 8 a year earlier</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">Organizations reporting a security incident with an AI model or application, up from about 1 in 8 a year earlier</p>
                     </div>
                   </div>
 
@@ -713,10 +713,10 @@ export default async function TrendPage({ params }: TrendPageProps) {
                   </p>
                 </section>
 
-                {/* 2026 Cybersecurity Threat Timeline */}
+                {/* Record of 2026 security reports and events */}
                 <section>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
-                    2026 Cybersecurity Threat Timeline
+                    What Happened in 2026: A Security Timeline
                   </h2>
                   <div className="space-y-4">
                     <div className="flex gap-4">
@@ -726,7 +726,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       </div>
                       <div className="pb-4">
                         <p className="text-sm font-semibold text-red-700 dark:text-red-400">February 2026</p>
-                        <p className="text-slate-700 dark:text-slate-300 text-sm">CrowdStrike&apos;s 2026 Global Threat Report finds the average eCrime breakout time fell to 29 minutes in 2025, with the fastest breakout observed at 27 seconds. Activity by AI-enabled adversaries rose 89%.</p>
+                        <p className="text-slate-700 dark:text-slate-300 text-sm">CrowdStrike&apos;s 2026 Global Threat Report finds the average eCrime breakout time fell to 29 minutes in 2025, with the fastest breakout observed at 27 seconds. Attacks by groups that use AI rose 89%.</p>
                       </div>
                     </div>
                     <div className="flex gap-4">
@@ -752,15 +752,35 @@ export default async function TrendPage({ params }: TrendPageProps) {
                     <div className="flex gap-4">
                       <div className="flex flex-col items-center">
                         <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                        <div className="w-0.5 h-full bg-slate-200 dark:bg-slate-700"></div>
                       </div>
-                      <div>
+                      <div className="pb-4">
                         <p className="text-sm font-semibold text-blue-700 dark:text-blue-400">September 2026</p>
                         <p className="text-slate-700 dark:text-slate-300 text-sm">From 11 September, the EU Cyber Resilience Act requires manufacturers of products with digital elements to report actively exploited vulnerabilities and severe incidents, with an early warning due within 24 hours.</p>
                       </div>
                     </div>
+                    <div className="flex gap-4">
+                      <div className="flex flex-col items-center">
+                        <div className="w-3 h-3 rounded-full bg-orange-500"></div>
+                        <div className="w-0.5 h-full bg-slate-200 dark:bg-slate-700"></div>
+                      </div>
+                      <div className="pb-4">
+                        <p className="text-sm font-semibold text-orange-700 dark:text-orange-400">October 2026</p>
+                        <p className="text-slate-700 dark:text-slate-300 text-sm">Microsoft&apos;s 2026 Digital Defense Report says 63% of intrusions involved data theft, and exposed cloud workloads were attacked after 5.3 hours on average.</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-4">
+                      <div className="flex flex-col items-center">
+                        <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-red-700 dark:text-red-400">December 2026</p>
+                        <p className="text-slate-700 dark:text-slate-300 text-sm">On 1 December, the US agency CISA says it is responding to numerous incidents in which attackers used AI agents to automate parts of an intrusion, at federal, state and local bodies and at critical infrastructure operators.</p>
+                      </div>
+                    </div>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-4">
-                    Sources: <a href="https://ir.crowdstrike.com/news-releases/news-release-details/2026-crowdstrike-global-threat-report-ai-accelerates-adversaries" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CrowdStrike, February 24, 2026</a>; <a href="https://www.verizon.com/about/news/breach-industry-wide-dbir-finds" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Verizon, May 19, 2026</a>; <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">IBM, July 2026</a>; <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">European Commission, CRA reporting</a>.
+                    Sources: <a href="https://ir.crowdstrike.com/news-releases/news-release-details/2026-crowdstrike-global-threat-report-ai-accelerates-adversaries" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CrowdStrike, February 24, 2026</a>; <a href="https://www.verizon.com/about/news/breach-industry-wide-dbir-finds" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Verizon, May 19, 2026</a>; <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">IBM, July 2026</a>; <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">European Commission, CRA reporting</a>; <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-DDR-Exec-Summary.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Microsoft, October 2026 (PDF)</a>; <a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CISA, December 1, 2026</a>.
                   </p>
                 </section>
               </>

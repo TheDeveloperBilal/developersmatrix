@@ -209,7 +209,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
   const quickAnswer =
     `${maker} has not published PC system requirements for ${short}. There is no announced PC version at all. ` +
     (isGta6
-      ? `${game.name} came out on ${game.platforms.join(' and ')} on ${game.releaseDate}, and there was still no PC news at launch. In December 2026 Take-Two's copyright takedown notices against fan made PC ports mentioned a build made "prior to Take-Two's commercial release", which hints at a PC version but is not an announcement. `
+      ? `${game.name} came out on ${game.platforms.join(' and ')} on ${game.releaseDate}, and as of December 31, 2026 Rockstar has announced nothing for PC. The closest thing to a hint is a set of takedown notices from December 1, in which Take-Two objects to fan made PC builds released "prior to Take-Two's commercial release". `
       : `${game.name} is listed for ${game.platforms.join(' and ')} on ${game.releaseDate}. `) +
     `Every minimum and recommended spec chart you have seen for ${short} on PC is somebody's estimate, including the ones formatted to look official.`;
 
@@ -228,11 +228,11 @@ function UnannouncedGamePage({ game }: { game: Game }) {
     },
     {
       question: `Is ${short} coming to PC?`,
-      answer: `${maker} has not said so. The announced platform list is ${game.platforms.join(' and ')}, with no PC entry. Previous Rockstar titles did reach PC eventually: Grand Theft Auto V arrived on consoles in September 2013 and on PC in April 2015, and Red Dead Redemption 2 arrived on consoles in October 2018 and on PC in November 2019. The gaps were nineteen and thirteen months. That pattern is a reasonable expectation, not an announcement.${isGta6 ? ` The only newer hint is legal wording: Take-Two's December 1, 2026 takedown notice on GitHub describes a fan made PC build made "prior to Take-Two's commercial release". It gives no date.` : ''}`,
+      answer: `${maker} has not said so. The announced platform list is ${game.platforms.join(' and ')}, with no PC entry. Previous Rockstar titles did reach PC eventually: Grand Theft Auto V arrived on consoles in September 2013 and on PC in April 2015, and Red Dead Redemption 2 arrived on consoles in October 2018 and on PC in November 2019. The gaps were about nineteen months and just over twelve months. That is a pattern from two older games, and ${maker} has not confirmed it will repeat.${isGta6 ? ` The one newer hint is legal wording: Take-Two's December 1, 2026 takedown notices on GitHub object to fan made PC builds released "prior to Take-Two's commercial release". They give no date.` : ''}`,
     },
     {
       question: `When is the ${short} PC release date?`,
-      answer: `Unknown. No date, platform listing or pre-order exists for a PC version. If anyone offers you a PC key, a beta place or early access for ${short}, treat it as a scam, because there is nothing to sell. Watch ${maker}'s own newswire and support site rather than resellers.`,
+      answer: `Unknown. No date, platform listing or preorder exists for a PC version.${isGta6 ? ' If Rockstar repeated the gaps it left with GTA V and Red Dead Redemption 2, a PC version would arrive between late November 2027 and June 2028. That is arithmetic on past releases. An October 2026 GamesBeat report, citing four anonymous sources, said January to March 2027. Rockstar has not confirmed any date or window.' : ''} If anyone offers you a PC key, a beta place or early access for ${short}, treat it as a scam, because there is nothing to sell. Watch ${maker}'s own newswire and support site rather than resellers.`,
     },
     {
       question: `Will my PC run ${short}?`,
@@ -240,7 +240,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
     },
     {
       question: `How much storage will ${short} need?`,
-      answer: `${isGta6 ? 'Not published for PC. The console version needs up to 212 GB, and Rockstar PC versions are usually larger, so plan for well over 200 GB of free SSD space.' : 'Not published.'} For scale, Red Dead Redemption 2 asks for 150 GB and Grand Theft Auto V Enhanced asks for 105 GB on an SSD.${isGta6 ? '' : ' Planning for at least 150 GB of free SSD space is reasonable.'} Rockstar moved to requiring solid state storage for the Enhanced release, so a mechanical drive is the part of an older build most likely to fall short.`,
+      answer: `${isGta6 ? 'Not published for PC. The console version needs up to 212 GB, so plan for well over 200 GB of free SSD space.' : 'Not published.'} For scale, Red Dead Redemption 2 asks for 150 GB and Grand Theft Auto V Enhanced asks for 105 GB on an SSD.${isGta6 ? '' : ' Planning for at least 150 GB of free SSD space is reasonable.'} Rockstar moved to requiring solid state storage for the Enhanced release, so a mechanical drive is the part of an older build most likely to fall short.`,
     },
     {
       question: `Should I upgrade my PC now for ${short}?`,
@@ -332,8 +332,8 @@ function UnannouncedGamePage({ game }: { game: Game }) {
             </p>
             {isGta6 && (
               <p className="mt-3 text-sm sm:text-base text-gray-700 dark:text-gray-300">
-                For release times, reviews and editions, see our{' '}
-                <Link href="/gta-6" className="font-semibold text-purple-700 dark:text-purple-300 underline underline-offset-2">GTA 6 launch guide</Link>.
+                For the latest patch, online status, reviews and editions, see our{' '}
+                <Link href="/gta-6" className="font-semibold text-purple-700 dark:text-purple-300 underline underline-offset-2">GTA 6 hub</Link>.
               </p>
             )}
           </section>
@@ -397,7 +397,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
                 How GTA 6 runs on PS5 and Xbox
               </h2>
               <p className="mb-5 text-gray-700 dark:text-gray-300 leading-relaxed">
-                The game is out on consoles, so for the first time there is measured performance to look at. These figures come from Digital Foundry&rsquo;s launch analysis. Every version targets 30 fps, and none has a 60 fps or 40 fps mode.
+                The console versions give us measured performance to look at. These figures come from Digital Foundry&rsquo;s launch analysis. Every version targets 30 fps, and none has a 60 fps or 40 fps mode. When Digital Foundry compared the launch version with the November 23 update on PS5 Pro, PS5 and Xbox Series X, image quality and performance were the same.
               </p>
               <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-700">
                 <table className="table-stack table-stack--block w-full text-sm">
@@ -425,8 +425,9 @@ function UnannouncedGamePage({ game }: { game: Game }) {
                 </p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Sources:{' '}
-                  <a href="https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">GTA BOOM on Digital Foundry&rsquo;s console analysis</a>{' '}and{' '}
-                  <a href="https://www.altchar.com/game-news/gta-vi-dips-as-low-as-23fps-on-base-ps5-in-heavy-action-digital-foundry-finds-aJybE7x7IsZa" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">AltChar on the PS5 and PS5 Pro results</a>, November 18 and 19, 2026.
+                  <a href="https://www.gtaboom.com/digital-foundry-finds-that-gta-6-indeed-runs-best-on-ps5-pro-b72f" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">GTA BOOM on Digital Foundry&rsquo;s console analysis</a>,{' '}
+                  <a href="https://www.gtaboom.com/digital-foundry-says-the-gta-6-patch-downgrade-was-just-the-weather-7ddb" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">its report on the patch comparison</a>{' '}and{' '}
+                  <a href="https://www.altchar.com/game-news/gta-vi-dips-as-low-as-23fps-on-base-ps5-in-heavy-action-digital-foundry-finds-aJybE7x7IsZa" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">AltChar on the PS5 and PS5 Pro results</a>, November 18 to December 2, 2026.
                 </p>
               </div>
             </section>
@@ -476,13 +477,11 @@ function UnannouncedGamePage({ game }: { game: Game }) {
                 Read across those two rows and the direction is clear. In 2019 Rockstar asked for 8 GB of
                 memory and a GTX 770 at minimum. By 2025 the minimum had moved to a GTX 1630 with a
                 mandatory SSD, and the recommendation had moved to an RTX 3060 with 16 GB of memory.
-                Six years pushed the floor up by roughly two graphics card generations and made solid
-                state storage compulsory.
               </p>
               <p>
                 A build that meets the Grand Theft Auto V Enhanced recommendation is therefore a
-                defensible preparation target. It is what Rockstar considers comfortable on its current
-                engine, on hardware that shipped this year.
+                defensible preparation target. It is what Rockstar recommends for its most recent PC release,
+                which came out in March 2025.
               </p>
               <p className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 px-5 py-4">
                 To be explicit about what this is: reasoning from Rockstar&rsquo;s published history, not a

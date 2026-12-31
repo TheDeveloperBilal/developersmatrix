@@ -98,9 +98,9 @@ export const pageMetadata = {
     path: '/blog'
   },
   trends: {
-    title: 'Trend Radar: AI, Security and Social Media Reports 2026',
+    title: 'Trend Radar: AI, Security and Social Media Reports for 2027',
     description: 'Sourced trend reports on AI cybersecurity threats, AI side hustles, the TikTok algorithm and AI tools, each checked against primary sources and dated.',
-    keywords: ['tech trends 2026', 'AI trends', 'TikTok algorithm', 'AI side hustles', 'AI cybersecurity trends'],
+    keywords: ['tech trends 2027', 'AI trends', 'TikTok algorithm', 'AI side hustles', 'AI cybersecurity trends'],
     path: '/trends'
   },
   community: {
@@ -204,7 +204,7 @@ export const toolMetadata: Record<string, PageMetadataOptions> = {
       'build resume in minutes',
       'resume pdf export free',
       'programmer resume template',
-      'free resume creator 2026'
+      'free resume creator'
     ],
     path: '/tools/ai-resume-builder'
   },
@@ -259,7 +259,7 @@ export const toolMetadata: Record<string, PageMetadataOptions> = {
       'free salary calculator',
       'salary estimator',
       'tech salary checker online',
-      'software engineer salary 2026',
+      'software engineer salary',
       'developer pay calculator',
       'data scientist salary check',
       'devops salary estimator',
