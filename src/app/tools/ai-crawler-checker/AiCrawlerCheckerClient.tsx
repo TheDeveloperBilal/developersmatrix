@@ -24,15 +24,15 @@ const POLICIES = [
   },
   {
     id: "all",
-    label: "Allow every AI crawler",
+    label: "Allow every AI crawler on this list",
     code: `# Every AI crawler\n${group([...tokens("search"), ...tokens("user"), ...tokens("training")], "Allow: /")}`,
     note: "With no AI rules at all, these bots are already allowed. Adding them by name only helps if your group for all bots blocks something they should see.",
   },
   {
     id: "none",
-    label: "Block every AI crawler",
+    label: "Block every AI crawler on this list",
     code: `# Every AI crawler\n${group([...tokens("search"), ...tokens("user"), ...tokens("training")], "Disallow: /")}`,
-    note: "This also keeps you out of ChatGPT search, Claude search, Perplexity and Meta AI answers. Googlebot and Bingbot are left alone, so Google and Bing search are not affected.",
+    note: "This also keeps you out of ChatGPT search answers and limits what Claude, Perplexity and Meta AI can show from your pages. Googlebot and Bingbot are left alone, so Google and Bing search are not affected.",
   },
 ] as const;
 
@@ -42,7 +42,7 @@ function decisionText(r: BotResult, check: CrawlerCheck): string {
   if (r.verdict === "paused") return "robots.txt could not be read, so crawlers hold off";
   if (check.robots.state === "missing") return "No robots.txt, so everything is allowed";
   if (check.robots.state === "html") return "robots.txt is a web page, so no rules apply";
-  const where = r.group === "*" ? "the group for all bots" : r.group ? `its own group (User-agent: ${r.group})` : null;
+  const where = r.group === "*" ? "the group for all bots" : r.token === "Applebot" && /^googlebot/i.test(r.group ?? "") ? "the Googlebot group, which Applebot follows when it has none of its own" : r.group ? `its own group (User-agent: ${r.group})` : null;
   if (r.rule) return `${r.rule.type === "allow" ? "Allow" : "Disallow"}: ${r.rule.path}, line ${r.rule.line}, in ${where}`;
   if (!where) return "No group applies, so it is allowed";
   return `No rule in ${where} matches this page, so it is allowed`;
@@ -59,13 +59,13 @@ function summary(check: CrawlerCheck): { tone: "good" | "warn" | "bad"; text: st
           : "We could not reach robots.txt. If crawlers cannot reach it either, most of them hold off until they can.",
     };
   }
-  if (v("Googlebot") === "blocked") return { tone: "bad", text: "Googlebot is blocked here, which keeps this page out of Google Search, including its AI features." };
+  if (v("Googlebot") === "blocked") return { tone: "bad", text: "Googlebot is blocked here, so Google cannot read this page for Search or its AI features." };
   const searchBlocked = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "meta-webindexer"].filter((t) => v(t) === "blocked");
   const training = check.bots.filter((b) => BOT.get(b.token)?.purpose === "training");
   const trainingBlocked = training.filter((b) => b.verdict === "blocked").length;
   if (searchBlocked.length > 0) {
     const names = searchBlocked.map((t) => BOT.get(t)?.product ?? t);
-    return { tone: "warn", text: `This page is closed to ${names.join(", ")}, so it cannot be shown or linked in those AI answers.` };
+    return { tone: "warn", text: `This page is closed to ${names.join(", ")}, so those AI answers cannot use its text.` };
   }
   if (trainingBlocked === 0) return { tone: "good", text: "Every AI crawler we check may read this page, for search answers and for training." };
   return {

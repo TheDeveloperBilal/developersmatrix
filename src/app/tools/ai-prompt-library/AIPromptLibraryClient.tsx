@@ -656,7 +656,7 @@ function Builder({
         </div>
         <p className="!mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
           {p.kind === 'image'
-            ? 'Paste this into Midjourney, DALL·E, Stable Diffusion or the image tool you use.'
+            ? 'Paste this into Midjourney, ChatGPT Images, Stable Diffusion or the image tool you use.'
             : 'Works in ChatGPT, Claude, Gemini and other chat assistants. What you type here stays in your browser until you copy it or open it in one of them.'}
           {left > 0 ? ` ${left} blank${left === 1 ? ' is' : 's are'} still empty and will stay in brackets.` : ''}
         </p>

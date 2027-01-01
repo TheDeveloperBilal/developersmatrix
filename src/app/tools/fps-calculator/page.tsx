@@ -19,7 +19,7 @@ const GPU_COUNT = GPU_RATES.length;
 const GPU_MEASURED = GPU_RATES.filter((g) => g.source === "measured").length;
 const UPDATED = new Date(`${RATES_UPDATED}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const r = Math.round;
-const CORRECTED = GPU_RATES.filter((g) => g.note).map((g) => shortName(g.name));
+const CORRECTED = GPU_RATES.filter((g) => g.corrected).map((g) => shortName(g.name));
 
 // Every number quoted in the copy is computed from the same data the tool uses.
 const cards = currentCardsByFps();
@@ -59,7 +59,7 @@ const toolFaqs = [
   },
   {
     question: "How accurate is this FPS calculator?",
-    answer: `It uses published review results, not guesses. ${GPU_MEASURED} of the ${GPU_COUNT} graphics cards use Tom's Hardware benchmark results directly, and every result says whether its figures are measured, scaled or estimated. For the ${GAMES.length} games with their own results, the cards Tom's Hardware tested show their measured numbers, and the model behind the other cards lands typically within ${errLow}% to ${errHigh}% of those measured results. A single mid range card can still be off by up to about 20% in one game, and lower settings run faster than the settings tested.`,
+    answer: `It uses published review results, not guesses. ${GPU_MEASURED} of the ${GPU_COUNT} graphics cards use Tom's Hardware benchmark results, and every result says whether its figures are measured, scaled or estimated. For the ${GAMES.length} games with their own results, the cards Tom's Hardware tested show their measured numbers, and the model behind the other cards lands typically within ${errLow}% to ${errHigh}% of those measured results. A single mid range card can still be off by up to about 20% in one game, and lower settings run faster than the settings tested.`,
   },
   {
     question: "Does the processor affect FPS?",
@@ -300,7 +300,7 @@ export default function FpsCalculatorPage() {
                 <h2 className="mb-5 font-sora text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">How This FPS Calculator Works</h2>
                 <ol className="space-y-6">
                   {[
-                    ["Graphics card speed from reviews", `Frame rates for ${GPU_MEASURED} graphics cards come from Tom's Hardware's GPU benchmarks hierarchy: the average of 11 demanding games at Ultra settings at 1080p, 1440p and 4K. Other cards are read off our own hardware scale and marked as estimates.`],
+                    ["Graphics card speed from reviews", `Frame rates for ${GPU_MEASURED} graphics cards come from Tom's Hardware's GPU benchmarks hierarchy: the average of 11 demanding games at Ultra settings at 1080p, 1440p and 4K. Older cards, such as the GTX 1650, come from an older table in the same article, linked through the cards both tables share. The rest are read off our own hardware scale and marked as estimates.`],
                     ["Processor speed from reviews", "Processor results come from Tom's Hardware's CPU benchmarks hierarchy and are turned into the number of frames each processor can prepare in the same games. Close variants without their own review, such as the Ryzen 5 5600, are scaled from their measured sibling by boost clock."],
                     ["Results for single games", `For ${GAMES.length} popular games, Tom's Hardware also publishes each game's own average and 1% low for 14 current cards. Those cards show their measured numbers. Every other card is scaled by how the game ran compared with the 11 game average, and the processor side uses the frame rate the test processor reached in that game. Checked against the measured results, the model is typically within ${errLow}% to ${errHigh}%.`],
                     ["Putting them together", "Your frame rate sits close to the lower of the two numbers. Because the figures average many games, the calculator blends the two the way the review results do, so your result is a little under the lower number. This is the same model the bottleneck calculator uses, so the two tools always agree."],

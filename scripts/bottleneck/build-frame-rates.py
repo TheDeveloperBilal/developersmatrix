@@ -3,6 +3,9 @@
 Sources (numbers copied by hand, checked against the pages on 6 Nov 2026):
   GPU: Tom's Hardware GPU benchmarks hierarchy, rasterization table, updated
        24 June 2026. 11 games, geometric mean fps, Ryzen 7 9800X3D, Ultra.
+       Legacy table on page 2 of the same article (an older suite of games and an
+       older test PC, read 1 Jan 2027) for older cards, chained to the current
+       table through the cards they share (median ratio).
   CPU: Tom's Hardware CPU benchmarks hierarchy, updated 5 Oct 2026.
        Current table: RTX 5090, 17 games, 1080p, 9850X3D = 100.
        Legacy tables (2020 to 2022 suites) for older chips, chained to the
@@ -21,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = ROOT / 'src/lib/hardware/catalogue.ts'
 OUT = ROOT / 'src/lib/hardware/frame-rates.ts'
-UPDATED = '2026-11-11'
+UPDATED = '2027-01-01'
 
 src = CATALOGUE.read_text(encoding='utf-8').replace('\r', '')
 _pat = re.compile(r"name: '([^']+)', score: (\d+), brand: '(\w+)'(, integrated: true)?")
@@ -87,6 +90,39 @@ TOM_GPU = {
 # marked so the tools can say so.
 CORRECTED_1080 = {
     A+'RX 7600 XT': 'Its 1080p figure is corrected: the published 102 fps does not fit its 1440p result.',
+}
+
+# Legacy table: (1080p, 1440p, 4K) average fps at Ultra, None where the page has
+# no result. Cards far above the shared ones are left out, because the older test
+# processor held them back.
+TOM_GPU_OLD = {
+    N+'RTX 2080 Ti': (96.3, 75.6, 43.5), N+'RTX 2080 Super': (86.0, 66.1, 36.7),
+    N+'RTX 2080': (82.5, 63.2, None), N+'RTX 2070 Super': (77.4, 58.4, None),
+    N+'RTX 2070': (69.8, 51.8, None), N+'RTX 2060 Super': (65.5, 48.3, None),
+    N+'RTX 2060': (55.5, 40.1, None), N+'GTX 1660 Ti': (46.6, 33.3, None),
+    N+'GTX 1660 Super': (46.8, 33.3, None), N+'GTX 1660': (42.6, 30.3, None),
+    N+'GTX 1650 Super': (33.9, 21.2, None), N+'GTX 1650': (27.0, None, None),
+    N+'GTX 1630': (16.9, None, None), N+'GTX 1080 Ti': (66.4, 50.2, 29.5),
+    N+'GTX 1080': (53.0, 39.4, None), N+'GTX 1070 Ti': (51.1, 37.9, None),
+    N+'GTX 1070': (44.7, 33.1, None), N+'GTX 1060': (32.1, 23.0, None),  # 6 GB model
+    N+'GTX 1050 Ti': (19.8, None, None), N+'GTX 980 Ti': (35.9, 26.6, None),
+    N+'GTX 980': (28.9, None, None), N+'GTX 970': (26.5, None, None),
+    A+'RX 6700': (86.1, 62.8, 32.9), A+'RX 6500 XT': (30.6, 18.0, None),
+    A+'RX 6400': (24.1, None, None), A+'RX 5700 XT': (73.3, 53.1, 29.3),
+    A+'RX 5700': (64.5, 46.7, None), A+'RX 5600 XT': (57.8, 42.0, None),
+    A+'RX 5500 XT': (39.7, 28.2, None),  # 8 GB model
+    A+'RX Vega 64': (56.7, 41.6, 23.5), A+'RX Vega 56': (50.6, 37.0, None),
+    A+'RX 590': (39.3, 29.0, None), A+'RX 580': (35.3, 26.0, None),
+    A+'RX 570': (28.1, 19.9, None), A+'RX 560': (14.7, None, None),
+    'Intel Arc A770': (76.9, 59.8, 35.3), 'Intel Arc A750': (70.8, 53.7, 31.1),
+    'Intel Arc A580': (65.1, 48.8, 27.9), 'Intel Arc A380': (28.4, 19.5, None),
+}
+# The same table's figures for cards that the current table also has.
+TOM_GPU_SHARED = {
+    N+'RTX 3060 Ti': (90.7, 70.0, None), N+'RTX 3060': (72.3, 54.0, None),
+    N+'RTX 3050': (51.9, 38.5, None), N+'RTX 4060': (84.9, 61.2, 31.9),
+    A+'RX 7600': (82.0, 57.3, 29.1), A+'RX 6600 XT': (74.7, 52.2, None),
+    A+'RX 6600': (65.2, 44.8, None),
 }
 
 # Current table, 1080p, 9850X3D = 100
@@ -162,7 +198,7 @@ SIBLINGS = {
 }
 for k, (sib, a, b) in SIBLINGS.items(): assert k in CPUS, k
 
-for d in (TOM_GPU,):
+for d in (TOM_GPU, TOM_GPU_OLD, TOM_GPU_SHARED):
     for k in d: assert k in GPUS, k
 for d in (TOM_CPU_NOW, TOM_CPU_T1, TOM_CPU_T2):
     for k in d: assert k in CPUS, k
@@ -242,6 +278,12 @@ gpu_fps, gpu_src = {}, {}
 for k, f in TOM_GPU.items():
     gpu_fps[k] = gpu_capacity(k, f); gpu_src[k] = 'measured'
 
+# ---- Older cards: the legacy table, moved to the current suite's scale ------
+# 4K has only two shared cards, both 8 GB, so it is left to the estimate below.
+OLD_LINK = [st.median(TOM_GPU[k][i] / f[i] for k, f in TOM_GPU_SHARED.items()) for i in (0, 1)]
+log('legacy -> now', [round(x, 3) for x in OLD_LINK])
+older = {k: [(unblend(f[i] * OLD_LINK[i]) or f[i] * OLD_LINK[i]) if f[i] else None for i in (0, 1)] + [None] for k, f in TOM_GPU_OLD.items()}
+
 # ---- Fill the rest from our own score scale (power law fit) ---------------
 def powfit(xs, ys):
     lx = [math.log(x) for x in xs]; ly = [math.log(y) for y in ys]
@@ -263,9 +305,23 @@ log('gpu fits', [(round(a, 3), round(b, 3)) for a, b in gfits])
 def gpu_est(sc):
     near = sorted(TOM_GPU, key=lambda k: abs(math.log(GPUS[k][0] / sc)))[:5]
     return [st.median(gpu_fps[k][i] * (sc / GPUS[k][0]) ** gfits[i][1] for k in near) for i in range(3)]
+
+# An older card keeps its own results. The resolutions without one follow the
+# shape of the estimate for its class, moved to the level of its own 1080p.
+NOTES = dict(CORRECTED_1080)
+est = {k: gpu_est(sc) for k, (sc, b, integ) in GPUS.items() if k not in gpu_fps}
+for k, f in older.items():
+    shape = est[k]
+    gpu_fps[k] = [f[i] if f[i] else f[0] * shape[i] / shape[0] for i in range(3)]; gpu_src[k] = 'measured'
+    gaps = [n for n, v in zip(('1080p', '1440p', '4K'), f) if v is None]
+    NOTES[k] = "From Tom's Hardware's older test results, moved to the current scale. Its " + ' and '.join(gaps) + (' figures are' if len(gaps) > 1 else ' figure is') + ' our estimate.'
+# Everything else: the middle of the five closest cards with results of their
+# own, older cards included.
+REVIEWED = list(gpu_fps)
 for k, (sc, b, integ) in GPUS.items():
     if k in gpu_fps: continue
-    gpu_fps[k] = gpu_est(sc); gpu_src[k] = 'estimated'
+    near = sorted(REVIEWED, key=lambda c: abs(math.log(GPUS[c][0] / sc)))[:5]
+    gpu_fps[k] = [st.median(gpu_fps[c][i] * (sc / GPUS[c][0]) ** gfits[i][1] for c in near) for i in range(3)]; gpu_src[k] = 'estimated'
 
 xs = [CPUS[k][0] for k in cpu_rel if cpu_src[k] != 'sibling']; ys = [cpu_rel[k] for k in cpu_rel if cpu_src[k] != 'sibling']
 ca, cb = powfit(xs, ys)
@@ -287,6 +343,7 @@ lines = [
     '//',
     "// GPU figures: average fps at Ultra settings in Tom's Hardware's GPU benchmarks",
     '// hierarchy (11 games, updated 24 June 2026), with the test processor taken out.',
+    '// Older cards come from the older table in the same article, moved to this scale.',
     "// CPU figures: Tom's Hardware's CPU benchmarks hierarchy (updated 5 October 2026),",
     '// turned into the frames a processor can prepare in the same 11 game suite.',
     '// "sibling" = a close variant scaled by boost clock, "estimated" = read off our',
@@ -301,8 +358,10 @@ lines = [
     '  /** Frames per second the card can draw at 1080p, 1440p and 4K, Ultra settings (at least 1). */',
     '  fps: [number, number, number];',
     '  source: RateSource;',
-    '  /** Set when a published figure was corrected. Shown next to the result. */',
+    '  /** What to know about the figure. Shown next to the result. */',
     '  note?: string;',
+    '  /** A published figure that could not be right was corrected. */',
+    '  corrected?: boolean;',
     '}',
     '',
     'export interface CpuRate {',
@@ -326,12 +385,13 @@ lines = [
 for k, (sc, b, integ) in GPUS.items():
     f = gpu_fps[k]
     extra = ', integrated: true' if integ else ''
-    if k in CORRECTED_1080: extra += f', note: {q(CORRECTED_1080[k])}'
+    if k in NOTES: extra += f', note: {q(NOTES[k])}'
+    if k in CORRECTED_1080: extra += ', corrected: true'
     lines.append(f"  {{ name: {q(k)}, brand: {q(b)}{extra}, fps: [{max(1, round(f[0]))}, {max(1, round(f[1]))}, {max(1, round(f[2]))}], source: {q(gpu_src[k])} }},")
 lines += ['];', '', 'export const CPU_RATES: CpuRate[] = [']
 for k, (sc, b) in CPUS.items():
     extra = f', from: {q(cpu_sib[k])}' if k in cpu_sib and cpu_src[k] == 'sibling' else ''
     lines.append(f"  {{ name: {q(k)}, brand: {q(b)}, fps: {max(1, round(cpu_cap[k]))}, source: {q(SRC[cpu_src[k]])}{extra} }},")
 lines += ['];', '']
-OUT.write_text('\r\n'.join(lines), encoding='utf-8')
+OUT.write_text('\n'.join(lines), encoding='utf-8')
 log('wrote', OUT, len(GPUS), 'gpus', len(CPUS), 'cpus')

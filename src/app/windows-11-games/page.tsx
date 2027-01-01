@@ -37,8 +37,12 @@ const listOf = (items: ReactNode[]) =>
     <span key={i}>{i === 0 ? '' : i === items.length - 1 ? ' and ' : ', '}{item}</span>
   ));
 
-const TITLE = '2027 PC Games That Need Windows 11: Full List';
-const DESCRIPTION = `${eleven} of the ${named} tracked 2027 PC games with a listed Windows version need Windows 11. Plus what ${count(sum((g) => g.reviews10))} Steam reviews from Windows 10 PCs show.`;
+const reviews10 = sum((g) => g.reviews10);
+const released = inWords(WINDOWS_10_REVIEWS.length);
+const Released = released[0].toUpperCase() + released.slice(1);
+
+const TITLE = 'Games That Require Windows 11: Do They Run on Windows 10?';
+const DESCRIPTION = `${Released} released games list Windows 11, yet ${count(reviews10)} Steam reviews came from Windows 10 PCs. See each game, plus every 2027 PC game we track.`;
 const URL = `${siteConfig.url}${PAGE_PATH}`;
 const PUBLISHED_ON = '2026-12-31';
 
@@ -55,8 +59,7 @@ export const metadata: Metadata = {
 };
 
 const SOURCES = {
-  cdpr: 'https://support.cdprojektred.com/en/witcher-3/pc/installation-sp/issue/2975/windows-10-end-of-support',
-  witcherPress: 'https://gamerant.com/the-witcher-3-pc-windows-10-11-support-2027/',
+  witcher: 'https://support.cdprojektred.com/en/witcher-3/pc/sp-technical/issue/3000/updated-pc-requirements-for-the-witcher-3-wild-hunt',
   pragmata: 'https://steamcommunity.com/app/3357650/discussions/0/686365984769044789/',
   requiem: 'https://steamcommunity.com/app/3764200/discussions/0/797842431111336572/',
   reviewApi: 'https://partner.steamgames.com/doc/webapi/IUserReviewsService',
@@ -85,6 +88,36 @@ function GameLink({ game }: { game: TrackedGame }) {
   return <a href={`#${game.id}`} className={link}>{game.name}</a>;
 }
 
+const byName = (name: string) => WINDOWS_10_REVIEWS.find((g) => g.name === name)!;
+const requiem = byName('Resident Evil Requiem');
+const pragmata = byName('Pragmata');
+const silentHill = byName('Silent Hill f');
+
+/* One answer for each game people ask about. Say what the maker lists, what the
+   reviews show and any known trouble. Never promise that a game will run. */
+const GAME_ANSWERS: { q: string; a: ReactNode }[] = [
+  {
+    q: 'Does Resident Evil Requiem run on Windows 10?',
+    a: <>For many people it does, without support. Capcom lists Windows 11. {count(requiem.reviews10)} Steam reviews came from Windows 10 PCs, {count(requiem.over2h)} of them after two hours of play or more, and {percent(requiem.liked10, requiem.reviews10)}% recommend it. In one <Src href={SOURCES.requiem}>Steam forum thread</Src> from April, a player said it ran great on Windows 10 until it began to crash, while another reported nearly 50 hours there without one. The parts it needs are on our <Link href="/tools/can-you-run-it/resident-evil-requiem" className={link}>Resident Evil Requiem page</Link>.</>,
+  },
+  {
+    q: 'Does Pragmata run on Windows 10?',
+    a: <>Often, going by {count(pragmata.reviews10)} reviews from Windows 10 PCs, {percent(pragmata.liked10, pragmata.reviews10)}% of them positive. Capcom lists Windows 11 here too. In one Steam forum thread about the <Src href={SOURCES.pragmata}>demo</Src>, ten people said it worked on Windows 10 and three said it did not.</>,
+  },
+  {
+    q: 'Does Silent Hill f run on Windows 10?',
+    a: <>Konami lists Windows 11. {count(silentHill.reviews10)} reviews came from Windows 10 PCs and {percent(silentHill.liked10, silentHill.reviews10)}% recommend it, close to the {percent(silentHill.liked11, silentHill.reviews11)}% on Windows 11.</>,
+  },
+  {
+    q: 'Does Nioh 3 run on Windows 10?',
+    a: <>This is the one to be careful with. Only {percent(nioh.liked10, nioh.reviews10)}% of its Windows 10 reviewers recommend it, against {percent(nioh.liked11, nioh.reviews11)}% on Windows 11. PCs that stayed on Windows 10 may have older parts too, so we cannot say Windows is the reason.</>,
+  },
+  {
+    q: 'Does The Witcher 3 Remastered run on Windows 10?',
+    a: <>We cannot give you a yes. The Remaster came out on September 29, 2026, and CD Projekt Red no longer officially supports Windows 10. Its support page says that <Src href={SOURCES.witcher}>does not mean the game will stop running</Src> there with the next update, but it no longer tests on Windows 10 and cannot guarantee that the game works. Steam reviews from Windows 10 players say both that it works and that it does not. If it fails, the same page says you can go back to version 4.04 or the older Classic 1.32, depending on your platform.</>,
+  },
+];
+
 /* Games already out that check Secure Boot or TPM. Publisher pages only. */
 const LOCKED = [
   {
@@ -101,15 +134,9 @@ const LOCKED = [
   },
   {
     game: 'Valorant',
-    ten: 'Secure Boot and TPM 2.0 from Ascendant rank up, since December 11. Riot says more ranks follow in early 2027.',
+    ten: 'Secure Boot and TPM 2.0 from Ascendant rank up, since December 11, 2026. Riot Support lists Korea as an exception. More ranks follow in early 2027.',
     eleven: 'Secure Boot and TPM 2.0 at every rank',
     sources: [['Riot Support', SOURCES.valorant], ['Patch notes 13.11', SOURCES.valorantPatch]],
-  },
-  {
-    game: 'EA Sports FC 27',
-    ten: 'EA does not say',
-    eleven: 'Secure Boot',
-    sources: [['EA Help', SOURCES.eaSecureBoot]],
   },
 ];
 
@@ -121,7 +148,7 @@ export default function Windows11GamesPage() {
   return (
     <>
       <ArticleSchema
-        headline="2027 PC Games That Need Windows 11"
+        headline={TITLE}
         description={DESCRIPTION}
         author={siteAuthor.name}
         datePublished={PUBLISHED_ON}
@@ -130,7 +157,7 @@ export default function Windows11GamesPage() {
         url={URL}
         articleSection="PC gaming"
       />
-      <BreadcrumbSchema items={[{ name: 'Home', url: siteConfig.url }, { name: '2027 PC Games That Need Windows 11', url: URL }]} />
+      <BreadcrumbSchema items={[{ name: 'Home', url: siteConfig.url }, { name: 'Games that require Windows 11', url: URL }]} />
       <DatasetSchema
         name="2027 PC games by minimum Windows version"
         description={`${total} PC games due in 2027 with the Windows version, storage, memory and SSD rule on their Steam listing, and the date each listing was read.`}
@@ -152,14 +179,14 @@ export default function Windows11GamesPage() {
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pt-16 lg:px-8">
           <header className="grid gap-x-12 gap-y-6 lg:grid-cols-[1.05fr_1fr]">
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
-              2027 PC Games That Need Windows 11
+              Games That Require Windows 11: Do They Run on Windows 10?
             </h1>
             <div>
               <p className="text-lg leading-relaxed text-slate-700">
-                We track {total} PC games due in 2027. {named} of them name a Windows version so far, and {eleven} of those ask for Windows 11. The other {ten} still accept Windows 10.
+                Many do, though no publisher promises it. {Released} released games we checked list Windows 11 as the minimum, and {count(reviews10)} of their Steam reviews came from Windows 10 PCs.
               </p>
               <p className="mt-3 leading-relaxed text-slate-700">
-                Released games with a Windows 11 minimum often start on Windows 10 anyway. <a href="#refuse" className={link}>See what {count(sum((g) => g.reviews10))} Steam reviews show</a>.
+                More are coming. We track {total} PC games due in 2027. {named} name a Windows version so far, and {eleven} of those ask for Windows 11. <a href="#games-title" className={link}>See the 2027 list</a>.
               </p>
               <p className="mt-4 text-sm text-slate-600">
                 Kept by <Link href="/about" className={link}>{siteAuthor.name}</Link>. Every listing last read on {day(LAST_CHECKED)}.
@@ -167,26 +194,13 @@ export default function Windows11GamesPage() {
             </div>
           </header>
 
-          <p className="mt-8 max-w-4xl text-[0.9375rem] leading-relaxed text-slate-700">
-            <strong className="font-semibold text-slate-900">Windows 11 is the minimum for: </strong>
-            {listOf(needs11.map((g) => <><GameLink game={g} /> ({g.date ? day(g.date, false) : 'no day yet'})</>))}.
-          </p>
-
-          <div className="mt-10">
-            <TrackerClient />
-          </div>
-
-          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-slate-600">
-            Dates are the US ones Steam shows, so a game can unlock a day later where you live. TBD means the publisher has not filled that line in, and we leave it empty until it does.
-          </p>
-
-          <section aria-labelledby="refuse" className="mt-24 grid gap-x-12 gap-y-8 lg:grid-cols-[22rem_1fr]">
+          <section aria-labelledby="refuse" className="mt-14 grid gap-x-12 gap-y-8 lg:grid-cols-[22rem_1fr]">
             <div>
-              <H2 id="refuse">Will a Windows 11 game refuse to start on Windows 10?</H2>
+              <H2 id="refuse">Can new games run on Windows 10?</H2>
             </div>
             <div className="min-w-0">
               <p className="max-w-2xl text-lg leading-relaxed text-slate-800">
-                Usually it starts, but nobody promises it. We counted the Steam reviews of {inWords(WINDOWS_10_REVIEWS.length)} released games that list Windows 11 as the minimum. {count(sum((g) => g.reviews10))} came from Windows 10 PCs, and {count(sum((g) => g.over2h))} of those were written after two hours of play or more.
+                Most of the 2027 games we track that name a Windows version still accept Windows 10. For those that ask for Windows 11, the Steam reviews are the best evidence we found. We counted them for {released} released games. {count(reviews10)} came from Windows 10 PCs, and {count(sum((g) => g.over2h))} of those were written after two hours of play or more.
               </p>
               <table className="table-stack table-stack--block mt-6 w-full border-y border-slate-900/10 text-left text-[0.9375rem]">
                 <caption className="sr-only">Steam reviews from Windows 10 PCs for released games that list Windows 11 as the minimum</caption>
@@ -201,8 +215,8 @@ export default function Windows11GamesPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-900/10 border-t border-slate-900/10 tabular-nums">
                   {WINDOWS_10_REVIEWS.map((g) => (
-                    <tr key={g.steamId}>
-                      <th scope="row" className="py-4 pr-6 font-semibold text-slate-900"><Src href={steamUrl(g.steamId)}>{g.name}</Src></th>
+                    <tr key={g.steamId} className="max-sm:!grid max-sm:grid-cols-2 max-sm:gap-x-4">
+                      <th scope="row" className="py-4 pr-6 font-semibold text-slate-900 max-sm:col-span-2"><Src href={steamUrl(g.steamId)}>{g.name}</Src></th>
                       <td data-label="Reviews from Windows 10" className="py-4 pr-6 text-slate-900">{count(g.reviews10)}</td>
                       <td data-label="Played two hours or more" className="py-4 pr-6 text-slate-700">{count(g.over2h)} ({percent(g.over2h, g.reviews10)}%)</td>
                       <td data-label="Recommend it on Windows 10" className="py-4 pr-6 text-slate-700">{percent(g.liked10, g.reviews10)}%</td>
@@ -215,23 +229,38 @@ export default function Windows11GamesPage() {
                 Counted on {day(REVIEWS_COUNTED_ON)} with <Src href={SOURCES.reviewApi}>Steam&rsquo;s own review data</Src>, all languages. Attaching a PC to a review is optional, and only {Math.min(...attached)}% to {Math.max(...attached)}% of these games&rsquo; reviews name Windows 10 or 11. Someone whose game never opened may have taken the refund and written nothing. Steam provides the data as is, with no warranty, and Valve has no part in this page.
               </p>
 
-              <h3 className="mt-10 text-lg font-semibold text-slate-900">Starting is not the same as running well</h3>
-              <div className="mt-2 max-w-2xl space-y-4 leading-relaxed text-slate-700">
+              <div className="mt-10 max-w-2xl space-y-8 leading-relaxed text-slate-700">
+                {GAME_ANSWERS.map((g) => (
+                  <div key={g.q}>
+                    <h3 className="text-lg font-semibold text-slate-900">{g.q}</h3>
+                    <p className="mt-2">{g.a}</p>
+                  </div>
+                ))}
                 <p>
-                  Nioh 3 is the warning in that table, with {percent(nioh.liked10, nioh.reviews10)}% recommending it on Windows 10 against {percent(nioh.liked11, nioh.reviews11)}% on Windows 11. PCs that stayed on Windows 10 may have older parts too, so we cannot say Windows is the reason. On the Steam forum, one player who had <Src href={SOURCES.requiem}>Resident Evil Requiem running on Windows 10</Src> began to crash after a later update, and two of seven people could not get the <Src href={SOURCES.pragmata}>Pragmata demo</Src> to work.
-                </p>
-                <p>
-                  An update can also shut the door. CD Projekt Red <Src href={SOURCES.cdpr}>no longer tests its games on Windows 10</Src>, and GameRant warns that <Src href={SOURCES.witcherPress}>a future update to The Witcher 3</Src> could stop it from starting there. If that happens, do not expect support to help.
-                </p>
-                <p>
-                  We have not run any of these games ourselves. Games from the list above join the table after they come out.
+                  We have not run any of these games ourselves. Games from the 2027 list below join the table after they come out.
                 </p>
               </div>
             </div>
           </section>
 
+          <p className="mt-24 max-w-4xl text-[0.9375rem] leading-relaxed text-slate-700">
+            <strong className="font-semibold text-slate-900">2027 games that require Windows 11: </strong>
+            {listOf(needs11.map((g) => <><GameLink game={g} /> ({g.date ? day(g.date, false) : 'no day yet'})</>))}.
+          </p>
+
+          <div className="mt-10">
+            <TrackerClient />
+          </div>
+
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Dates are the ones the publisher announced. A game can unlock some hours earlier or later where you live. TBD means the publisher has not filled that line in, and we leave it empty until it does.
+          </p>
+
           <section aria-labelledby="before" className="mt-24">
-            <H2 id="before">Still on Windows 10? Do this before you buy</H2>
+            <H2 id="before">Is Windows 10 still good for gaming in 2027?</H2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-800">
+              For most games, yes, for now. {ten} of the {named} games we track that name a Windows version still accept Windows 10, and Microsoft sends security updates until October 12, 2027 if you enroll. The big publishers are leaving first, so do these four things before you buy.
+            </p>
             <ol className="mt-8 grid gap-px overflow-clip rounded-3xl border border-slate-900/10 bg-slate-900/10 md:grid-cols-2">
               {[
                 {
@@ -248,7 +277,7 @@ export default function Windows11GamesPage() {
                 },
                 {
                   t: 'Expect less from Nvidia drivers',
-                  b: <>Nvidia planned its last regular Windows 10 driver for October 2026. After that come security fixes every quarter until October 2029, with no promise of tuning for new games. <Src href={SOURCES.nvidia}>igor&rsquo;sLAB on Nvidia&rsquo;s plan</Src></>,
+                  b: <>Nvidia planned its last regular Windows 10 driver for October 2026. After that come security fixes every quarter until October 2029, or October 2028 for GTX 900 and GTX 10 cards, with no promise of tuning for new games. <Src href={SOURCES.nvidia}>igor&rsquo;sLAB on Nvidia&rsquo;s plan</Src></>,
                 },
               ].map((s, i) => (
                 <li key={s.t} className="bg-[#f8f9fb] p-6 sm:p-8">
@@ -261,9 +290,9 @@ export default function Windows11GamesPage() {
 
           <section aria-labelledby="secure-boot" className="mt-24 grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_22rem]">
             <div className="min-w-0">
-              <H2 id="secure-boot">Which games need Secure Boot or TPM 2.0?</H2>
+              <H2 id="secure-boot">Which games require Secure Boot or TPM 2.0?</H2>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-800">
-                None of the {onSteam} listings above mentions either one yet. The games that check for them today are online shooters and EA Sports FC, where anti cheat software asks for it.
+                None of the {onSteam} listings above mentions either one yet. The games that check for them today are mostly online shooters, where anti cheat software asks for it.
               </p>
               <table className="table-stack table-stack--block mt-6 w-full border-y border-slate-900/10 text-left text-[0.9375rem]">
                 <thead>
@@ -341,7 +370,7 @@ export default function Windows11GamesPage() {
                   For scale, {STEAM_SURVEY.windows10}% of PCs in <Src href={STEAM_SURVEY.url}>Steam&rsquo;s {STEAM_SURVEY.month} survey</Src> still ran Windows 10, and {STEAM_SURVEY.under250GbFree}% had less than 250 GB free, which is what {biggest.name} asks for. The survey is voluntary, and its shares cannot be added together.
                 </p>
                 <p>
-                  <Src href={SOURCES.arab}>ArabHardware</Src> checked 11 of these games on December 23, 2026, mostly to match graphics cards. Its Windows versions agree with ours on all 11.
+                  <Src href={SOURCES.arab}>ArabHardware</Src> checked 11 of these games on December 23, 2026, mostly to match graphics cards. 
                 </p>
                 <p>
                   Seen a listing change, or tried one of these on Windows 10? <a href={`mailto:info@developersmatrix.com?subject=${encodeURIComponent('Windows 11 game tracker')}&body=${encodeURIComponent('Game:\nWindows version:\nGraphics card:\nDid it run:\nLink, if there is one:\n')}`} className={link}>Tell us by email</a>. We check it before anything goes on the page.

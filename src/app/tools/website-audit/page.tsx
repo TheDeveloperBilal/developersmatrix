@@ -7,7 +7,7 @@ import { SidebarAd, InContentAd } from '@/components/ads/AdBanner';
 import { generatePageMetadata } from '@/lib/seo/metadata';
 import WebsiteAuditClient from './WebsiteAuditClient';
 import { TOOLS_LABEL } from "@/lib/home-data";
-import { NAMED_CHECK_COUNT, CHECK_GROUPS, CHECK_DEFINITIONS } from '@/lib/website-audit/check-catalogue';
+import { NAMED_CHECK_COUNT, TIP_CHECK_COUNT, isTipCheck, CHECK_GROUPS, CHECK_DEFINITIONS } from '@/lib/website-audit/check-catalogue';
 
 // Every named test in the report, grouped the way the report groups them.
 // Read from the check catalogue, so this list can never drift from the tool.
@@ -21,7 +21,7 @@ export const metadata: Metadata = generatePageMetadata({
   description: `Free website audit tool: ${NAMED_CHECK_COUNT} checks for SEO, speed, mobile and security, plus Core Web Vitals. Get a score out of 100 and a fix list. No signup.`,
   keywords: ['audit website online', 'website audit tool online', 'website audit', 'audit website', 'audit a website', 'website auditor tool online', 'site audit online', 'site auditor online', 'audit checker', 'online website audit', 'web site audit', 'website auditor', 'web audit tool', 'website code audit', 'audit my website', 'audit of website', 'free website audit tool', 'website health check free', 'seo audit tool online', 'technical seo audit free', 'seo score checker', 'website performance checker', 'google core web vitals checker', 'website speed test tool', 'mobile friendly test tool', 'accessibility audit tool free', 'website security scanner free', 'free website analyzer', 'website grader', 'grade my website'],
   path: "/tools/website-audit",
-  modifiedTime: "2026-12-31",
+  modifiedTime: "2027-01-01",
 });
 
 const toolFaqs = [
@@ -31,7 +31,7 @@ const toolFaqs = [
   },
   {
     question: "Is this a website grader?",
-    answer: "Yes. A website grader scores your site out of 100 and tells you what is holding the score down. That is exactly what this tool does, across seven scored areas: SEO, technical, performance, security, content, accessibility and mobile. Conversion tips are listed separately and do not change the grade, and Google Core Web Vitals are shown next to the report. The difference is what happens after the grade. Most website graders show you a number and then ask for your email to see the detail. You get the full breakdown here, every failing check with the specific fix, with no signup."
+    answer: "Yes. A website grader scores your site out of 100 and tells you what is holding the score down. That is exactly what this tool does, across seven scored areas: SEO, technical, performance, security, content, accessibility and mobile. Tips are marked and do not change the grade, and Google Core Web Vitals are shown next to the report. The difference is what happens after the grade. Some website graders show you a number and then ask for your email to see the detail. You get the full breakdown here, every failing check with the specific fix, with no signup."
   },
   {
     question: "How is a website grade calculated?",
@@ -39,7 +39,7 @@ const toolFaqs = [
   },
   {
     question: "What does the website audit tool check?",
-    answer: `Our website audit tool runs ${NAMED_CHECK_COUNT} named checks across seven scored areas. SEO covers title tags, meta descriptions, H1 and headings, image alt text, keyword use in the title, favicon, doctype, charset, deprecated HTML, canonical tags, noindex, nofollow, structured data and Open Graph. Technical covers robots.txt (read the way Google reads it), the XML sitemap, redirects, broken links (we request the links on the pages we scan, up to 40 internal and 20 outbound), the 404 page and soft 404s, www and non www versions, meta refresh, hreflang, duplicate titles and URL structure. Performance looks at server response, HTML and DOM size, render blocking files, image sizes and formats, lazy loading, compression, caching, minified CSS and JavaScript, inline CSS, CDN use and HTTP/2. Security checks HTTPS and the http to https redirect, HSTS, Content Security Policy and other headers, mixed content, open directory listings and insecure forms. Accessibility covers form labels, page language, link text, landmarks, hidden focusable elements and heading order. Content looks at word count, readability (English only), keyword stuffing and trust signals. Mobile checks the viewport, responsive CSS and theme colour, and Google PageSpeed adds a mobile snapshot. Tips that do not change the score cover conversion, analytics, social profile links, SPF and DMARC email records, ads.txt and whether AI search crawlers can read your site. We do not measure font size, tap targets or colour contrast, because those need a real browser.`
+    answer: `Our website audit tool runs ${NAMED_CHECK_COUNT} named checks, and ${NAMED_CHECK_COUNT - TIP_CHECK_COUNT} of them count toward the score in seven areas. SEO covers title tags, meta descriptions, H1 and headings, image alt text, keyword use in the title, favicon, doctype, charset, deprecated HTML, canonical tags, noindex, nofollow, structured data and Open Graph. Technical covers robots.txt (read with the same rules Google uses), the XML sitemap, redirects, broken links (we request the links on the pages we scan, up to 40 internal and 20 outbound), the 404 page and soft 404s, www and non www versions, meta refresh, hreflang, duplicate titles and URL structure. Performance looks at server response, HTML and DOM size, render blocking files, image sizes and formats, lazy loading, compression, caching, minified CSS and JavaScript, inline CSS and HTTP/2. Security checks HTTPS and the http to https redirect, HSTS, Content Security Policy and other headers, mixed content, open directory listings and insecure forms. Accessibility covers form labels, page language, link text, landmarks, hidden focusable elements and heading order. Content looks at word count, readability (English only) and keyword stuffing. Mobile checks the viewport, responsive CSS and theme colour, and Google PageSpeed adds a mobile snapshot. Tips that do not change the score cover conversion, trust signals, analytics, CDN use, social profile links, email addresses shown as plain text, links that open other sites in a new tab, SPF and DMARC email records, ads.txt and whether AI search crawlers can read your site. We do not measure font size, tap targets or colour contrast, because those need a real browser.`
   },
   {
     question: "How accurate is this compared to Google Lighthouse?",
@@ -47,7 +47,7 @@ const toolFaqs = [
   },
   {
     question: "Will fixing audit issues actually improve my Google rankings?",
-    answer: "They can, but nothing guarantees rankings. Fixes such as adding a missing title tag, repairing broken internal links or removing a stray noindex take away things that hold a page back. Google has to recrawl a page before it sees a fix, which can take days or weeks. HTTPS is a light ranking signal. Other security headers protect your visitors but are not ranking factors. We order every fix by severity so you start with what matters most."
+    answer: "They can, but nothing guarantees rankings. Fixes such as adding a missing title tag, repairing broken internal links or removing a stray noindex take away things that hold a page back. Google has to recrawl a page before it sees a fix, which can take days or weeks. Google named HTTPS as a ranking signal in 2014. Other security headers protect your visitors but are not ranking factors. We order every fix by severity so you start with what matters most."
   },
   {
     question: "How often should I run a website audit?",
@@ -55,7 +55,7 @@ const toolFaqs = [
   },
   {
     question: "Does this work for WordPress, Shopify, Next.js, and other platforms?",
-    answer: "Yes. Any publicly accessible website works regardless of the technology stack underneath. We read the HTML your server sends, so the platform itself does not matter. WordPress sites often struggle with plugin bloat and caching misconfiguration. Shopify stores frequently have image optimization issues and heavy third party scripts. Next.js and React applications commonly face hydration problems and missing meta tags. We do not run JavaScript, so if content only appears after scripts run, the audit flags it."
+    answer: "Yes. Any public website works, whatever it is built with, as long as it lets our scanner in. In our October 2026 study, 33 of 255 sites blocked it. We read the HTML your server sends, so the platform itself does not matter. WordPress sites often struggle with plugin bloat and caching misconfiguration. Shopify stores frequently have image optimization issues and heavy third party scripts. Next.js and React applications commonly face hydration problems and missing meta tags. We do not run JavaScript, so if content only appears after scripts run, the audit flags it."
   },
   {
     question: "What is a good website audit score?",
@@ -71,7 +71,7 @@ const toolFaqs = [
   },
   {
     question: "How much does a website audit cost?",
-    answer: "Anything from nothing to several thousand dollars. In a WebFX survey of 250 US businesses, 43% paid $101 to $750 for an SEO audit and 22% paid more than $2,500. Free tools such as this one, Google Lighthouse and Search Console cover the technical basics. If you want paid software, Screaming Frog is free up to 500 URLs and then €245 a year, Ahrefs plans start at $129 a month, and the Semrush SEO plan is $139 a month. We checked those prices on 31 December 2026. For a small site, start with a free audit and Search Console, and pay only when you need a full crawl, backlink data or a person to judge the findings."
+    answer: "Anything from nothing to several thousand dollars. In a WebFX survey of 250 US businesses, 43% paid $101 to $750 for an SEO audit and 22% paid more than $2,500. Free tools such as this one, Google Lighthouse and Search Console cover the technical basics. If you want paid software, Screaming Frog is free up to 500 URLs and then €245 a year, Ahrefs plans start at $29 a month, and the Semrush SEO plan is $139 a month. We checked those prices on 31 December 2026. For a small site, start with a free audit and Search Console, and pay only when you need a full crawl, backlink data or a person to judge the findings."
   },
   {
     question: "Can I audit a single URL instead of my entire website?",
@@ -79,7 +79,7 @@ const toolFaqs = [
   },
   {
     question: "What is the best online website auditor for small businesses?",
-    answer: `It depends on the size of the site and what you need to know. For a small site, start with free tools. We make this one, so weigh that as you like: it runs ${NAMED_CHECK_COUNT} named checks on up to 5 pages and gives you the fix for each finding, with no subscription. Google Lighthouse is also free and is the better choice for measuring speed on a single page. Search Console is the only one that shows what Google has indexed. If you need to crawl a whole site, Screaming Frog is free up to 500 URLs and €245 a year after that. Ahrefs and Semrush cost from $129 and $139 a month, which only makes sense if you also need backlink data or rank tracking.`
+    answer: `It depends on the size of the site and what you need to know. For a small site, start with free tools. We make this one, so weigh that as you like: it runs ${NAMED_CHECK_COUNT} named checks on up to 5 pages and gives you the fix for each finding, with no subscription. Google Lighthouse is also free and is the better choice for measuring speed on a single page. Search Console is the only one that shows what Google has indexed. If you need to crawl a whole site, Screaming Frog is free up to 500 URLs and €245 a year after that. Ahrefs and Semrush cost from $29 and $139 a month, which only makes sense if you also need backlink data or rank tracking.`
   },
   {
     question: "Why is my website audit score low?",
@@ -87,7 +87,7 @@ const toolFaqs = [
   },
   {
     question: "Can I audit a competitor's website?",
-    answer: "Yes. The tool audits any publicly accessible URL. Enter any website address to see its technical health score, identify weaknesses in its SEO foundation, and compare it with your own site."
+    answer: "Yes. The tool audits any public page that does not block our scanner. Enter any website address to see its technical health score, identify weaknesses in its SEO foundation, and compare it with your own site."
   },
   {
     question: "How is this different from Google Search Console?",
@@ -135,7 +135,7 @@ const CHECKLIST = [
     what: 'Meta Title, Meta Description, H1, Canonical Tag, Robots.txt, XML Sitemap and Structured Data tests.',
     items: [
       'Unique title tag on every page (50 to 60 characters)',
-      'Unique meta description (120 to 158 characters)',
+      'Unique meta description (about 120 to 160 characters)',
       'One H1 per page, headings in order',
       'Canonical tag on every page',
       'XML sitemap submitted to Google Search Console',
@@ -193,7 +193,7 @@ const CHECKLIST = [
 const PROBLEMS = [
   { title: 'Slow Server Response Times', text: 'If your server takes over 800 milliseconds to respond, you have lost time before the page even starts loading. Cheap shared hosting, slow databases and missing caching are the usual causes. The audit measures Time to First Byte so you can see whether the delay is on the server or in the page itself.' },
   { title: 'Unoptimized Images', text: 'Serving a 2MB hero image as a PNG is one of the most common reasons a page is slow. WebP and AVIF files are usually far smaller at the same quality, responsive images with srcset serve the right size for each screen, and lazy loading delays images below the fold. The audit checks lazy loading, whether images declare their width and height, and whether they are served as WebP or AVIF.' },
-  { title: 'Missing or Duplicate Meta Descriptions', text: 'Google often uses the meta description for the search result snippet. Without one, Google picks text from the page that may not earn the click. Every important page should have a unique description between 120 and 158 characters.' },
+  { title: 'Missing or Duplicate Meta Descriptions', text: 'Google sometimes uses the meta description for the search result snippet. Without one, Google picks text from the page that may not earn the click. Every important page should have its own description. Google sets no length limit, but it cuts long ones to fit the screen, so we suggest about 120 to 160 characters.' },
   { title: 'Broken Internal Links and Orphan Pages', text: 'Broken links send visitors to a dead end. Pages with no internal links pointing to them are harder for Google to find, and nothing on your site says they matter. The audit requests the links on the pages it scans, up to 40 internal and 20 outbound per audit, and lists each broken one with the page it was found on. Finding orphan pages takes a full crawl, which this tool does not do.' },
   { title: 'Missing Schema Markup', text: 'Structured data helps Google understand your content, and some types can earn a richer search result. Article, BreadcrumbList and Organization markup suit most content sites, and Product markup suits shops. FAQ markup does no harm, but Google stopped showing FAQ rich results in May 2026. The audit checks whether structured data is present and readable.' },
   { title: 'Poor Accessibility', text: 'Missing alt text, form fields without labels, low contrast and keyboard traps shut out visitors who rely on assistive technology, and in many places accessibility is also a legal requirement under standards such as WCAG 2.1 AA.' },
@@ -216,7 +216,7 @@ const PLATFORMS = [
 const PHASES = [
   { title: 'Phase 1: Critical Fixes (Do These Today)', steps: [
     'Fix broken links first. They send visitors to a dead end, and the report lists the exact URLs.',
-    'Add missing meta descriptions, written for the reader, between 120 and 158 characters.',
+    'Add missing meta descriptions, written for the reader, about 120 to 160 characters long.',
     'Move the site to HTTPS if it is not already there. Browsers mark plain HTTP pages as not secure.',
     'Add missing alt text to images. Screen readers need it, and image search relies on it.',
     'Add a canonical tag to every page to prevent duplicate content problems, especially on filtered pages.',
@@ -386,10 +386,10 @@ export default function WebsiteAuditPage() {
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mt-10 mb-3">Free Website Grader: How the Grade Is Calculated</h3>
           <div className="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
             <p>
-              A <strong>website grader</strong> gives your site a number out of 100. That number is only useful if you can see what produced it. Most graders show you the score, colour it red, and then ask for your email before they will tell you which checks failed. This one does not. Enter a URL and you get the grade and the full breakdown in the same screen, with no signup.
+              A <strong>website grader</strong> gives your site a number out of 100. That number is only useful if you can see what produced it. Some graders show you the score and then ask for your email before they will tell you which checks failed. This one does not. Enter a URL and you get the grade and the full breakdown in the same screen, with no signup.
             </p>
             <p>
-              The grade comes from {NAMED_CHECK_COUNT} named checks across seven scored categories. Every finding has a severity (critical, high, medium or low) and costs points in its category, and a problem found on every page costs more than one found on a single page. Small low priority notes are capped per category, so a pile of minor notes cannot sink a score. The categories are then weighted: SEO 22%, Technical 18%, Performance 15%, Security 12%, Content 12%, Accessibility 11% and Mobile 10%. Performance is half our own checks and half Google's mobile PageSpeed score when Google returns one. Weak categories pull the grade down more than strong ones push it up. Any critical finding, such as no HTTPS or robots.txt blocking Googlebot, caps the grade at 45, and two or more cap it at 35.
+              The report has {NAMED_CHECK_COUNT} named checks. {NAMED_CHECK_COUNT - TIP_CHECK_COUNT} of them can change the grade, in seven scored categories. The other {TIP_CHECK_COUNT} only give tips. Every finding has a severity (critical, high, medium or low) and costs points in its category, and a problem found on every page costs more than one found on a single page. Small low priority notes are capped per category, so a pile of minor notes cannot sink a score. The categories are then weighted: SEO 22%, Technical 18%, Performance 15%, Security 12%, Content 12%, Accessibility 11% and Mobile 10%. Performance is half our own checks and half Google's mobile PageSpeed score when Google returns one. Weak categories pull the grade down more than strong ones push it up. Any critical finding, such as no HTTPS or robots.txt blocking Googlebot, caps the grade at 45, and two or more cap it at 35.
             </p>
             <p>
               The audit also notes whether AI search crawlers can read your site, but only as a tip that does not change the grade. For the full picture, the{' '}
@@ -534,7 +534,7 @@ export default function WebsiteAuditPage() {
                 Free Website Health Check: Every Test in the Report
               </h2>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                A website health check is only as good as the tests behind it, so here is the full list. These are the {NAMED_CHECK_COUNT} named tests in your report, grouped the way the report shows them. Each one comes back as passed, warning, failed or not checked. Not checked means the test could not run on that audit, for example when a request to your server failed, and it is never shown as a pass. Tests marked tip are suggestions for turning visitors into customers: they appear in the report but do not change your score.
+                A website health check is only as good as the tests behind it, so here is the full list. These are the {NAMED_CHECK_COUNT} named tests in your report, grouped the way the report shows them. Each one comes back as passed, warning, failed or not checked. Not checked means the test could not run on that audit, for example when a request to your server failed, and it is never shown as a pass. Tests marked tip are suggestions. They appear in the report but do not change your score.
               </p>
               <div className="grid md:grid-cols-2 gap-4">
                 {HEALTH_GROUPS.map((group) => (
@@ -548,7 +548,7 @@ export default function WebsiteAuditPage() {
                       {group.checks.map((check) => (
                         <li key={check.id} className="rounded-md bg-gray-50 px-2 py-1 text-xs text-gray-700 ring-1 ring-gray-200 dark:bg-gray-900 dark:text-gray-300 dark:ring-gray-700">
                           {check.name.replace(/ Test$/, '')}
-                          {check.category === 'conversion' && <span className="ml-1 text-gray-500 dark:text-gray-400">(tip)</span>}
+                          {isTipCheck(check) && <span className="ml-1 text-gray-500 dark:text-gray-400">(tip)</span>}
                         </li>
                       ))}
                     </ul>
@@ -618,7 +618,7 @@ export default function WebsiteAuditPage() {
                   Not everyone wants to download software, learn a command line tool, or pay for a subscription just to <strong>analyze a site online</strong>. That is why we built this <strong>online website auditor</strong>. You use it from any browser, with no installation or account, and it works on a phone as well as a desktop. The scan itself runs on our server, because it has to fetch your site.
                 </p>
                 <p className="leading-relaxed">
-                  Desktop <strong>website auditor tools</strong> like Screaming Frog or Sitebulb need installing, configuring and often a licence for larger sites. They are powerful, but more than you need for a quick picture of what is broken. If you are checking a client site, a new deployment or a landing page before a campaign, an online audit gives you the answer in under a minute.
+                  Desktop <strong>website auditor tools</strong> like Screaming Frog need installing, configuring and a licence for larger sites. They are powerful, but more than you need for a quick picture of what is broken. If you are checking a client site, a new deployment or a landing page before a campaign, an online audit gives you the answer in under a minute.
                 </p>
               </div>
 
@@ -675,7 +675,7 @@ export default function WebsiteAuditPage() {
                       ['Developers Matrix manual audit', 'From $9.99', 'A person checks the findings and writes the fix list', 'Fixed scope per audit'],
                       ['Google Lighthouse', 'Free', 'Performance and Core Web Vitals', 'Limited SEO checks, one page at a time'],
                       ['Screaming Frog', 'Free up to 500 URLs, then €245 a year', 'Full site crawls, technical SEO', 'Desktop software you install, takes time to learn'],
-                      ['Ahrefs', '$129 to $449 a month', 'Backlinks, rank tracking, ongoing site audits', 'Expensive if you only need audits. Site owners get a limited free plan'],
+                      ['Ahrefs', '$29 to $449 a month', 'Backlinks, rank tracking, ongoing site audits', 'Expensive if you only need audits. Site owners get a limited free plan'],
                       ['Semrush', '$139 a month for the SEO plan', 'Rank tracking, competitor research, ongoing site audits', 'Expensive if you only need audits'],
                       ['Agency or consultant', '43% of buyers paid $101 to $750', 'Custom strategy and manual review', 'Scope varies, so ask for the list of checks first'],
                     ].map(([name, cost, best, limit]) => (

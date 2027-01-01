@@ -13,6 +13,24 @@ export const metadata: Metadata = generatePageMetadata({
 
 // Real corrections only, newest first. Add one whenever a published fact is fixed.
 const corrections = [
+  ["January 2027", "Quantum computing report: NIST replaced its timeline on 30 December 2026. RSA is deprecated after 2028, not 2030, and is planned to be disallowed after 2032, not 2035. Elliptic curves under 384 bits are already deprecated."],
+  ["January 2027", "AI automation agency pricing guide: the UK price study now covers 295 agencies, and the median monthly plan starts at £193. We had quoted £250 from an earlier edition."],
+  ["January 2027", "Can You Run It game pages: 18 games had missing or outdated platforms, mostly Switch 2, PS5 and Xbox versions released since launch. Fortnite no longer lists Mac."],
+  ["January 2027", "Can You Run It game pages: older graphics cards such as the GTX 1060 and GTX 1650 were sorted with our own speed estimates. They now use Tom’s Hardware test results, and the cards listed as meeting a spec changed on 20 game pages."],
+  ["January 2027", "Windows 11 games tracker: seven release dates were one day early, because Steam’s US store page shows the day before when a game unlocks around midnight."],
+  ["January 2027", "AI coding pages: Cursor was renamed Grok Build on 30 November 2026. Our pages now say so and use its current prices."],
+  ["January 2027", "AI side hustles report: Lemon Squeezy takes no new sellers, Teachers Pay Teachers refuses resources that are mostly AI made, and Etsy does not allow AI prompt bundles. We had suggested all three. The US reporting limit for 2027 is $2,100."],
+  ["January 2027", "Free resume builder comparison: Teal’s free plan does include unlimited PDF downloads, so four of the seven builders pass our test. We had said three, and that Teal did not say. We also corrected Canva’s price history."],
+  ["January 2027", "Cover letter guide: Novoresume’s HR survey is from 2025, not 2026, and Insight Global’s survey ran in October 2024, not 2025."],
+  ["January 2027", "Technical interview guide: advice we credited to Google’s own candidate guide comes from a 2013 magazine article that Google’s research site lists."],
+  ["January 2027", "ATS resume guide and job search plan: the new California and Colorado rights cover residents of those states, and only some employers and tools. We had made them sound wider."],
+  ["January 2027", "AI agents examples article: Microsoft Agent Framework replaced AutoGen and Semantic Kernel in our table, and the Kaiser Permanente figures now give the right period and the study’s own limits."],
+  ["January 2027", "TikTok algorithm report: TikTok’s Transparency Center does name saving a video among the things its system predicts. We had said it did not."],
+  ["January 2027", "Website audit guide and Website Audit page: Ahrefs starts at $29 a month. We had listed $129, which is its next plan."],
+  ["January 2027", "On page SEO guide: Google says there is no single page experience signal. We had called it one signal among many."],
+  ["January 2027", "AI Crawler Checker: a robots.txt line that names a bot with a version number, such as GPTBot/1.2, or that applies to Applebot through Googlebot’s rules, was read wrongly in some cases. Both are fixed."],
+  ["January 2027", "GTA 6 page: the Metacritic score is 98. It opened at 99."],
+  ["January 2027", "Editorial policy: this page said every claim is checked before it is published. A full recheck of the site in January 2027 found claims that were wrong or went further than their source, so the page now says what we really do."],
   ["December 2026", "AI automation agency pricing guide: removed every price range we could not trace to a source, including hourly rates, retainers and agency income. It now lists prices that named agencies and marketplaces publish."],
   ["December 2026", "AI automation business ideas guide: removed prices, profit projections and market figures that had no source we could check."],
   ["December 2026", "Small business website study: the title said we audited 255 sites. We checked 255 addresses and audited the 167 working sites, and the title now says so. No number in the study changed. We also added a line saying that we sell website audits."],
@@ -50,7 +68,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: "How we use AI",
-    body: "We use AI assistants to help draft text and write code, as many small teams do. They do not decide what is true. Before a page is published, every figure, date and claim on it is checked against a named source, and anything we cannot verify is cut.",
+    body: "We use AI assistants to help draft text and write code, as many small teams do. They do not decide what is true. We check figures, dates and claims against named sources before a page goes live, and check again later, because sources change and we miss things. What we cannot verify is reworded, marked as unconfirmed or cut.",
   },
   {
     title: "Where our facts come from",
@@ -66,7 +84,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: "Advertising",
-    body: "The site is free because it shows ads served by Google AdSense. Advertisers do not see our content before it is published and have no say in what we write.",
+    body: "The site is free because it shows ads served by Google AdSense. Sponsored articles and paid website audits help pay for it too. Advertisers do not see our content before it is published and have no say in what we write.",
   },
   {
     title: "Sponsored mentions",
@@ -90,7 +108,7 @@ export default function EditorialPolicyPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-4xl font-bold mb-4">Editorial Policy</h1>
-        <p className="text-muted-foreground mb-2">Last updated: December 2026</p>
+        <p className="text-muted-foreground mb-2">Last updated: January 2027</p>
         <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
           Developers Matrix publishes free tools, guides and trend reports. This page explains who writes them, where the
           facts come from, and what happens when we get something wrong.

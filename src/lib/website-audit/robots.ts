@@ -21,6 +21,26 @@ export interface ParsedRobots {
   sitemaps: string[];
 }
 
+/**
+ * The name in a user-agent line the way Google reads it: everything from the
+ * first character that can't be in a crawler name is dropped, so "GPTBot/1.2"
+ * and "GPTBot*" both mean GPTBot.
+ */
+export function agentToken(value: string): string {
+  const v = value.trim().toLowerCase();
+  return v === '*' ? '*' : (v.match(/^[a-z_-]+/)?.[0] ?? '');
+}
+
+/** The user-agent a crawler follows among those a file names, or '' when none applies. */
+export function pickAgent(agents: string[], crawler: string): string {
+  const name = crawler.toLowerCase();
+  const own = agents.reduce((best, a) => (a !== '*' && name.includes(a) && a.length > best.length ? a : best), '');
+  if (own) return own;
+  // Apple: with no rules for Applebot, it follows the ones for Googlebot.
+  if (name === 'applebot' && agents.includes('googlebot')) return 'googlebot';
+  return agents.includes('*') ? '*' : '';
+}
+
 export function parseRobots(body: string): ParsedRobots {
   const groups: RobotsGroup[] = [];
   const sitemaps: string[] = [];
@@ -45,7 +65,7 @@ export function parseRobots(body: string): ParsedRobots {
         current = { agents: [], rules: [] };
         groups.push(current);
       }
-      current.agents.push(value.toLowerCase());
+      current.agents.push(agentToken(value));
       collectingAgents = true;
       continue;
     }
@@ -69,14 +89,7 @@ export function parseRobots(body: string): ParsedRobots {
  * group that names the same agent, so we do too.
  */
 export function rulesFor(parsed: ParsedRobots, crawler: string): { rules: RobotsRule[]; matched: string | null; crawlDelay?: number } {
-  const name = crawler.toLowerCase();
-  let best = '';
-  for (const g of parsed.groups) {
-    for (const a of g.agents) {
-      if (a !== '*' && name.includes(a) && a.length > best.length) best = a;
-    }
-  }
-  const pick = best || (parsed.groups.some((g) => g.agents.includes('*')) ? '*' : '');
+  const pick = pickAgent(parsed.groups.flatMap((g) => g.agents), crawler);
   if (!pick) return { rules: [], matched: null };
   const matching = parsed.groups.filter((g) => g.agents.includes(pick));
   return {

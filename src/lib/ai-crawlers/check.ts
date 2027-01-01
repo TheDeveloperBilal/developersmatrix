@@ -57,6 +57,9 @@ export class CheckInputError extends Error {}
 const looksLikeHtml = (contentType: string, text: string) =>
   /text\/html|application\/xhtml/i.test(contentType) || /^\s*(<!doctype html|<html|<head|<body)/i.test(text);
 
+// Some servers send a real robots.txt labelled as a web page. Google still reads the rules in it.
+const hasRobotsRules = (text: string) => /^\s*user-agent\s*:/im.test(text);
+
 function detectCdn(h: Headers): string | null {
   if (h.get('cf-ray') || /cloudflare/i.test(h.get('server') || '')) return 'Cloudflare';
   if (h.get('x-vercel-id')) return 'Vercel';
@@ -117,7 +120,7 @@ export async function checkSite(input: unknown): Promise<CrawlerCheck> {
     finalUrl = r.finalUrl;
     cdn = detectCdn(r.response.headers);
     if (status >= 200 && status < 300) {
-      if (looksLikeHtml(r.response.headers.get('content-type') || '', r.text)) state = 'html';
+      if (!hasRobotsRules(r.text) && looksLikeHtml(r.response.headers.get('content-type') || '', r.text)) state = 'html';
       else {
         state = 'ok';
         body = r.text;

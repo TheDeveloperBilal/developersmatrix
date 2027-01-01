@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: 'article',
     siteName: 'Developers Matrix',
     publishedTime: '2026-05-08T00:00:00+00:00',
-    modifiedTime: '2026-12-31T00:00:00+00:00',
+    modifiedTime: '2027-01-01T00:00:00+00:00',
     images: ['/images/blog/gta6-news.jpg'],
   },
   twitter: {
@@ -70,7 +70,7 @@ const STATUS_ROWS = [
   ['Frame rate', '30 fps on every console, no 60 fps mode'],
   ['Download', 'Up to 212 GB (Rockstar)'],
   ['Price in the US', '$79.99 Standard, $99.99 Ultimate'],
-  ['Metacritic', '99 at launch, tied for the highest ever'],
+  ['Metacritic', '98 now, 99 at launch'],
 ];
 
 // What happened after release day, newest first.
@@ -90,7 +90,7 @@ function CurrentStatus() {
     <section aria-labelledby="current-status" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10">
       <div className="rounded-2xl border border-purple-200 dark:border-purple-500/30 bg-white dark:bg-gray-900 shadow-sm overflow-hidden">
         <div className="p-6 sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-700 dark:text-purple-300">Updated December 31, 2026</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-700 dark:text-purple-300">Updated January 1, 2027</p>
           <h2 id="current-status" className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
             Is GTA 6 on PC, Is It Online, and What Is the Latest Update?
           </h2>
@@ -136,7 +136,7 @@ function CurrentStatus() {
             <li>Install the latest update, then load your save again. The patches since launch fixed missions that would not progress, missing phone calls and autosave faults.</li>
             <li>Make room. Rockstar says the game needs up to 212 GB of free space, depending on your console.</li>
             <li>If you cannot sign in on PS5, check the PlayStation service status page before you reinstall anything.</li>
-            <li>If the code from a boxed copy will not redeem, contact the store you bought it from. Rockstar sends activation questions to PlayStation and Xbox support.</li>
+            <li>If the code from a boxed copy will not redeem, start with PlayStation or Xbox support, which is where Rockstar sends activation questions. Keep your receipt in case the store has to help.</li>
           </ol>
 
           <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
@@ -179,7 +179,7 @@ const gta6Faqs = [
   },
   {
     question: "What is GTA 6's Metacritic score?",
-    answer: "It opened at 99. Reviews went live on November 18, 2026, and Forbes counted 109 critic reviews behind the score on that day. That ties The Legend of Zelda: Ocarina of Time for the highest Metacritic score ever recorded and beats Rockstar's previous best, Grand Theft Auto IV, at 98. IGN gave it 10 out of 10."
+    answer: "It is 98 on both PS5 and Xbox Series X as of December 31, 2026. It opened at 99 on November 18, when Forbes counted 109 critic reviews, and that tied The Legend of Zelda: Ocarina of Time for the highest score on the site. It has slipped a point since, so it no longer shares the record. IGN gave it 10 out of 10."
   },
   {
     question: "Did GTA 6 win Game of the Year?",
@@ -187,7 +187,7 @@ const gta6Faqs = [
   },
   {
     question: "How many copies has GTA 6 sold?",
-    answer: "Take-Two's only official figures so far came on November 20, 2026: 32.5 million units sold before release, and an estimated $3.79 billion in day one retail sales worldwide. It has not published a total since. Larger numbers you see online, such as 60 million copies in three weeks, are outside estimates. The next official update is likely with Take-Two's quarterly results in early 2027."
+    answer: "The only official figures we found from Take-Two came on November 20, 2026: 32.5 million units sold before release, and an estimated $3.79 billion in day one retail sales worldwide. We found no newer total as of December 31, 2026. Larger numbers you see online, such as the 65.4 million copies Alinea Analytics estimated in late December, are outside estimates. The next official update is likely with Take-Two's quarterly results in early 2027."
   },
   {
     question: "How long is GTA 6?",
@@ -207,7 +207,7 @@ const gta6Faqs = [
   },
   {
     question: "Is GTA 6 on PS4, Xbox One, Switch or Game Pass?",
-    answer: "No. GTA 6 is on PlayStation 5 and Xbox Series X|S, with no PlayStation 4, Xbox One or Nintendo Switch version. Neither Rockstar nor Microsoft has announced it for Xbox Game Pass, and it is not part of PlayStation Plus. It is a paid game."
+    answer: "No. GTA 6 is on PlayStation 5 and Xbox Series X|S, with no PlayStation 4, Xbox One or Nintendo Switch version. Rockstar sells it as a paid game, and we found no announcement of it for Xbox Game Pass or PlayStation Plus."
   },
   {
     question: "Who are the main characters in GTA 6?",
@@ -215,11 +215,11 @@ const gta6Faqs = [
   },
   {
     question: "What city is GTA 6 set in?",
-    answer: "GTA 6 is set in Leonida, Rockstar's version of Florida. The main city is Vice City, its take on Miami, last seen in 2002's Grand Theft Auto: Vice City. Rockstar's site also shows the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park."
+    answer: "GTA 6 is set in Leonida, Rockstar's version of Florida. The main city is Vice City, its take on Miami, which was also the setting of 2002’s Grand Theft Auto: Vice City. Rockstar's site also shows the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park."
   },
   {
     question: "Will my GTA 5 Online progress carry over to GTA 6?",
-    answer: "Rockstar has not said anything about carrying GTA Online progress into GTA 6. There is no GTA 6 online mode yet, so there is nothing to carry it into. GTA Online for GTA V keeps running."
+    answer: "We found no word from Rockstar about carrying GTA Online progress into GTA 6. There is no GTA 6 online mode yet, so there is nothing to carry it into. GTA Online for GTA V keeps running."
   }
 ];
 
@@ -241,7 +241,7 @@ export default function GTA6Page() {
         image={`${siteConfig.url}/images/blog/gta6-news.jpg`}
         url={`${siteConfig.url}/gta-6`}
         datePublished="2026-05-08T00:00:00+00:00"
-        dateModified="2026-12-31T00:00:00+00:00"
+        dateModified="2027-01-01T00:00:00+00:00"
         author="Syed Bilal Shah"
         authorUrl={`${siteConfig.url}/about`}
         articleSection="Gaming News"
@@ -305,7 +305,7 @@ export default function GTA6Page() {
               <li><strong>November 23, 2026:</strong> <Src href={URLS.launchUpdates}>the first patch after launch</Src>. It fixes crashes, weather that stayed the same for too long, autosave, and phone calls that did not come through, including calls that open missions.</li>
             </ul>
             <p className="leading-relaxed">
-              Rockstar has not announced a date for the next update. On December 29 VICE reported that dataminers had found <Src href={URLS.viceLeak}>two graphics options that are not live yet</Src>, one to reduce the darkening at the edges of the screen and one to turn off the yellow weather filter. Rockstar has not confirmed either one.
+              Rockstar has not announced a date for the next update. On December 29 VICE reported that dataminers had found <Src href={URLS.viceLeak}>two hidden graphics options</Src>, one to reduce the darkening at the edges of the screen and one, seen only in Rockstar’s internal developer menu, to turn off the yellow weather filter. Rockstar has not announced either one, and VICE says it is unclear whether the first will reach players.
             </p>
           </div>
         </section>
@@ -319,7 +319,7 @@ export default function GTA6Page() {
               No. GTA 6 is a single player game today, and Rockstar has not announced an online mode, a name for it or a price. On December 9, 2026 <Src href={URLS.kotakuOnline}>Kotaku reported</Src>, citing several unnamed sources, that the mode is still in development and likely will not arrive until summer 2027 or later. Its sources said the plan was a release about six months after launch, possibly as a beta. Rockstar did not respond to Kotaku, so treat this as reporting and wait for an announcement.
             </p>
             <p className="leading-relaxed">
-              GTA Online for GTA V is still running. Rockstar has not said whether any progress will carry over.
+              GTA Online for GTA V is still running. We found no word from Rockstar on whether any progress will carry over.
             </p>
           </div>
         </section>
@@ -344,10 +344,10 @@ export default function GTA6Page() {
           </h2>
           <div className={PROSE}>
             <p className="leading-relaxed">
-              Take-Two has published sales figures once, on November 20, 2026: 32.5 million units sold before release and <Src href={URLS.dayOneSales}>an estimated $3.79 billion in day one retail sales worldwide</Src>. Bigger totals, such as 60 million copies in three weeks, come from outside trackers. In the US, Circana&rsquo;s report for November called it <Src href={URLS.circana}>the biggest video game launch in the country&rsquo;s history by dollar sales</Src>. That report gives no unit count for the game.
+              The only sales figures we found from Take-Two are from November 20, 2026: 32.5 million units sold before release and <Src href={URLS.dayOneSales}>an estimated $3.79 billion in day one retail sales worldwide</Src>. Bigger totals, such as the 65.4 million copies Alinea Analytics estimated in late December, come from outside trackers. In the US, Circana&rsquo;s report for November called it <Src href={URLS.circana}>the biggest video game launch in the country&rsquo;s history by dollar sales</Src>. That report gives no unit count for the game.
             </p>
             <p className="leading-relaxed">
-              Reviews put the game at <Src href="https://www.forbes.com/sites/paultassi/2026/11/18/the-gta-6-metacritic-review-score-is-in-and-ties-an-all-time-record/">99 on Metacritic</Src> at launch, level with The Legend of Zelda: Ocarina of Time for the highest score on the site. On December 10, 2026 it won Game of the Year at The Game Awards, one of <Src href={URLS.awards}>eight awards</Src> it took that night.
+              Reviews put the game at <Src href="https://www.forbes.com/sites/paultassi/2026/11/18/the-gta-6-metacritic-review-score-is-in-and-ties-an-all-time-record/">99 on Metacritic</Src> at launch, level with The Legend of Zelda: Ocarina of Time for the highest score on the site. It has since slipped to 98 on both PS5 and Xbox Series X, so it no longer shares that record. On December 10, 2026 it won Game of the Year at The Game Awards, one of <Src href={URLS.awards}>eight awards</Src> it took that night.
             </p>
           </div>
         </section>
@@ -402,7 +402,7 @@ export default function GTA6Page() {
           </h2>
           <div className={PROSE}>
             <p className="leading-relaxed">
-              The first trailer, in December 2023, gave a 2025 window. In May 2025 Rockstar moved the game to May 26, 2026, and in November 2025 it moved it again to <Src href="https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026">November 19, 2026</Src>. That date held. The game unlocked at midnight local time in most countries, and at midnight Eastern across the US.
+              The first trailer, in December 2023, gave a 2025 window. In May 2025 Rockstar moved the game to May 26, 2026, and in November 2025 it moved it again to <Src href="https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026">November 19, 2026</Src>. That date held. 
             </p>
           </div>
         </section>

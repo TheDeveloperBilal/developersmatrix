@@ -310,6 +310,11 @@ export const CHECK_DEFINITIONS: CheckDefinition[] = [
 /** How many named checks the report shows. Page copy reads this, so it never drifts. */
 export const NAMED_CHECK_COUNT = CHECK_DEFINITIONS.length;
 
+/** Checks whose every finding is informational (see isTip), so they can never change the grade. */
+const TIP_ONLY = new Set(['analytics', 'cdn', 'plaintext-email', 'unsafe-links', 'spf', 'dmarc', 'ads-txt', 'ai-crawlers', 'social-profiles']);
+export const isTipCheck = (check: CheckDefinition) => check.category === 'conversion' || TIP_ONLY.has(check.id);
+export const TIP_CHECK_COUNT = CHECK_DEFINITIONS.filter(isTipCheck).length;
+
 export interface CheckResult {
   definition: CheckDefinition;
   status: CheckStatus;

@@ -439,7 +439,7 @@ export default function WebsiteAuditClient() {
 
             {/* Description */}
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto mb-8">
-              Audit a website online in seconds. Paste any URL and get a score out of 100 from {NAMED_CHECK_COUNT} named checks across SEO,
+              Audit a website online in seconds. Paste any URL and get a score out of 100 and the results of {NAMED_CHECK_COUNT} named checks across SEO,
               technical, speed, mobile, security, content and accessibility, plus Core Web Vitals from Google PageSpeed and a plain fix list for everything that failed. Free, no signup.
             </p>
 
