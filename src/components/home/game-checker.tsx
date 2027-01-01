@@ -35,7 +35,7 @@ const partSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 
 const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 
-const TONE = { Yes: styles.yes, No: styles.no, Maybe: styles.nearly, Almost: styles.nearly } as const;
+const TONE = { Yes: styles.yes, No: "", Maybe: styles.nearly, Almost: styles.nearly } as const;
 
 export default function GameChecker({ games }: { games: HomeGame[] }) {
   const [gameId, setGameId] = useState(POPULAR[0]);
