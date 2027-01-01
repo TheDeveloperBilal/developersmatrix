@@ -989,7 +989,7 @@ Build out: what they want, what they need but do not see, their biggest flaw, a 
     title: 'Image Prompt: Scene',
     category: 'creative',
     kind: 'image',
-    summary: 'A detailed scene prompt for Midjourney, DALL·E or Stable Diffusion.',
+    summary: 'A detailed scene prompt for Midjourney, ChatGPT Images or Stable Diffusion.',
     tip: 'Change one element at a time between generations so you learn what each word does.',
     tags: ['midjourney', 'image generation', 'art'],
     body: `[Main subject], [What the subject is doing], in [Setting], [Time of day] light, [Art style, e.g. watercolour, cinematic photo], [Colour palette] colours, [Camera view, e.g. wide shot, close up], highly detailed, balanced composition`,

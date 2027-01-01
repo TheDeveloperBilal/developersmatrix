@@ -52,7 +52,7 @@ const EXAMPLE_NOTES: [string, string][] = [
 const toolFaqs = [
   {
     question: "Does this use ChatGPT or another AI model?",
-    answer: "No. The letter is put together by a set of writing rules that run in your browser. The good side is that it can't invent a skill or a result you never had, which chatbots sometimes do. The limit is that it won't surprise you with a clever line, so the personal detail has to come from you."
+    answer: "No. The letter is put together by a set of writing rules that run in your browser. The good side is that it can't invent a skill or a result you never had, which chatbots sometimes do. It does add a few set sentences, so check that each one is true for you. The limit is that it won't surprise you with a clever line, so the personal detail has to come from you."
   },
   {
     question: "Is it free, and is there a limit?",

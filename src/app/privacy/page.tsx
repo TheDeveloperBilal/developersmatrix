@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
         <p className="text-muted-foreground mb-8">
-          Last updated: December 2026
+          Last updated: January 2027
         </p>
 
         <div className="prose prose-lg dark:prose-invert max-w-none space-y-8">
@@ -83,7 +83,8 @@ export default function PrivacyPage() {
                   When you visit Developers Matrix, we automatically collect certain information about
                   your device and how you interact with our website. This includes your IP address,
                   browser type and version, operating system, referring URLs, pages viewed, time spent
-                  on pages, links clicked, and other diagnostic data. We use this information to improve
+                  on pages, links clicked, and other diagnostic data. When you run the Website Audit, our
+                  analytics also records the domain you audited, the score and the number of findings. We use this information to improve
                   our website, analyze trends, and understand how users engage with our content. This
                   data is collected through cookies, web beacons, and similar technologies. For more
                   details about our use of cookies, please refer to our Cookie Policy.

@@ -10,6 +10,8 @@
 // - an empty "Disallow:" allows everything
 // - * matches any run of characters and $ anchors the end
 
+import { agentToken, pickAgent } from '@/lib/website-audit/robots';
+
 export interface LineRule {
   type: 'allow' | 'disallow';
   path: string;
@@ -17,7 +19,7 @@ export interface LineRule {
 }
 
 export interface LineGroup {
-  /** value is lowercased for matching; raw keeps the file's own spelling for display. */
+  /** value is the crawler name as matched, see agentToken(); raw keeps the file's own spelling for display. */
   agents: { value: string; raw: string; line: number }[];
   rules: LineRule[];
 }
@@ -71,7 +73,7 @@ export function parseWithLines(body: string): ExplainedRobots {
         current = { agents: [], rules: [] };
         groups.push(current);
       }
-      current.agents.push({ value: value.toLowerCase(), raw: value, line });
+      current.agents.push({ value: agentToken(value), raw: value, line });
       collectingAgents = true;
       return;
     }
@@ -104,14 +106,7 @@ export interface Decision {
 }
 
 export function decide(parsed: ExplainedRobots, crawler: string, pathAndQuery: string): Decision {
-  const name = crawler.toLowerCase();
-  let best = '';
-  for (const g of parsed.groups) {
-    for (const a of g.agents) {
-      if (a.value !== '*' && a.value !== '' && name.includes(a.value) && a.value.length > best.length) best = a.value;
-    }
-  }
-  const pick = best || (parsed.groups.some((g) => g.agents.some((a) => a.value === '*')) ? '*' : '');
+  const pick = pickAgent(parsed.groups.flatMap((g) => g.agents.map((a) => a.value)), crawler);
   if (!pick) return { allowed: true, group: null, groupLine: null, rule: null };
 
   const matching = parsed.groups.filter((g) => g.agents.some((a) => a.value === pick));

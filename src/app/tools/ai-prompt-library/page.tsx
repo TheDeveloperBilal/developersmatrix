@@ -30,7 +30,7 @@ const toolFaqs = [
   },
   {
     question: "Can I open a prompt directly in ChatGPT or Claude?",
-    answer: "Yes. For chat prompts, the Open in ChatGPT and Open in Claude buttons open a new tab with your filled in prompt already in place. Very long prompts, for example with a lot of pasted code, are too long to send in a link, so the tool asks you to copy and paste those instead. Image prompts are meant to be copied into Midjourney, DALL·E, Stable Diffusion or a similar tool."
+    answer: "Yes. For chat prompts, the Open in ChatGPT and Open in Claude buttons open a new tab with your filled in prompt already in place. Very long prompts, for example with a lot of pasted code, are too long to send in a link, so the tool asks you to copy and paste those instead. Image prompts are meant to be copied into Midjourney, ChatGPT Images, Stable Diffusion or a similar tool."
   },
   {
     question: "Can I save prompts?",
@@ -167,7 +167,7 @@ export default function AIPromptLibraryPage() {
                   {[
                     ["Fill in the blanks", "Every blank in square brackets becomes a field. The prompt updates as you type, with filled parts highlighted in green and empty ones in amber, so nothing gets sent half finished."],
                     ["Open it in ChatGPT or Claude", "Send a finished chat prompt straight to ChatGPT or Claude in a new tab, already filled in. Or copy it for Gemini, Copilot or any other assistant."],
-                    [`Search ${TOTAL} prompts`, `Search by task or keyword, browse ${CATEGORY_COUNT} categories, and switch between chat prompts and image prompts for Midjourney, DALL·E and Stable Diffusion.`],
+                    [`Search ${TOTAL} prompts`, `Search by task or keyword, browse ${CATEGORY_COUNT} categories, and switch between chat prompts and image prompts for Midjourney, ChatGPT Images and Stable Diffusion.`],
                     ["Save and share", "Bookmark the prompts you use often. They are kept in your browser, not on our servers. Copy a link to any prompt to send it to a teammate."],
                   ].map(([t, d]) => (
                     <div key={t} className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">

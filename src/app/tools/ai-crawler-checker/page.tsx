@@ -25,12 +25,12 @@ const toolFaqs = [
   {
     question: "Does blocking Google-Extended hurt my Google rankings?",
     answer:
-      "No. Google says Google-Extended does not affect a site's inclusion in Google Search and is not a ranking signal. It only controls whether pages Googlebot already crawls may be used to train Gemini models and to ground Gemini answers.",
+      "No. Google says Google-Extended does not affect a site's inclusion in Google Search and is not a ranking signal. It only controls whether pages Google already crawls may be used to train its AI models and to ground answers in its AI products outside Search.",
   },
   {
     question: "Which AI crawlers should I allow?",
     answer:
-      "If you want visitors from AI search, allow the search and answer crawlers: OAI-SearchBot, Claude-SearchBot, PerplexityBot and meta-webindexer, plus Googlebot and Bingbot for normal search. Whether to allow training crawlers such as GPTBot, ClaudeBot, Google-Extended and CCBot is a separate business choice. Blocking them does not stop you appearing in AI search.",
+      "If you want visitors from AI search, allow the search and answer crawlers: OAI-SearchBot, Claude-SearchBot, PerplexityBot and meta-webindexer, plus Googlebot and Bingbot for normal search. Whether to allow training crawlers such as GPTBot, ClaudeBot, Google-Extended and CCBot is a separate business choice. Blocking them does not remove you from AI search, except that Google-Extended also decides whether Google's AI products outside Search can use your pages in answers.",
   },
   {
     question: "Can robots.txt stop every AI bot?",
@@ -45,7 +45,7 @@ const toolFaqs = [
   {
     question: "Can a Cloudflare setting hide my site from Google?",
     answer:
-      "Yes. Since September 15, 2026, choosing Block for AI training in Cloudflare also stops Googlebot, Bingbot and Applebot from reaching your site, search included, because Cloudflare counts them as crawlers that do both jobs. The Disallow AI Training option asks them not to train on your pages and still lets them in for search. If you want visitors from Google or Bing, check that setting, because this tool can only read robots.txt.",
+      "Yes. Since September 15, 2026, choosing Block for AI training in Cloudflare also stops Googlebot, Bingbot and Applebot from reaching your site, search included, because Cloudflare counts them as crawlers that do both jobs. The Disallow AI Training option still lets them in for search and asks them not to train on your pages. In September 2026 Cloudflare said that request did not reach Bing yet. If you want visitors from Google or Bing, check that setting, because this tool can only read robots.txt.",
   },
   {
     question: "What is a Content-Signal line in robots.txt?",
@@ -55,12 +55,12 @@ const toolFaqs = [
   {
     question: "Do I need an llms.txt file?",
     answer:
-      "Not yet. llms.txt is a proposed file that gives AI tools a short guide to a site. An Ahrefs study of 137,000 sites found 97% of llms.txt files never got a request. It does no harm to have one, but robots.txt is what AI crawlers actually read.",
+      "Not yet. llms.txt is a proposed file that gives AI tools a short guide to a site. Ahrefs looked at 137,000 sites in May 2026. About 38,000 of them had an llms.txt file, and 97% of those files got no requests that month. It does no harm to have one, but robots.txt is what AI crawlers actually read.",
   },
   {
     question: "Is the AI crawler checker free?",
     answer:
-      "Yes. It is free with no signup. It reads only your public robots.txt and llms.txt files, and nothing is stored.",
+      "Yes. It is free with no signup. It reads only your public robots.txt and llms.txt files, and we do not save the files or the result.",
   },
 ];
 
@@ -186,7 +186,7 @@ export default function AiCrawlerCheckerPage() {
               <section className="mb-12">
                 <h2 className="mb-5 font-sora text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">How to Allow AI Search but Block AI Training</h2>
                 <p className="mb-4 leading-relaxed text-ink-700">
-                  Put each kind of crawler in its own group. One group can list several user agents, and a blank line between groups keeps them apart:
+                  Put each kind of crawler in its own group. One group can list several user agents. A new group starts at the next User-agent line after a rule:
                 </p>
                 <pre className="overflow-x-auto rounded-2xl bg-ink-950 p-5 font-mono text-[13px] leading-relaxed text-ink-200">{`User-agent: OAI-SearchBot
 User-agent: Claude-SearchBot
@@ -208,10 +208,10 @@ Disallow: /`}</pre>
               <section className="mb-12">
                 <h2 className="mb-5 font-sora text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">How the Checker Reads robots.txt</h2>
                 <p className="mb-4 leading-relaxed text-ink-700">
-                  It follows the robots.txt standard (RFC 9309) the way Google applies it, so the answer matches what a well behaved crawler would do:
+                  It follows the main rules of the robots.txt standard (RFC 9309), in the order Google applies them:
                 </p>
                 <ul className="space-y-3 leading-relaxed text-ink-700">
-                  <li><strong className="text-ink-900">The most specific group wins.</strong> A bot uses the group that names it. Only if none does, it uses the <span className="font-mono text-sm">*</span> group.</li>
+                  <li><strong className="text-ink-900">The most specific group wins.</strong> A bot uses the group that names it. Only if none does, it uses the <span className="font-mono text-sm">*</span> group. Applebot is the exception: with no group of its own, it <a href="https://support.apple.com/en-us/119829" target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 underline underline-offset-2">follows the one for Googlebot</a>.</li>
                   <li><strong className="text-ink-900">The longest matching rule wins.</strong> <span className="font-mono text-sm">Allow: /blog/</span> beats <span className="font-mono text-sm">Disallow: /</span> for a blog page, and Allow wins a tie.</li>
                   <li><strong className="text-ink-900">No file means no limits.</strong> A robots.txt that returns 404 lets every crawler in.</li>
                   <li><strong className="text-ink-900">A broken file means wait.</strong> Google treats a server error on robots.txt as a temporary block on the whole site, and other crawlers tend to do the same.</li>
@@ -273,7 +273,7 @@ Disallow: /`}</pre>
                 <div className="rounded-2xl border border-ink-200 bg-white p-5">
                   <h3 className="mb-4 font-semibold text-ink-900">Official crawler pages</h3>
                   <ul className="space-y-2.5 text-sm">
-                    {[...new Map(AI_BOTS.map((b) => [b.docs, b.company])).entries()].map(([href, company]) => (
+                    {[...new Map(AI_BOTS.map((b) => [b.docs, b.token === "Google-Extended" ? "Google (Google-Extended)" : b.company])).entries()].map(([href, company]) => (
                       <li key={href}>
                         <a href={href} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">{company}</a>
                       </li>
