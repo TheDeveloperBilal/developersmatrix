@@ -1,18 +1,27 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Archivo } from "next/font/google";
 import { siteConfig } from "@/data/config";
 import { homeGames, publishedGameCount, windows11Games } from "@/lib/home-games";
 import { TOOLS_LABEL } from "@/lib/home-data";
 import { AUDIT_PRICING, tierPrice } from "@/lib/audit-pricing";
 import { WebApplicationSchema, FAQSchema } from "@/components/seo/SchemaMarkup";
-import { ToolFaq } from "@/components/tools/tool-faq";
 import GameChecker from "@/components/home/game-checker";
+import SpecTable from "@/components/home/spec-table";
 import AuditForm from "@/components/home/audit-form";
+import styles from "@/components/home/home.module.css";
 
 // The homepage is the game checker. It is the one page Google shows for this
 // site, so the checker, the first game's specs and the whole game list are in
 // the server HTML, and the title keeps the site's name for people who search it.
+// One typeface with a width axis: wide and heavy for the answers, which matches
+// the lettering in the logo, and narrow for part names. Loaded here only.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
+
+// The header and footer are shared, so the homepage points the site's two font
+// variables at Archivo while it is on screen. Every other page is unchanged.
+const HOME_FONT = `body:has([data-home]){--font-inter:${archivo.style.fontFamily};--font-sora:${archivo.style.fontFamily}}`;
+
 const TITLE = "Can My PC Run It? Free PC Game Checker | Developers Matrix";
 const DESCRIPTION = `Pick a game, add your graphics card, processor and memory, and see if it will run on your PC. ${publishedGameCount} games with specs from the publisher. Free, no signup.`;
 const OG_IMAGE = {
@@ -105,30 +114,14 @@ const homeFaqs = [
   },
 ];
 
-const heading = "font-sora text-[1.75rem] font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl";
-const textLink = "font-semibold text-slate-900 underline decoration-slate-900/30 underline-offset-4 transition-colors hover:decoration-slate-900";
-
-/** Circuit board traces behind the glass. Flat lines only. */
-function Traces() {
-  return (
-    <svg aria-hidden="true" className="pointer-events-none absolute right-0 top-0 hidden h-[46rem] w-[62rem] text-slate-900/[0.11] xl:block" viewBox="0 0 992 736" fill="none" stroke="currentColor" strokeWidth="1.5">
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <path key={i} d={`M992 ${40 + i * 18}H${760 - i * 26}L${600 - i * 26} ${200 + i * 18}V${470 - i * 20}`} />
-      ))}
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <circle key={i} cx={600 - i * 26} cy={476 - i * 20} r="5" />
-      ))}
-      <path d="M992 178H890L820 248V640" className="text-brand-600/60" stroke="currentColor" strokeWidth="2" />
-      <path d="M992 196H898L838 256V600" />
-    </svg>
-  );
-}
-
 export default function HomePage() {
-  const paid = AUDIT_PRICING.tiers;
+  const prices = AUDIT_PRICING.tiers.map((t) => `${t.name} is ${tierPrice(t)}`);
 
   return (
-    <>
+    <div data-home className={`${styles.page} ${archivo.className}`}>
+      <style href="home-font" precedence="default">
+        {HOME_FONT}
+      </style>
       {/* Organization schema comes from the root layout (one entity, one @id). */}
       <WebApplicationSchema
         name="Developers Matrix PC Game Checker"
@@ -153,120 +146,95 @@ export default function HomePage() {
         }}
       />
 
-      {/* 1. The checker */}
-      <section className="relative isolate bg-[#eef0f5]">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-clip">
-          <Traces />
-        </div>
-        <div className="shell pb-16 pt-9 sm:pt-12 lg:pb-24">
-          <h1 className="font-sora text-[2.125rem] font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.375rem]">
-            Will this game run on your PC?
-          </h1>
-          <p className="mt-3 max-w-4xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Pick a game, add your parts and get a straight answer. No signup, and nothing to download.
-          </p>
-          <div className="mt-7 lg:mt-8">
-            <GameChecker games={homeGames} />
-          </div>
+      {/* 1. The checker, with the h1 in it, and what else the PC can run */}
+      <GameChecker games={homeGames} />
 
-          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {pcGameLinks.map((l) => (
-              <li key={l.href} className="border-t border-slate-900/15">
-                <Link href={l.href} className="group flex items-start justify-between gap-4 py-4">
-                  <span>
-                    <span className="block text-[0.9375rem] font-semibold text-slate-900 underline-offset-4 group-hover:underline">{l.title}</span>
-                    <span className="mt-0.5 block text-sm text-slate-600">{l.text}</span>
-                  </span>
-                  <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* 2. The specs it is compared with */}
+      <SpecTable games={homeGames} />
 
-      {/* 2. Website audits */}
-      <section aria-labelledby="audit-title" className="bg-white py-16 lg:py-24">
-        <div className="shell grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <div>
-            <h2 id="audit-title" className={heading}>
-              We check websites too
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-              The free audit runs over 70 checks on speed, search, security, mobile and content, then lists what to fix first.
-            </p>
-            <div className="mt-7 max-w-xl">
-              <AuditForm />
-            </div>
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-slate-900">Want a person to do it?</h3>
-            <p className="mt-2 max-w-xl text-base leading-relaxed text-slate-600">
-              We read the results against your Search Console and analytics, throw out the false alarms and write up what to fix and in what order.
-            </p>
-            <dl className="mt-5 border-t border-slate-900/10">
-              {paid.map((t) => (
-                <div key={t.id} className="flex items-baseline justify-between gap-6 border-b border-slate-900/10 py-3.5">
-                  <dt>
-                    <span className="block text-[0.9375rem] font-semibold text-slate-900">{t.name}</span>
-                    <span className="block text-sm text-slate-600">{t.turnaround}</span>
-                  </dt>
-                  <dd className="shrink-0 font-sora text-lg font-semibold tabular-nums text-slate-900">{tierPrice(t)}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-5 text-[0.9375rem]">
-              <Link href="/services/website-audit" className={textLink}>
-                See what each audit covers
+      <section aria-label="More for PC games" className={styles.more}>
+        <ul className={`${styles.inner} ${styles.moreList}`}>
+          {pcGameLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href}>
+                <span className={styles.moreTitle}>{l.title}</span> {l.text}
               </Link>
-            </p>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* 3. How the answer is made */}
-      <section aria-labelledby="method-title" className="border-t border-slate-900/[0.07] bg-[#f7f8fb] py-16 lg:py-24">
-        <div className="shell grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-20">
-          <div>
-            <h2 id="method-title" className={heading}>
-              How we get to a yes or a no
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Found a spec that is out of date?{" "}
-              <Link href="/contact" className={textLink}>
-                Tell us
-              </Link>{" "}
-              and we will check it against the publisher. Our corrections are listed in the{" "}
-              <Link href="/editorial-policy" className={textLink}>
-                editorial policy
-              </Link>
-              .
-            </p>
-          </div>
-          <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
-            {method.map((m) => (
-              <div key={m.title}>
-                <dt className="text-lg font-semibold leading-snug text-slate-900">{m.title}</dt>
-                <dd className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">{m.text}</dd>
-              </div>
-            ))}
-          </dl>
+      <section aria-labelledby="method-title" className={`${styles.inner} ${styles.section} ${styles.two}`}>
+        <div>
+          <h2 id="method-title" className={styles.h2}>
+            How we get to a yes or a no
+          </h2>
+          <p className={styles.aside}>
+            Found a spec that is out of date?{" "}
+            <Link href="/contact" className={styles.link}>
+              Tell us
+            </Link>{" "}
+            and we will check it against the publisher. Our corrections are listed in the{" "}
+            <Link href="/editorial-policy" className={styles.link}>
+              editorial policy
+            </Link>
+            .
+          </p>
+        </div>
+        <div className={styles.method}>
+          {method.map((m) => (
+            <div key={m.title}>
+              <h3 className={styles.h3}>{m.title}</h3>
+              <p>{m.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* 4. Questions */}
-      <section aria-labelledby="faq-title" className="border-t border-slate-900/[0.07] bg-white py-16 lg:py-24">
-        <div className="shell">
-          <div className="mx-auto max-w-3xl">
-            <h2 id="faq-title" className={heading}>
-              Common questions
-            </h2>
-            <div className="mt-7">
-              <ToolFaq items={homeFaqs} />
-            </div>
+      <section aria-labelledby="faq-title" className={styles.questions}>
+        <div className={`${styles.inner} ${styles.section} ${styles.two}`}>
+          <h2 id="faq-title" className={styles.h2}>
+            Common questions
+          </h2>
+          <div>
+            {homeFaqs.map((f) => (
+              <details key={f.question} className={styles.question}>
+                <summary>
+                  {f.question}
+                  <svg aria-hidden="true" viewBox="0 0 22 14">
+                    <path d="M2 2l9 9 9-9" />
+                  </svg>
+                </summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
-    </>
+
+      {/* 5. Website audits. A side service, so it gets one band near the end. */}
+      <section aria-labelledby="audit-title" className={`${styles.inner} ${styles.section} ${styles.two}`}>
+        <div>
+          <h2 id="audit-title" className={styles.h2small}>
+            We check websites too
+          </h2>
+          <p className={styles.aside}>
+            The free audit runs over 70 checks on speed, search, security, mobile and content, then lists what to fix first.
+          </p>
+        </div>
+        <div>
+          <AuditForm />
+          <p className={styles.auditPaid}>
+            Want a person to do it? We read the results against your Search Console and analytics, throw out the false alarms and write up what to fix and in what order. The{" "}
+            {prices.slice(0, -1).join(", the ")} and {prices[prices.length - 1]}.{" "}
+            <Link href="/services/website-audit" className={styles.link}>
+              See what each audit covers
+            </Link>
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }

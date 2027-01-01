@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { TOOLS_LABEL } from "@/lib/home-data";
 import {
   ArrowRight,
@@ -21,6 +22,15 @@ const navLinks = [
   { name: "Trends", href: "/trends" },
   { name: "Blog", href: "/blog" },
   { name: "Connect", href: "/connect" },
+];
+
+// The homepage is about PC games, so its menu leads with those pages.
+const homeLinks = [
+  { name: "FPS calculator", href: "/tools/fps-calculator" },
+  { name: "Windows 11 games", href: "/windows-11-games" },
+  { name: "GTA 6", href: "/gta-6" },
+  { name: "Blog", href: "/blog" },
+  { name: "Website audit", href: "/tools/website-audit" },
 ];
 
 function Logo() {
@@ -157,6 +167,9 @@ function MegaMenu() {
 }
 
 export default function SiteHeader() {
+  // On the homepage the checker's colour runs up behind the header until you scroll.
+  const home = usePathname() === "/";
+  const links = home ? homeLinks : navLinks;
   const [toolsOpen, setToolsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
@@ -224,11 +237,15 @@ export default function SiteHeader() {
       {/* Blurred background layer (kept separate so fixed panels are not trapped by backdrop-filter) */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 border-b bg-white/85 backdrop-blur-xl transition-all duration-300 ${
-          scrolled
-            ? "border-ink-100 shadow-[0_8px_30px_-18px_rgba(20,26,38,0.25)]"
-            : "border-transparent"
-        }`}
+        className={
+          home
+            ? `absolute inset-0 border-b-2 border-ink-900 bg-white ${scrolled || mobileOpen ? "" : "opacity-0"}`
+            : `absolute inset-0 border-b bg-white/85 backdrop-blur-xl transition-all duration-300 ${
+                scrolled
+                  ? "border-ink-100 shadow-[0_8px_30px_-18px_rgba(20,26,38,0.25)]"
+                  : "border-transparent"
+              }`
+        }
       />
       <div className="shell relative flex h-[4.25rem] items-center justify-between gap-4">
         <Logo />
@@ -250,9 +267,13 @@ export default function SiteHeader() {
               }}
               aria-expanded={toolsOpen}
               aria-haspopup="true"
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors ${
-                toolsOpen ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-brand-50 hover:text-brand-700"
-              }`}
+              className={
+                home
+                  ? "flex min-h-11 items-center gap-1.5 px-3 font-semibold text-ink-900 underline-offset-8 hover:underline"
+                  : `flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors ${
+                      toolsOpen ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-brand-50 hover:text-brand-700"
+                    }`
+              }
             >
               Tools
               <ChevronDown
@@ -262,11 +283,15 @@ export default function SiteHeader() {
             {toolsOpen && <MegaMenu />}
           </div>
 
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <Link prefetch={false}
               key={link.name}
               href={link.href}
-              className="rounded-full px-4 py-2.5 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
+              className={
+                home
+                  ? "flex min-h-11 items-center px-3 font-semibold text-ink-900 underline-offset-8 hover:underline"
+                  : "rounded-full px-4 py-2.5 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
+              }
             >
               {link.name}
             </Link>
@@ -278,17 +303,25 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-2 rounded-full border border-ink-200/60 bg-white/70 px-4 py-2 text-sm font-medium text-ink-600 shadow-sm backdrop-blur-sm transition-colors hover:border-ink-300 hover:bg-white hover:text-ink-900"
+            className={
+              home
+                ? "flex min-h-11 items-center gap-2 font-semibold text-ink-900 underline-offset-8 hover:underline"
+                : "flex items-center gap-2 rounded-full border border-ink-200/60 bg-white/70 px-4 py-2 text-sm font-medium text-ink-600 shadow-sm backdrop-blur-sm transition-colors hover:border-ink-300 hover:bg-white hover:text-ink-900"
+            }
           >
-            <Search className="h-3.5 w-3.5" />
+            <Search className={home ? "h-4 w-4" : "h-3.5 w-3.5"} />
             Search
-            <kbd className="rounded border border-ink-200 bg-ink-50 px-1.5 py-0.5 text-[0.625rem] font-semibold text-ink-500 dark:text-ink-400">
-              ⌘K
-            </kbd>
+            {!home && (
+              <kbd className="rounded border border-ink-200 bg-ink-50 px-1.5 py-0.5 text-[0.625rem] font-semibold text-ink-500 dark:text-ink-400">
+                ⌘K
+              </kbd>
+            )}
           </button>
-          <Link href="/tools" className="btn-primary !px-5 !py-2.5">
-            Explore tools
-          </Link>
+          {!home && (
+            <Link href="/tools" className="btn-primary !px-5 !py-2.5">
+              Explore tools
+            </Link>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -297,9 +330,13 @@ export default function SiteHeader() {
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/80 text-ink-800 shadow-sm backdrop-blur-sm lg:hidden"
+          className={
+            home
+              ? "-mr-2.5 flex h-11 w-11 items-center justify-center text-ink-900 lg:hidden"
+              : "flex h-11 w-11 items-center justify-center rounded-xl bg-white/80 text-ink-800 shadow-sm backdrop-blur-sm lg:hidden"
+          }
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className={home ? "h-7 w-7" : "h-5 w-5"} /> : <Menu className={home ? "h-7 w-7" : "h-5 w-5"} />}
         </button>
       </div>
 
@@ -310,7 +347,9 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={() => { setMobileOpen(false); setSearchOpen(true); }}
-              className="flex w-full items-center gap-3 rounded-xl bg-white/80 px-4 py-3 text-sm font-medium text-ink-700 shadow-sm backdrop-blur-sm"
+              className={`flex w-full items-center gap-3 px-4 py-3 font-medium text-ink-700 ${
+                home ? "border-b-2 border-ink-900 text-base" : "rounded-xl bg-white/80 text-sm shadow-sm backdrop-blur-sm"
+              }`}
             >
               <Search className="h-4 w-4" />
               Search tools, articles...
@@ -379,7 +418,7 @@ export default function SiteHeader() {
               </div>
             )}
 
-            {navLinks.map((link) => (
+            {links.map((link) => (
               <Link prefetch={false}
                 key={link.name}
                 href={link.href}
@@ -391,7 +430,7 @@ export default function SiteHeader() {
             ))}
 
             <div className="pt-4">
-              <Link href="/tools" onClick={() => setMobileOpen(false)} className="btn-primary w-full">
+              <Link href="/tools" onClick={() => setMobileOpen(false)} className={home ? "flex min-h-12 items-center justify-center gap-2 bg-ink-900 font-semibold text-white" : "btn-primary w-full"}>
                 Explore free tools <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
