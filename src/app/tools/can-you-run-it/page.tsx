@@ -55,7 +55,7 @@ const toolFaqs = [
   },
   {
     question: "What is the difference between minimum and recommended requirements?",
-    answer: "Minimum requirements mean the game will run, but often at low settings with a reduced resolution and an uneven frame rate. Recommended requirements usually aim for 60 FPS on medium or high settings, but each publisher sets its own target. Capcom rates Monster Hunter Wilds for 1080p and 60 FPS with frame generation turned on, while S-GAME rates Phantom Blade Zero for 1440p and 60 FPS with upscaling. When a publisher states its target, the game page repeats it. The checker explains which category your hardware falls into for each game."
+    answer: "Minimum requirements mean the game will run, but often at low settings with a reduced resolution and an uneven frame rate. Recommended requirements usually aim for 60 FPS on medium or high settings, but each publisher sets its own target. Capcom rates Monster Hunter Wilds for 1080p and 60 FPS with frame generation turned on, while S-GAME rates Phantom Blade Zero for 1440p and 60 FPS with upscaling. Most game pages repeat the target when the publisher states one. The checker explains which category your hardware falls into for each game."
   }
 ];
 
@@ -123,7 +123,7 @@ export default function CanYouRunItPage() {
               Can You Run It? Free PC Game Requirements Checker
             </h1>
             <p className="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">
-              Can my PC run it? Pick a game, enter your processor, graphics card and memory, and see how your PC compares with the specs the publisher released, with an estimated frame rate. Each game page also lists which common graphics cards pass.
+              Can my PC run it? Pick a game, enter your processor, graphics card and memory, and see how your PC compares with the specs the publisher released, with an estimated frame rate. Most game pages also list which common graphics cards pass.
             </p>
             <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
               {[
@@ -154,7 +154,7 @@ export default function CanYouRunItPage() {
                   <p className="text-sm text-slate-500 dark:text-slate-400">{gamesDatabase.length} games, each with its own requirements page</p>
                 </div>
                 <p className="mt-2 max-w-3xl text-slate-600 dark:text-slate-300">
-                  Every game below has its own page with the minimum and recommended specs its publisher released, which common graphics cards meet them, and a quick check for your own PC.
+                  Every game below has its own page with the specs its publisher released. Most also list which common graphics cards meet them and have a quick check for your own PC.
                 </p>
 
                 <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -429,7 +429,7 @@ export default function CanYouRunItPage() {
                   {[
                     { num: "1", title: "Ignoring a Slow Drive", text: "Modern games load assets while you play, so a hard disk drive can cause stuttering, late textures and long load times. It is easy to blame the graphics card for that.", fix: "Each game page says when the publisher requires an SSD. If your storage is a hard drive, upgrade to an SSD first. It is usually the change you notice most." },
                     { num: "2", title: "Trusting Minimum Requirements", text: "Minimum specs only promise that the game will run. Many publishers aim for about 30 FPS on low settings at that level, often at a reduced resolution.", fix: "The checker scores you against the published minimum and gives a likely preset and frame rate range. Each game page shows the recommended spec beside it, so you can see how much headroom you really have." },
-                    { num: "3", title: "Buying Before Checking", text: "Buying a game in a sale and then finding out your PC cannot handle it is a common and expensive mistake. Steam refunds help, but only if you have played less than 2 hours, which is not always enough to find performance problems.", fix: "Check requirements before every purchase, especially for big releases. A minute in the checker can save you hours of downloading." },
+                    { num: "3", title: "Buying Before Checking", text: "Buying a game in a sale and then finding out your PC cannot handle it is a common and expensive mistake. Steam refunds help, but you normally have to ask within 14 days and have played less than 2 hours, which is not always enough to find performance problems.", fix: "Check requirements before every purchase, especially for big releases. A minute in the checker can save you hours of downloading." },
                     { num: "4", title: "Neglecting Driver Updates", text: "Outdated graphics drivers can cost new releases a noticeable amount of performance. NVIDIA, AMD and Intel often ship game specific driver updates for major titles on launch day.", fix: "Update your graphics driver before judging your hardware. Sometimes that alone fixes the problem." },
                     { num: "5", title: "Underestimating RAM", text: "8GB of RAM was enough for most games a few years ago. Now 17 of the 20 recent releases we counted recommend 16GB or more.", fix: "If you have 8GB and the game recommends 16GB, the memory upgrade is almost always the priority over a new graphics card." },
                   ].map((m) => (

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import { gamesDatabase, isGameIndexable, type Game, type GameRequirement } from '@/data/games-database';
 import { relatedGames } from '@/data/related-games';
+import { REVIEWS_COUNTED_ON, WINDOWS_10_REVIEWS } from '@/data/windows-11-games';
 import { siteConfig } from '@/data/config';
 import { FAQSchema, BreadcrumbSchema } from '@/components/seo/SchemaMarkup';
 import { matchHardware } from '@/lib/hardware/catalogue';
@@ -28,6 +30,57 @@ import { GAME_RATES_SOURCE_DATE } from '@/lib/hardware/game-rates';
 // Three common current cards, as Tom's Hardware measured them in the game.
 const FPS_CARDS = ['NVIDIA GeForce RTX 5060', 'NVIDIA GeForce RTX 5070', 'AMD Radeon RX 9070 XT'];
 const FPS_DATE = new Date(`${GAME_RATES_SOURCE_DATE}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const COUNTED = new Date(`${REVIEWS_COUNTED_ON}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const requiem10 = WINDOWS_10_REVIEWS.find((g) => g.name === 'Resident Evil Requiem')!;
+const inline = 'font-medium text-purple-700 dark:text-purple-300 underline underline-offset-2';
+
+/* Answers to what people type about one game, shown under its spec table.
+   Review totals come from Steam's own review data (scripts/steam-windows-10-reviews.ts
+   has the method). They show that a game runs for some owners, never how fast. */
+const ASKED: Record<string, { id: string; q: string; a: ReactNode }[]> = {
+  'resident-evil-requiem': [
+    {
+      id: 'windows-10',
+      q: 'Does Resident Evil Requiem run on Windows 10?',
+      a: (
+        <>
+          Capcom lists Windows 11 and does not promise that it works on Windows 10. It still runs for many people there. {requiem10.reviews10.toLocaleString('en-US')} Steam reviews came from Windows 10 PCs, {requiem10.over2h.toLocaleString('en-US')} of them after two hours of play or more, and {Math.round((requiem10.liked10 / requiem10.reviews10) * 100)}% were positive. We counted them on {COUNTED}. See the same count for <Link href="/windows-11-games" className={inline}>other games that require Windows 11</Link>.
+        </>
+      ),
+    },
+    {
+      id: 'gtx-1650',
+      q: 'Can a GTX 1650 run Resident Evil Requiem?',
+      a: (
+        <>
+          It is below the published minimum, which starts at the GTX 1660. Even so, 139 Steam reviews came from PCs with a GTX 1650 and 138 were positive. That tells you people enjoyed it. It does not tell you how fast it ran, so play the first hour or two inside Steam&rsquo;s refund window.
+        </>
+      ),
+    },
+  ],
+  'gta-5': [
+    {
+      id: 'size',
+      q: 'How many GB is GTA 5 Enhanced on PC?',
+      a: <>Rockstar asks for 105 GB of free space, for the minimum and the recommended spec alike.</>,
+    },
+    {
+      id: 'hard-disk',
+      q: 'Does GTA 5 Enhanced run on a hard disk?',
+      a: <>Rockstar lists an SSD even for the minimum spec, so a hard disk falls short of it. If a hard disk is all you have, the older Legacy version of GTA 5 on PC has lower requirements.</>,
+    },
+    {
+      id: 'gtx-1650-iris-xe',
+      q: 'GTA 5 Enhanced on a GTX 1650 or Intel Iris Xe',
+      a: (
+        <>
+          The GTX 1650 meets the minimum, and Steam reviews back that up: 293 came from PCs with that card and 277 were positive. Iris Xe laptop graphics are below the minimum, yet 154 reviews came from those PCs and 142 were positive. We counted both on {COUNTED}. The reviews say people play it on these chips. They do not say at what frame rate.
+        </>
+      ),
+    },
+  ],
+};
 
 interface GamePageProps {
   params: Promise<{ game: string }>;
@@ -94,7 +147,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
   return {
     // A searchName (e.g. 'GTA 5') goes in the title because that is what people type.
     title: game.seoTitle || `Can You Run ${short}? PC Requirements`,
-    description: metaDescription(game),
+    description: game.seoDescription || metaDescription(game),
     keywords: [
       `can i run ${game.name.toLowerCase()}`,
       `${game.name.toLowerCase()} system requirements`,
@@ -195,7 +248,7 @@ const GTA6_CONSOLE_PERFORMANCE = [
   { console: 'PS5 Pro', resolution: '1440p, upscaled to near 4K with PSSR, plus ray traced shadows', fps: 'Near locked 30 fps; about 24 fps in the worst explosions' },
   { console: 'PS5', resolution: '1440p, upscaled to 4K', fps: 'Mostly 30 fps; about 23 fps in heavy action' },
   { console: 'Xbox Series X', resolution: '1440p, upscaled to 4K', fps: 'Mostly 30 fps; 20 to 22 fps in the heaviest shootouts' },
-  { console: 'Xbox Series S', resolution: '720p, upscaled to about 1080p', fps: 'Mid to upper 20s; around 20 fps in heavy action' },
+  { console: 'Xbox Series S', resolution: '720p, upscaled to about 1080p', fps: 'Mid to upper 20s; about 20 fps or lower in the heaviest action' },
 ];
 
 function UnannouncedGamePage({ game }: { game: Game }) {
@@ -219,7 +272,7 @@ function UnannouncedGamePage({ game }: { game: Game }) {
     { label: 'Announced platforms', value: game.platforms.join(', ') },
     { label: 'PC version', value: 'Not announced' },
     { label: 'PC system requirements', value: 'Not published' },
-    { label: 'PC store listing', value: 'None on Steam, Epic or the Rockstar Store' },
+    { label: 'PC store listing', value: 'None found on Steam, December 31, 2026' },
   ];
 
   const faqs = [
@@ -376,7 +429,8 @@ function UnannouncedGamePage({ game }: { game: Game }) {
               <p>
                 Search for {short} system requirements and you will find dozens of tidy tables listing a
                 minimum graphics card and a recommended processor. They disagree with each other, which is
-                the first clue. None of them cite {maker}, which is the second.
+                the first clue. None of them can point to a {maker} spec page, because there isn’t one. That is the
+                second.
               </p>
               <p>
                 {maker} publishes PC specs itself, on its own support site, once a PC build has a date.
@@ -860,6 +914,13 @@ export default async function GamePage({ params }: GamePageProps) {
               </p>
             </section>
           )}
+
+          {ASKED[game.id]?.map((s) => (
+            <section key={s.id} className="mb-12" aria-labelledby={`asked-${s.id}`}>
+              <h2 id={`asked-${s.id}`} className="scroll-mt-24 text-2xl font-bold text-gray-900 dark:text-white mb-3">{s.q}</h2>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{s.a}</p>
+            </section>
+          ))}
 
           <section id="check-your-pc" className="mb-12 scroll-mt-24" aria-labelledby="check-heading">
             <h2 id="check-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-4">

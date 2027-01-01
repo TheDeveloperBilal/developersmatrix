@@ -4,7 +4,6 @@
 
 import type { Game } from '@/data/games-database';
 import { matchAllHardware, matchHardware, type HardwareItem } from './catalogue';
-import { requiredPart } from './check';
 import { GPU_RATES } from './frame-rates';
 
 // Cards that are common in PCs today, slowest first inside each brand. Game
@@ -61,11 +60,16 @@ function speedOf(card: HardwareItem): number {
 
 /** Speed next to the slowest listed card, and next to the one from the same brand. */
 function speedAgainst(text: string, card: HardwareItem): { any: number; own: number } | null {
-  const any = requiredPart(text, 'gpu', card);
-  if (!any) return null;
-  const sameBrand = matchAllHardware(text, 'gpu').filter((c) => c.brand === card.brand);
-  const own = sameBrand.length > 0 ? sameBrand.reduce((low, c) => (c.score < low.score ? c : low)) : any;
-  return { any: speedOf(card) / speedOf(any), own: speedOf(card) / speedOf(own) };
+  const listed = matchAllHardware(text, 'gpu');
+  if (listed.length === 0) return null;
+  const slowest = (cards: HardwareItem[]) => Math.min(...cards.map(speedOf));
+  // Intel cards are often far slower than the cards next to them on the line,
+  // so they only set the bar for other Intel cards (see requiredPart).
+  const sameBrand = listed.filter((c) => c.brand === card.brand);
+  const others = listed.filter((c) => c.brand !== 'Intel');
+  const any = slowest(card.brand === 'Intel' && sameBrand.length > 0 ? sameBrand : others.length > 0 ? others : listed);
+  const own = sameBrand.length > 0 ? slowest(sameBrand) : any;
+  return { any: speedOf(card) / any, own: speedOf(card) / own };
 }
 
 /**

@@ -104,7 +104,7 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
     platforms: ["PlayStation 5", "Xbox Series X|S"],
     pcPlatforms: ["PC: no version announced, no store listing"],
     genres: ["Action", "Adventure", "Open World"],
-    rating: "Metacritic 99 at launch",
+    rating: "Metacritic 98 at launch",
     location: "Vice City, Leonida",
     protagonists: ["Lucia Caminos", "Jason Duval"],
     preOrderDate: "June 25, 2026",
@@ -223,7 +223,7 @@ export default function GTA6Client({ launchBlock }: { launchBlock?: ReactNode } 
                 </Badge>
                 <Badge variant="outline" className="max-w-full min-w-0 px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm justify-center">
                   <Star className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 text-yellow-400 shrink-0" />
-                  <span className="truncate">Metacritic 99</span>
+                  <span className="truncate">Metacritic 98</span>
                 </Badge>
                 <Badge variant="outline" className="max-w-full min-w-0 px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm justify-center">
                   <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 text-purple-400 shrink-0" />

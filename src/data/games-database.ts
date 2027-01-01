@@ -44,6 +44,8 @@ export interface Game {
   searchName?: string;
   // Replaces the generated search result title when set (used for GTA 5).
   seoTitle?: string;
+  /** Search description, when the generated one misses what people ask. */
+  seoDescription?: string;
   // True while the game is not out yet: the page says "Coming" before the date.
   upcoming?: boolean;
   // For a publisher minimum older than anything in the hardware catalogue: the
@@ -121,7 +123,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'ARC Raiders on Steam', url: 'https://store.steampowered.com/app/1808500/' },
-    requirementsCheckedOn: 'December 18, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'A broadband internet connection is required. Embark Studios does not state an install size on its Steam listing.',
     features: [
       'PvPvE extraction gameplay',
@@ -133,6 +135,7 @@ export const gamesDatabase: Game[] = [
     popularity: 85,
     pcNotes: [
       { text: 'ARC Raiders became Steam Deck Verified in November 2025, about a month after launch. The change came from Valve\'s Proton 10 update rather than a patch from Embark; before that, Deck owners needed the community Proton GE build.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/good-news-arc-raiders-is-now-steam-deck-verified-after-the-proton-10-release', date: 'November 21, 2025' } },
+      { text: 'Steam now rates the game Playable on Steam Deck, one step below Verified.', source: { label: 'ARC Raiders on Steam', url: 'https://store.steampowered.com/app/1808500/', date: 'checked January 1, 2027' } },
       { text: 'In May 2026 Embark said it was testing a new kernel level anti cheat for ARC Raiders. Until then it was one of only a handful of big shooters rated Platinum on ProtonDB, because its Easy Anti-Cheat setup worked on Linux.', source: { label: 'TechPowerUp', url: 'https://www.techpowerup.com/348897/arc-raiders-dev-tests-new-kernel-level-anti-cheat-solution-raising-questions-about-linux-support', date: 'May 8, 2026' } },
       { text: 'The staged switch to Denuvo Anti-Cheat stopped the game working on Linux and Steam Deck for many players until Valve updated Proton Hotfix in June 2026. If it fails to launch on SteamOS, make sure Proton Hotfix is up to date.', source: { label: 'GamingOnLinux', url: 'https://www.gamingonlinux.com/2026/06/valve-update-proton-hotfix-for-arc-raiders-compatibility-on-linux-steamos/', date: 'June 18, 2026' } },
     ],
@@ -167,7 +170,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Battlefield 6 on Steam', url: 'https://store.steampowered.com/app/2807960/' },
-    requirementsCheckedOn: 'October 21, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'TPM 2.0 and UEFI Secure Boot must be enabled, and the PC must be HVCI and VBS capable. These are anti cheat requirements, so an older PC can fail to launch the game even when its graphics card and processor are fast enough. A broadband internet connection is required.',
     features: [
       'Large scale multiplayer battles',
@@ -191,7 +194,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Action', 'Adventure', 'Cooperative'],
     rating: 0,
     price: '$49.99',
-    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'PS5', 'Xbox Series X|S', 'Switch 2'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Split Fiction is a two player cooperative adventure from Hazelight Studios, the team behind It Takes Two. Two writers are trapped inside their own stories and jump between science fiction and fantasy worlds.',
     minimumRequirements: {
@@ -212,7 +215,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Split Fiction on Steam', url: 'https://store.steampowered.com/app/2001120/' },
-    requirementsCheckedOn: 'December 28, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'Hazelight rates the minimum spec at 1080p and 30 fps on the Low preset, and the recommended spec at 1440p and 60 fps on the High preset. A broadband internet connection is required.',
     features: [
       'Two player cooperative play only',
@@ -257,7 +260,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Clair Obscur: Expedition 33 on Steam', url: 'https://store.steampowered.com/app/1903340/' },
-    requirementsCheckedOn: 'November 27, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'An SSD is required. Sandfall rates the minimum spec at 1080p and 30 fps on low settings, and the recommended spec at 1080p and 60 fps on high settings.',
     features: [
       'Turn based combat with real time dodges and parries',
@@ -294,7 +297,7 @@ export const gamesDatabase: Game[] = [
     },
     recommendedRequirements: {
       os: 'Windows 10',
-      processor: 'Intel Core i5-10500 / AMD Ryzen 5 3700X',
+      processor: 'Intel Core i5-10500 / AMD Ryzen 7 3700X',
       memory: '16 GB RAM',
       graphics: 'NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT / Intel Arc A770',
       directX: 'Version 12',
@@ -302,8 +305,8 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Path of Exile 2 on Steam', url: 'https://store.steampowered.com/app/2694490/' },
-    requirementsCheckedOn: 'December 28, 2026',
-    requirementsNote: 'A graphics card with at least 3 GB of video memory is required, and an SSD is recommended. A broadband internet connection is required. The storage figure went up with the full release: Steam listed 100 GB in November 2026 and lists 155 GB now. On Mac, Steam asks for macOS Ventura 13.0 or later with an Apple M1 Pro and 8 GB of memory at minimum, or an M2 Pro and 16 GB recommended. Steam\'s store data named the AMD recommended processor as a Ryzen 5 3700X in December 2026. The AMD chip with that number is the Ryzen 7 3700X.',
+    requirementsCheckedOn: 'January 1, 2027',
+    requirementsNote: 'A graphics card with at least 3 GB of video memory is required, and an SSD is recommended. A broadband internet connection is required. The storage figure went up with the full release: Steam listed 100 GB in November 2026 and lists 155 GB now. On Mac, Steam asks for macOS Ventura 13.0 or later with an Apple M1 Pro and 8 GB of memory at minimum, or an M2 Pro and 16 GB recommended.',
     features: [
       'New campaign and classes',
       'Reworked skill gem system',
@@ -356,7 +359,7 @@ export const gamesDatabase: Game[] = [
       'Two leads: Lucia Caminos and Jason Duval',
       'Single player only for now; no online mode announced',
       '30 fps on every console, with no 60 fps mode (Digital Foundry)',
-      'Metacritic score of 99 at launch',
+      'Metacritic score of 98, after opening at 99',
       'Game of the Year at The Game Awards 2026'
     ],
     tags: ['Open World', 'Action', 'Crime', 'Third-Person'],
@@ -372,7 +375,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Sandbox', 'Survival', 'Adventure'],
     rating: 4.9,
     price: '$29.99',
-    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch', 'Mobile'],
+    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch', 'Switch 2', 'Mobile'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Minecraft is a sandbox game about exploring, gathering and building in procedurally generated worlds. These requirements are for Minecraft: Java Edition on PC.',
     minimumRequirements: {
@@ -432,12 +435,12 @@ export const gamesDatabase: Game[] = [
     },
     recommendedRequirements: NOT_PUBLISHED('Roblox'),
     recommendedPublished: false,
-    recommendedMissingText: 'Roblox publishes one set of figures, not separate minimum and recommended tiers. The specs shown here are its own suggested figures. Apart from the operating system, Roblox sets no hard minimum.',
+    recommendedMissingText: 'Roblox publishes one set of figures, not separate minimum and recommended tiers. The specs shown here are its own suggested figures. Apart from the operating system and a graphics card with DirectX 10 support, Roblox sets no hard minimum.',
     requirementsStatus: 'official',
     requirementsSource: { label: 'Roblox Support: computer hardware and operating system requirements', url: 'https://en.help.roblox.com/hc/en-us/articles/203312800-Computer-Hardware-Operating-System-Requirements' },
     requirementsCheckedOn: 'December 29, 2026',
     requirementsNote: 'Roblox also suggests a computer less than five years old with a dedicated graphics card, and an internet connection of 4 to 8 Mb/s.',
-    quickAnswer: 'Roblox needs very little. It runs on 64 bit Windows 10 or Windows 11, and Roblox recommends at least 1 GB of memory, a 1.6 GHz or faster processor made in 2005 or later, a graphics card with DirectX 10 support and 300 MB of free storage. For the smoothest play Roblox suggests a computer less than five years old with a dedicated graphics card.',
+    quickAnswer: 'Roblox needs very little. It runs on 64 bit Windows 10 or Windows 11 and requires a graphics card with DirectX 10 support. Roblox recommends at least 1 GB of memory, a 1.6 GHz or faster processor made in 2005 or later and 300 MB of free storage. For the smoothest play Roblox suggests a computer less than five years old with a dedicated graphics card.',
     features: [
       'Millions of user created experiences',
       'Built in creation tools',
@@ -461,7 +464,7 @@ export const gamesDatabase: Game[] = [
     genre: ['RPG', 'Action', 'Open World'],
     rating: 4.2,
     price: '$59.99',
-    platforms: ['PC', 'Mac', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'Mac', 'PS5', 'Xbox Series X|S', 'Switch 2'],
     imageUrl: '/images/games/cyberpunk.png',
     description: 'Cyberpunk 2077 is an open world action RPG set in the megalopolis of Night City. You play as V, a mercenary chasing a one of a kind implant that is the key to immortality.',
     minimumRequirements: {
@@ -482,8 +485,8 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Cyberpunk 2077 on Steam', url: 'https://store.steampowered.com/app/1091500/' },
-    requirementsCheckedOn: 'December 28, 2026',
-    requirementsNote: 'An SSD is required at both minimum and recommended settings. On Mac, Steam asks for macOS 26.4 or later, an Apple M1, 16 GB of memory and 80 GB of space at minimum, or an M3 Pro and 18 GB of memory recommended.',
+    requirementsCheckedOn: 'January 1, 2027',
+    requirementsNote: 'An SSD is required at both minimum and recommended settings. CD Projekt Red says Windows 11 will become the minimum, with no date yet, and that it will no longer test the game on Windows 10. On Mac, Steam asks for macOS 26.4 or later, an Apple M1, 16 GB of memory and 80 GB of space at minimum, or an M3 Pro and 18 GB of memory recommended.',
     features: [
       'Deep character customization',
       'Branching storylines with multiple endings',
@@ -507,7 +510,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Action RPG', 'Open World', 'Soulslike'],
     rating: 4.8,
     price: '$59.99',
-    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One'],
+    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch 2'],
     imageUrl: '/images/games/eldenring.png',
     description: 'Elden Ring is an open world action RPG from FromSoftware. Rise, Tarnished, and be guided by grace to become an Elden Lord in the Lands Between.',
     minimumRequirements: {
@@ -597,7 +600,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Action RPG', 'Adventure', 'Open World'],
     rating: 4.5,
     price: '$59.99',
-    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch'],
+    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch', 'Switch 2'],
     imageUrl: '/images/games/hogwarts.png',
     description: 'Hogwarts Legacy is an open world action RPG set in the wizarding world of the 1800s, where you play a student who holds the key to an ancient secret.',
     minimumRequirements: {
@@ -618,7 +621,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Hogwarts Legacy on Steam', url: 'https://store.steampowered.com/app/990080/' },
-    requirementsCheckedOn: 'December 20, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'The minimum spec targets 720p and 30 fps on low settings, where a hard drive is supported but an SSD is preferred. The recommended spec targets 1080p and 60 fps on high settings with an SSD.',
     features: [
       'Explore Hogwarts castle and the surrounding highlands',
@@ -642,7 +645,7 @@ export const gamesDatabase: Game[] = [
     genre: ['RPG', 'Space Sim', 'Open World'],
     rating: 4.0,
     price: '$49.99',
-    platforms: ['PC', 'Xbox Series X|S'],
+    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Starfield is a space RPG from Bethesda Game Studios, the creators of The Elder Scrolls V: Skyrim and Fallout 4, and the studio’s first new universe in over 25 years.',
     minimumRequirements: {
@@ -748,7 +751,7 @@ export const gamesDatabase: Game[] = [
     recommendedPublished: false,
     requirementsStatus: 'official',
     requirementsSource: { label: 'Counter-Strike 2 on Steam', url: 'https://store.steampowered.com/app/730/' },
-    requirementsCheckedOn: 'December 15, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'Valve publishes a minimum spec only. There is no official recommended spec for Counter-Strike 2. On Linux, Steam lists Ubuntu 20.04 with the same processor, memory and storage, and an AMD GCN or NVIDIA Kepler card or newer with current Vulkan drivers.',
     quickAnswer: 'Counter-Strike 2 has low official requirements. Valve asks for Windows 10, a processor with 4 hardware threads at the level of an Intel Core i5 750 or better, 8 GB of memory, a DirectX 11 graphics card with at least 1 GB of video memory and Shader Model 5.0 support, and 85 GB of free storage. Valve does not publish a recommended spec, so there is no official target for high frame rates.',
     features: [
@@ -773,6 +776,7 @@ export const gamesDatabase: Game[] = [
     // Changed 27 Oct 2026 (was "Can You Run GTA 5? PC Requirements"). The
     // queries that click say "enhanced". Compare clicks from 27 Oct to 10 Nov.
     seoTitle: 'GTA 5 Enhanced PC Requirements: Can You Run It?',
+    seoDescription: 'GTA 5 Enhanced needs 105 GB on an SSD, 8 GB of memory and a GTX 1630. See what GTX 1650 and Iris Xe owners say, and check your own PC free.',
     developer: 'Rockstar North',
     publisher: 'Rockstar Games',
     releaseDate: 'March 4, 2025 (Enhanced edition on PC)',
@@ -916,7 +920,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Battle Royale', 'Shooter', 'Multiplayer'],
     rating: 0,
     price: 'Free to Play',
-    platforms: ['PC', 'Mac', 'Linux (beta)', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch', 'Mobile'],
+    platforms: ['PC', 'Linux (beta)', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch', 'Switch 2', 'Mobile'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Fortnite is Epic Games’ free to play battle royale, with building, creative modes and a large library of player made islands.',
     minimumRequirements: {
@@ -965,7 +969,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Hero Shooter', 'Multiplayer', 'Action'],
     rating: 0,
     price: 'Free to Play',
-    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Marvel Rivals is a free to play 6 versus 6 team shooter where you play as Marvel heroes and villains on destructible maps.',
     minimumRequirements: {
@@ -986,7 +990,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Marvel Rivals on Steam', url: 'https://store.steampowered.com/app/2767030/' },
-    requirementsCheckedOn: 'December 17, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'NetEase recommends installing the game on an SSD. A broadband internet connection is required.',
     features: [
       '6 versus 6 team battles',
@@ -1009,7 +1013,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Battle Royale', 'FPS', 'Multiplayer'],
     rating: 0,
     price: 'Free to Play',
-    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch'],
+    platforms: ['PC', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Switch 2'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Apex Legends is a free to play battle royale shooter from Respawn Entertainment, built around squads of Legends with distinct abilities.',
     minimumRequirements: {
@@ -1030,7 +1034,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Apex Legends on Steam', url: 'https://store.steampowered.com/app/1172470/' },
-    requirementsCheckedOn: 'November 26, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'Each additional language pack adds roughly 3.8 GB. A broadband internet connection is required. Steam says the game uses EA\'s kernel level Javelin anti cheat, which you have to remove yourself after uninstalling the game.',
     features: [
       'Squad based battle royale',
@@ -1042,7 +1046,7 @@ export const gamesDatabase: Game[] = [
     popularity: 87,
     pcNotes: [
       { text: 'Apex Legends does not run on Steam Deck or Linux. EA blocked Linux in October 2024, saying it could not tell a real Steam Deck from cheat software pretending to be one, and the game is now rated Unsupported on Deck.', source: { label: 'PC Gamer', url: 'https://pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats', date: 'October 31, 2024' } },
-      { text: 'The only way to play it on a Steam Deck now is to install Windows on the device.', source: { label: 'Engadget', url: 'https://www.engadget.com/gaming/pc/apex-legends-is-no-longer-available-for-the-steam-deck-184431149.html', date: 'October 31, 2024' } },
+      { text: 'EA says you can still play it on a Steam Deck if you install Windows on the device.', source: { label: 'EA Forums', url: 'https://forums.ea.com/blog/apex-legends-game-info-hub-en/dev-team-update-linux--anti-cheat/9468053', date: 'checked January 1, 2027' } },
     ],
   },
   {
@@ -1054,7 +1058,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Action RPG', 'Hunting', 'Cooperative'],
     rating: 0,
     price: '$39.99',
-    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'PS5', 'Xbox Series X|S', 'Switch 2'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Monster Hunter Wilds is Capcom’s open world hunting action RPG. You track and fight large monsters alone or with up to three other hunters.',
     minimumRequirements: {
@@ -1075,7 +1079,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Monster Hunter Wilds on Steam', url: 'https://store.steampowered.com/app/2246340/' },
-    requirementsCheckedOn: 'December 18, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'An SSD is required. Capcom rates the minimum spec at 1080p upscaled from 720p at 30 fps on the Lowest preset, and the recommended spec at 1080p and 60 fps on Medium with frame generation turned on.',
     features: [
       'Open world hunting grounds',
@@ -1087,7 +1091,8 @@ export const gamesDatabase: Game[] = [
     popularity: 86,
     pcNotes: [
       { text: 'Capcom released a free Monster Hunter Wilds Benchmark on Steam before launch. It is a 29 GB download, runs for about six minutes and lets you check your PC before buying.', source: { label: 'TechPowerUp', url: 'https://techpowerup.com/332188/capcom-releases-monster-hunter-wilds-pc-performance-benchmark-tool', date: 'February 6, 2025' } },
-      { text: 'After a PC performance patch on January 27, 2026, players reported smoother frame rates and better stability. The game is still not rated for Steam Deck, but after the patch it became playable there at reduced settings.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/pc-gaming/monster-hunter-wilds-pc-performance-patch-is-a-resounding-success', date: 'January 29, 2026' } },
+      { text: 'After a PC performance patch on January 27, 2026, players reported smoother frame rates and better stability.', source: { label: 'Windows Central', url: 'https://www.windowscentral.com/gaming/pc-gaming/monster-hunter-wilds-pc-performance-patch-is-a-resounding-success', date: 'January 29, 2026' } },
+      { text: 'Valve rates the game Steam Deck Verified, its top rating for the handheld.', source: { label: 'Monster Hunter Wilds on Steam', url: 'https://store.steampowered.com/app/2246340/', date: 'checked January 1, 2027' } },
     ],
   },
   {
@@ -1099,7 +1104,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Action RPG', 'Adventure', 'Mythology'],
     rating: 0,
     price: '$59.99',
-    platforms: ['PC', 'PS5'],
+    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Black Myth: Wukong is an action RPG based on the Chinese classic Journey to the West, where you play as the Destined One.',
     minimumRequirements: {
@@ -1120,7 +1125,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Black Myth: Wukong on Steam', url: 'https://store.steampowered.com/app/2358720/' },
-    requirementsCheckedOn: 'December 20, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'At minimum a hard drive is supported and an SSD is recommended. At the recommended tier an SSD is required. Game Science tested both specs with DLSS, FSR or XeSS upscaling turned on.',
     features: [
       'Boss focused combat',
@@ -1144,7 +1149,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Metroidvania', 'Action', 'Indie'],
     rating: 0,
     price: '$19.99',
-    platforms: ['PC', 'Mac', 'Linux', 'Switch', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One'],
+    platforms: ['PC', 'Mac', 'Linux', 'Switch', 'Switch 2', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Hollow Knight: Silksong is the sequel to Hollow Knight. You play as Hornet, climbing through a new kingdom of silk and song.',
     minimumRequirements: {
@@ -1165,7 +1170,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Hollow Knight: Silksong on Steam', url: 'https://store.steampowered.com/app/1030300/' },
-    requirementsCheckedOn: 'December 18, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'On Mac, Steam asks for macOS Big Sur 11 or later, an Intel Core i3 and 4 GB of memory at minimum, or an Intel Core i5 or Apple M1 and 8 GB recommended. On Linux it lists Ubuntu 22.04 or 24.04 with the same parts as on Windows. The game needs 8 GB of space on every system.',
     features: [
       'Hand drawn 2D world',
@@ -1272,13 +1277,15 @@ export const gamesDatabase: Game[] = [
   {
     id: 'resident-evil-requiem',
     name: 'Resident Evil Requiem',
+    seoTitle: 'Resident Evil Requiem PC Requirements: Windows 10, GTX 1650',
+    seoDescription: 'Capcom asks for Windows 11 and a GTX 1660, yet 2,664 Steam reviews came from Windows 10 PCs and 139 from GTX 1650 owners. See the full specs.',
     developer: 'Capcom',
     publisher: 'Capcom',
     releaseDate: 'February 27, 2026',
     genre: ['Horror', 'Survival', 'Action'],
     rating: 0,
     price: '$69.99',
-    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'PS5', 'Xbox Series X|S', 'Switch 2'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Resident Evil Requiem is the ninth main game in Capcom\'s survival horror series, built around FBI analyst Grace Ashcroft and a return to Raccoon City.',
     minimumRequirements: {
@@ -1344,7 +1351,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Crimson Desert on Steam', url: 'https://store.steampowered.com/app/3321460/' },
-    requirementsCheckedOn: 'December 20, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'An SSD is required at both tiers. The storage figure has grown: Steam listed 150 GB in October 2026 and lists 180 GB now. On Mac, Steam asks for macOS 15.0 or later, 16 GB of memory and an Apple M2 Pro, M3 or M4 at minimum, or an M3 Pro, M4 Pro or M5 recommended.',
     features: [
       'Large open world with mounted combat',
@@ -1391,7 +1398,7 @@ export const gamesDatabase: Game[] = [
     requirementsStatus: 'official',
     requirementsSource: { label: 'Kingdom Come: Deliverance II on Steam', url: 'https://store.steampowered.com/app/1771300/' },
     requirementsCheckedOn: ADDED_ON,
-    requirementsNote: 'An SSD is required at both tiers. The recommended spec is unusually high, with 32 GB of memory and a current generation processor.',
+    requirementsNote: 'An SSD is required at both tiers. The recommended spec is unusually high, with 32 GB of memory and a high end processor.',
     features: [
       'Historical open world RPG',
       'First person melee combat',
@@ -1414,7 +1421,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Action RPG', 'Open World', 'Stealth'],
     rating: 0,
     price: '$69.99',
-    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'Mac', 'PS5', 'Xbox Series X|S', 'Switch 2'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Assassin\'s Creed Shadows is set in feudal Japan and lets you switch between two leads, the shinobi Naoe and the samurai Yasuke.',
     minimumRequirements: {
@@ -1528,7 +1535,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Phantom Blade Zero on Steam', url: 'https://store.steampowered.com/app/4115450/' },
-    requirementsCheckedOn: 'December 18, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'S-GAME says the minimum spec targets 1080p at 30 fps and the recommended spec 1440p at 60 fps, both with upscaling turned on. An SSD is required. Steam now lists the storage figure, 145 GB, which was missing before launch.',
     features: [
       'Fast martial arts combat',
@@ -1553,7 +1560,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Simulation', 'Sports', 'Strategy'],
     rating: 0,
     price: '$59.99',
-    platforms: ['PC', 'Mac'],
+    platforms: ['PC', 'Mac', 'PS5', 'Xbox Series X|S', 'Mobile'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Football Manager 27 is the latest football management sim from Sports Interactive, out on PC and Mac since November 10, 2026. You run a club from the tactics board to the transfer market.',
     minimumRequirements: {
@@ -1574,7 +1581,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Football Manager 27 on Steam', url: 'https://store.steampowered.com/app/4530370/' },
-    requirementsCheckedOn: 'December 24, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'These are the desktop parts. For laptops, Sports Interactive lists an Intel Core i3-330M or AMD A6-5200 with a GeForce GTX 960M, Radeon R9 M375 or Intel HD 530 at minimum, and an Intel Core i5-1035G7 or AMD Ryzen 7 3750H with a GeForce RTX 2060 Mobile or Radeon RX 6600M recommended. The processor must support SSE4.2 and SSSE3, and the graphics card needs 1 GB of video memory at minimum and 2 GB recommended. On Mac, Steam asks for macOS 13 or later with an Apple M1 or Intel Core M and 6 GB of memory at minimum, or macOS 14 or later with an M1 and 12 GB recommended. Both need 20 GB of space.',
     quickAnswer: 'Football Manager 27 runs on modest hardware. The desktop minimum is an Intel Core i3-530 or AMD FX-4100, 6 GB of memory and a GeForce GTX 960, Radeon R9 380 or Intel HD 530 integrated graphics, with 20 GB of free space. For the recommended experience aim for an Intel Core i5-9600 or AMD Ryzen 5 2600, 12 GB of memory and a GeForce RTX 2060 or Radeon RX 5600 XT. Laptop parts are listed under the specs.',
     features: [
@@ -1599,7 +1606,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Survival', 'Action RPG', 'Cooperative'],
     rating: 0,
     price: '$39.99',
-    platforms: ['PC'],
+    platforms: ['PC', 'PS5'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Enshrouded is a solo and cooperative survival action RPG. You fight back the Shroud, a corrupting fog, and build anywhere in a fully terraformable world.',
     minimumRequirements: {
@@ -1620,7 +1627,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Enshrouded on Steam', url: 'https://store.steampowered.com/app/1203620/' },
-    requirementsCheckedOn: 'December 13, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'Keen Games asks for a graphics card with at least 6 GB of video memory at both tiers and recommends an SSD. Both tiers list a broadband internet connection.',
     features: [
       'Solo or cooperative survival',
@@ -1646,7 +1653,7 @@ export const gamesDatabase: Game[] = [
     genre: ['FPS', 'Military', 'Multiplayer'],
     rating: 0,
     price: '$69.99',
-    platforms: ['PC', 'PS5', 'Xbox Series X|S'],
+    platforms: ['PC', 'PS5', 'Xbox Series X|S', 'Switch 2'],
     imageUrl: '/images/games/generic-game.png',
     description: 'Call of Duty: Modern Warfare 4 is the 2026 Call of Duty from Infinity Ward, with Beenox leading the PC version. The campaign is set during a war on the Korean Peninsula.',
     minimumRequirements: {
@@ -1713,7 +1720,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'Forza Horizon 6 on Steam', url: 'https://store.steampowered.com/app/2483190/' },
-    requirementsCheckedOn: 'December 21, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     requirementsNote: 'An SSD is required at both tiers. Both tiers list a broadband internet connection.',
     features: [
       'Open world Japan',
@@ -1726,7 +1733,7 @@ export const gamesDatabase: Game[] = [
     pcNotes: [
       { text: 'Forza Horizon 6 was Steam Deck Verified at launch and is optimized for other PC handhelds, including the Xbox ROG Ally and Ally X.', source: { label: 'Forza.net', url: 'https://forza.net/news/forza-horizon-6-steam-deck', date: 'May 12, 2026' } },
       { text: 'Progress carries over between platforms with cross save, including the PS5 version when it arrives.', source: { label: 'Gameranx', url: 'https://gameranx.com/updates/id/562664/article/forza-horizon-6-will-be-steam-deck-verified-at-launch/', date: 'May 13, 2026' } },
-      { text: 'The PS5 version launches on January 26, 2027, alongside the first expansion and a free update. PS5 players who pre order the Premium Edition can start on January 21.', source: { label: 'Gematsu', url: 'https://www.gematsu.com/2026/10/forza-horizon-6-for-ps5-launches-january-26-2027', date: 'October 8, 2026' } },
+      { text: 'The PS5 version launches on January 26, 2027. Premium Edition owners can start on January 21, the same day the first expansion, Racers Paradise, and a free update come out.', source: { label: 'Forza news on Steam', url: 'https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130811', date: 'December 14, 2026' } },
     ],
   },
   {
@@ -1739,7 +1746,7 @@ export const gamesDatabase: Game[] = [
     genre: ['Simulation', 'Life Sim', 'Casual'],
     rating: 0,
     price: 'Free (base game)',
-    platforms: ['PC', 'Mac', 'PS4', 'Xbox One'],
+    platforms: ['PC', 'Mac', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One'],
     imageUrl: '/images/games/generic-game.png',
     description: 'The Sims 4 is the life simulation game from Maxis. You create Sims, build their homes and play out their lives. The base game has been free since 2022.',
     minimumRequirements: {
@@ -1760,7 +1767,7 @@ export const gamesDatabase: Game[] = [
     },
     requirementsStatus: 'official',
     requirementsSource: { label: 'The Sims 4 on Steam', url: 'https://store.steampowered.com/app/1222670/' },
-    requirementsCheckedOn: 'December 28, 2026',
+    requirementsCheckedOn: 'January 1, 2027',
     // EA's minimum graphics cards are from 2004 to 2008, older than anything in
     // the hardware catalogue, so every card in the checker meets them. The
     // recommended GTX 650 / HD 7750 then decides the suggested settings.
@@ -1779,6 +1786,7 @@ export const gamesDatabase: Game[] = [
     popularity: 92,
     pcNotes: [
       { text: 'The Sims 4 runs through the EA app, even when you start it from Steam. When EA replaced Origin with the EA app, the game stopped working on Steam Deck until Valve reviewed it again and marked it Playable in January 2023.', source: { label: 'GamingOnLinux', url: 'https://gamingonlinux.com/2023/01/valve-marks-some-ea-games-playable-on-steam-deck-again-like-sims-4-jedi-fallen-order', date: 'January 24, 2023' } },
+      { text: 'Steam now lists the game as Unsupported on Steam Deck.', source: { label: 'The Sims 4 on Steam', url: 'https://store.steampowered.com/app/1222670/', date: 'checked January 1, 2027' } },
       { text: 'On Mac the game also needs the EA app, which requires macOS Catalina or later.', source: { label: 'EA Help', url: 'https://help.ea.com/sv/articles/the-sims/the-sims-4/base-game-install/', date: 'checked December 11, 2026' } },
     ],
   }

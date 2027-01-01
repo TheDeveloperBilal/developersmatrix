@@ -7,7 +7,7 @@ import { NextResponse } from 'next/server';
 // Take-Two announce something.
 const NEWS = [
   {
-    title: 'Dataminers find two unreleased graphics options',
+    title: 'Dataminers find two hidden graphics options',
     snippet: 'VICE reports that dataminers found settings to reduce the darkening at the edges of the screen and to turn off the yellow weather filter. Neither is live, Rockstar has not confirmed them, and there is no date for the next update.',
     url: 'https://www.vice.com/en/article/gta-6-update-leak-new-graphics-settings/',
     source: 'VICE',
@@ -77,8 +77,8 @@ const NEWS = [
     date: 'November 2026',
   },
   {
-    title: 'GTA 6 scores 99 on Metacritic, tying the all time record',
-    snippet: 'Reviews went live on November 18. The 99 score, from 109 critic reviews on the day, ties The Legend of Zelda: Ocarina of Time for the highest Metacritic score ever and beats Grand Theft Auto IV, Rockstar\'s previous best at 98.',
+    title: 'GTA 6 opens at 99 on Metacritic, then slips to 98',
+    snippet: 'Reviews went live on November 18. The 99 score, from 109 critic reviews on the day, tied The Legend of Zelda: Ocarina of Time for the highest Metacritic score ever. By the end of December it was 98 on PS5 and Xbox Series X.',
     url: 'https://www.forbes.com/sites/paultassi/2026/11/18/the-gta-6-metacritic-review-score-is-in-and-ties-an-all-time-record/',
     source: 'Forbes',
     date: 'November 2026',
