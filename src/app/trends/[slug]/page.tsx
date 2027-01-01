@@ -775,7 +775,7 @@ export default async function TrendPage({ params }: TrendPageProps) {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-red-700 dark:text-red-400">December 2026</p>
-                        <p className="text-slate-700 dark:text-slate-300 text-sm">On 1 December, the US agency CISA says it is responding to numerous incidents in which attackers used AI agents to automate parts of an intrusion, at federal, state and local bodies and at critical infrastructure operators.</p>
+                        <p className="text-slate-700 dark:text-slate-300 text-sm">On 1 December, the US agency CISA said it had seen and responded to numerous incidents in the United States in which attackers used AI agents to automate parts of an intrusion, at federal, state and local bodies and at critical infrastructure operators.</p>
                       </div>
                     </div>
                   </div>

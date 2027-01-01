@@ -362,7 +362,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm text-foreground mb-1">Explore more tools</p>
                       <p className="text-sm text-muted-foreground mb-3">
-                        {TOOLS_LABEL} free tools for SEO, PC gaming, job hunting and content. No signup, and they run in your browser.
+                        {TOOLS_LABEL} free tools for SEO, PC gaming, job hunting and content. No signup, and most run in your browser.
                       </p>
                       <Link href="/tools" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
                         Browse All Tools
