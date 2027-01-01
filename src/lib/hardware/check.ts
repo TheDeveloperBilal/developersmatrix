@@ -185,6 +185,14 @@ export function checkPc(cpu: HardwareItem, gpu: HardwareItem, specs: { ram: numb
       ram: { yours: specs.ram, required: minRam },
       storage: { yours: specs.storage, required: minStorage },
     },
+    // How far each part is from the minimum: 1 is exactly on it, 0.5 is half way
+    // there. `need` is the part the visitor was compared with, or null when the
+    // publisher describes the minimum in words.
+    distance: {
+      cpu: { ratio: cpuRatio, need: minCpu?.name ?? null },
+      gpu: { ratio: gpuRatio, need: minGpu?.name ?? null },
+      ram: { ratio: specs.ram / Math.max(minRam, 1), need: `${minRam} GB` },
+    },
   };
 }
 

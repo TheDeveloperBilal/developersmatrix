@@ -11,11 +11,8 @@ export type MyPc = {
   windows: WindowsVersion | null;
 };
 
-export type Tone = "good" | "warn" | "bad";
-
 export type Verdict = {
-  tone: Tone;
-  /** The straight answer, set large. */
+  /** The straight answer, set very large. */
   word: "Yes" | "Almost" | "Maybe" | "No";
   /** Finishes the sentence the word starts. */
   line: string;
@@ -36,11 +33,11 @@ const listOf = (items: string[]) =>
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
 // The preset comes from the shared scoring, for example "Low to Medium (1080p)".
-function settingsOf(preset: string): { line: string; label: string; tone: Tone } {
-  if (preset.startsWith("High to Ultra")) return { line: "on high settings, with room for 1440p", label: "High settings", tone: "good" };
-  if (preset.startsWith("High")) return { line: "on high settings", label: "High settings", tone: "good" };
-  if (preset.startsWith("Medium")) return { line: "on medium settings", label: "Medium settings", tone: "good" };
-  return { line: "on low to medium settings", label: "Low settings", tone: "warn" };
+function settingsOf(preset: string): { line: string; label: string } {
+  if (preset.startsWith("High to Ultra")) return { line: "on high settings, with room for 1440p", label: "High settings" };
+  if (preset.startsWith("High")) return { line: "on high settings", label: "High settings" };
+  if (preset.startsWith("Medium")) return { line: "on medium settings", label: "Medium settings" };
+  return { line: "on low to medium settings", label: "Low settings" };
 }
 
 /** The answer for one PC and one game. Every number comes from lib/hardware/check. */
@@ -61,7 +58,6 @@ export function verdictFor(pc: MyPc, game: HomeGame): Verdict {
     const low = (Object.keys(PART_NAMES) as (keyof typeof PART_NAMES)[]).filter((k) => performance[k] === "fail");
     return {
       ...base,
-      tone: "bad",
       word: "No",
       line: `your ${listOf(low.map((k) => PART_NAMES[k]))} ${low.length > 1 ? "are" : "is"} below the minimum`,
       label: "Below minimum",
@@ -76,7 +72,6 @@ export function verdictFor(pc: MyPc, game: HomeGame): Verdict {
   if (windows === "listed") {
     return {
       ...passes,
-      tone: "warn",
       word: "Maybe",
       line: "your parts pass, but the minimum says Windows 11",
       label: "Asks for Windows 11",
@@ -85,7 +80,7 @@ export function verdictFor(pc: MyPc, game: HomeGame): Verdict {
   }
   if (performance.storage === "fail") {
     const more = Math.ceil(compared.storage.required - compared.storage.yours);
-    return { ...passes, tone: "warn", word: "Almost", line: `free up ${more} GB more and it runs`, label: "Needs more space" };
+    return { ...passes, word: "Almost", line: `free up ${more} GB more and it runs`, label: "Needs more space" };
   }
-  return { ...passes, tone: settings.tone, word: "Yes", line: settings.line, label: settings.label };
+  return { ...passes, word: "Yes", line: settings.line, label: settings.label };
 }

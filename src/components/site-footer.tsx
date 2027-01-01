@@ -77,16 +77,8 @@ const socials = [
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-ink-950">
-      {/* Background decoration matching Explore by goal */}
-      <div
-        aria-hidden="true"
-        className="dot-grid absolute inset-0 opacity-[0.12] [background-image:radial-gradient(circle,rgba(255,255,255,0.6)_1px,transparent_1px)]"
-      />
-      <div aria-hidden="true" className="absolute -left-56 -top-16 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,0.25),transparent)]" />
-      <div aria-hidden="true" className="absolute -right-56 -bottom-16 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(91,33,182,0.3),transparent)]" />
-
-      <div className="shell relative py-14 lg:py-16">
+    <footer className="bg-ink-950">
+      <div className="shell py-14 lg:py-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] lg:gap-x-10">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Developers Matrix home">
@@ -127,7 +119,7 @@ export default function SiteFooter() {
 
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="font-sora text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/40">
+              <p className="font-sora text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/60">
                 {col.title}
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -147,10 +139,10 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/60">
             {`© ${new Date().getFullYear()} Developers Matrix. All rights reserved.`}
           </p>
-          <p className="text-xs text-white/40">Made for the global community</p>
+          <p className="text-xs text-white/60">Made for the global community</p>
         </div>
       </div>
     </footer>
