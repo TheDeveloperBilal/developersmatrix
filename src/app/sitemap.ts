@@ -23,20 +23,21 @@ const PAGE_DATES: Record<string, string> = {
   '/contact': '2026-10-13',
   // 24 Dec 2026: wording corrected (no accounts, no newsletter, no AI model behind the tools).
   '/cookies': '2026-12-24',
-  '/privacy': '2026-12-24',
+  // 1 Jan 2027: says what analytics records when someone runs the Website Audit.
+  '/privacy': '2027-01-01',
   '/terms': '2026-12-24',
-  // 31 Dec 2026: rebuilt around PC, online and the latest patch.
-  '/gta-6': '2026-12-31',
-  // 31 Dec 2026: all five listed reports have new titles and summaries.
-  '/trends': '2026-12-31',
+  // 1 Jan 2027: every claim checked against its source again, wrong ones corrected.
+  '/gta-6': '2027-01-01',
+  // 1 Jan 2027: corrected titles and summaries on the listed reports.
+  '/trends': '2027-01-01',
   '/tools': '2026-12-01',
   '/services/website-audit': '2026-11-23',
   // 31 Dec 2026: new entries in the corrections list.
-  '/editorial-policy': '2026-12-31',
+  '/editorial-policy': '2027-01-01',
   '/how-we-test-tools': '2026-12-01',
 
-  // 31 Dec 2026: tool prices checked again, January 2027 core update and AI search settings added.
-  '/tools/website-audit': '2026-12-31',
+  // 1 Jan 2027: every claim checked again. Tool prices, the tips list and what we record corrected.
+  '/tools/website-audit': '2027-01-01',
   '/tools/ai-content-detector': '2026-12-01',
   '/tools/ai-resume-builder': '2026-12-24',
   '/tools/ai-cover-letter-generator': '2026-12-24',
@@ -49,11 +50,11 @@ const PAGE_DATES: Record<string, string> = {
   '/tools/ai-email-assistant': '2026-12-01',
   '/tools/ai-prompt-library': '2026-12-01',
   // 31 Dec 2026: new sections on current game specs and upgrading in early 2027.
-  '/tools/can-you-run-it': '2026-12-31',
-  '/tools/bottleneck-calculator': '2026-12-01',
-  '/tools/fps-calculator': '2026-12-01',
-  // 31 Dec 2026: Cloudflare's new block setting and what it does to Googlebot.
-  '/tools/ai-crawler-checker': '2026-12-31',
+  '/tools/can-you-run-it': '2027-01-01',
+  '/tools/bottleneck-calculator': '2027-01-01',
+  '/tools/fps-calculator': '2027-01-01',
+  // 1 Jan 2027: reads versioned bot names and Applebot's fallback, bot list checked again.
+  '/tools/ai-crawler-checker': '2027-01-01',
 };
 
 // Every /tools/can-you-run-it/[game] page shares one template and one data file.
@@ -62,23 +63,43 @@ const PAGE_DATES: Record<string, string> = {
 const GAME_PAGES_DATE = '2026-12-24';
 // Game pages whose own facts changed after that. A new "checked" date alone does not count.
 const GAME_DATES: Record<string, string> = {
-  'gta-6': '2026-12-31',
-  // Storage went up on Steam.
-  'path-of-exile-2': '2026-12-31',
-  'crimson-desert': '2026-12-31',
-  // Storage figure published for the first time.
-  'phantom-blade-zero': '2026-12-31',
-  // Mac or Linux specs added.
-  'football-manager-27': '2026-12-31',
-  'cyberpunk-2077': '2026-12-31',
-  'baldurs-gate-3': '2026-12-31',
-  'hollow-knight-silksong': '2026-12-31',
+  // January 2027 fact check: consoles added, notes corrected, Windows 10 and
+  // GTX 1650 answers, and card lists sorted with real results for older cards.
+  'arc-raiders': '2027-01-01',
+  'battlefield-6': '2027-01-01',
+  'split-fiction': '2027-01-01',
+  'path-of-exile-2': '2027-01-01',
+  'gta-6': '2027-01-01',
+  'minecraft': '2027-01-01',
+  'roblox': '2027-01-01',
+  'cyberpunk-2077': '2027-01-01',
+  'elden-ring': '2027-01-01',
+  'baldurs-gate-3': '2027-01-01',
+  'hogwarts-legacy': '2027-01-01',
+  'starfield': '2027-01-01',
+  'alan-wake-2': '2027-01-01',
+  'gta-5': '2027-01-01',
+  'fortnite': '2027-01-01',
+  'marvel-rivals': '2027-01-01',
+  'apex-legends': '2027-01-01',
+  'monster-hunter-wilds': '2027-01-01',
+  'black-myth-wukong': '2027-01-01',
+  'hollow-knight-silksong': '2027-01-01',
+  'elden-ring-nightreign': '2027-01-01',
+  'resident-evil-requiem': '2027-01-01',
+  'crimson-desert': '2027-01-01',
+  'kingdom-come-deliverance-2': '2027-01-01',
+  'assassins-creed-shadows': '2027-01-01',
+  'call-of-duty-black-ops-7': '2027-01-01',
+  'phantom-blade-zero': '2027-01-01',
+  'football-manager-27': '2027-01-01',
+  'enshrouded': '2027-01-01',
+  'call-of-duty-modern-warfare-4': '2027-01-01',
+  'forza-horizon-6': '2027-01-01',
+  'the-sims-4': '2027-01-01',
+  // Storage, Mac and Linux specs or anti cheat rules updated in December.
   'counter-strike-2': '2026-12-31',
-  'fortnite': '2026-12-31',
-  // Anti cheat rules and the PS5 date.
   'valorant': '2026-12-31',
-  'apex-legends': '2026-12-31',
-  'forza-horizon-6': '2026-12-31',
 };
 
 // Used only if a page is added without a date above, so it never gets a fake "today".

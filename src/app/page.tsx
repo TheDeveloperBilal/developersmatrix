@@ -80,7 +80,7 @@ const homeFaqs = [
   {
     question: "How do I find out which graphics card and processor I have?",
     answer:
-      "On Windows, press the Windows key and R together, type dxdiag and press Enter. Your processor, memory and Windows version are on the first tab. The graphics card is on the Display tab. On some laptops there is a second graphics chip, and it shows on the Render tab.",
+      "On Windows, press the Windows key and R together, type dxdiag and press Enter. Your processor, memory and Windows version are on the first tab. The graphics card is on the Display tab. On some laptops there is a second graphics chip, and it shows on the Render tab or a second Display tab.",
   },
   {
     question: "Will GTA 6 run on my PC?",
@@ -101,7 +101,7 @@ const homeFaqs = [
   },
   {
     question: "What is Developers Matrix?",
-    answer: `Developers Matrix is a free website run by Syed Bilal Shah. The main tool is this PC game checker. We also audit websites, and we keep ${TOOLS_LABEL} free tools in total, including a resume builder and a budget planner. You do not need an account for any of them. The site is paid for by advertising and by paid website audits.`,
+    answer: `Developers Matrix is a free website run by Syed Bilal Shah. The main tool is this PC game checker. We also audit websites, and we keep ${TOOLS_LABEL} free tools in total, including a resume builder and a budget planner. You do not need an account for any of them. The site is paid for by advertising, sponsored articles and paid website audits.`,
   },
 ];
 
